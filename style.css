@@ -527,10 +527,13 @@ strong {
 
 .publicTrack {
 	display: flex;
-	width: 62vw;
-	margin: 0;
+	width: fit-content;
+	max-width: 100%;
+	margin: 0 auto;
 	padding: 0;
 	padding-bottom: 5vh;
+	gap: 13px;
+	align-items: stretch;
 }
 
 iframe {
@@ -540,10 +543,23 @@ iframe {
 	border-radius: 12px
 }
 
-/* Old browsers and modern browsers: fixed Spotify track embed height */
-.spotify-embed,
-.youtube-embed {
-	height: 152px;
+.publicTrack > .youtube-embed {
+	flex: 0 0 448px;
+	width: 448px;
+	height: 252px;
+}
+
+.publicTrack-services {
+	display: flex;
+	flex: 0 0 288px;
+	flex-direction: column;
+	gap: 9px;
+	width: 288px;
+}
+
+.publicTrack-services iframe {
+	width: 100%;
+	height: 122px;
 }
 
 #work .squares {
@@ -1070,7 +1086,10 @@ h6 {
 	}
 
 	#work .publicTrack {
-		width: 100%;
+		width: 80%;
+		max-width: 100%;
+		margin-right: auto;
+		margin-left: auto;
 		flex-direction: column;
 		padding-bottom: 2rem;
 	}
@@ -1080,12 +1099,19 @@ h6 {
 	}
 
 	#work .publicTrack .youtube-embed {
+		flex-basis: auto;
 		height: auto;
 		aspect-ratio: 16 / 9;
 	}
 
-	#work .publicTrack .spotify-embed {
-		height: 152px;
+	#work .publicTrack-services {
+		width: 100%;
+		flex-basis: auto;
+	}
+
+	#work .publicTrack-services .spotify-embed,
+	#work .publicTrack-services .apple-embed {
+		height: 122px;
 	}
 
 	#work .servSq {
@@ -1109,5 +1135,26 @@ h6 {
 	textarea {
 		min-height: 15rem;
 	}
+}
 
+@media (min-width: 1001px) and (max-width: 1419px) {
+	#work .publicTrack {
+		width: min(448px, 100%);
+		max-width: 100%;
+		margin-right: auto;
+		margin-left: auto;
+		flex-direction: column;
+	}
+
+	#work .publicTrack > .youtube-embed {
+		flex-basis: auto;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+	}
+
+	#work .publicTrack-services {
+		width: 100%;
+		flex-basis: auto;
+	}
 }
