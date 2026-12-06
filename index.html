@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dvlence | Music Production</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <svg aria-hidden="true" focusable="false" style="width:0;height:0;position:absolute;">
+        <linearGradient id="gradient-horizontal" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="var(--color-stop-1)" />
+            <stop offset="100%" stop-color="var(--color-stop-3)" />
+        </linearGradient>
+    </svg>
+    
+    <button onclick="topFunction()" class="topButton" id="topButton" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke-width="1.5"/><path d="M12 16V8m-4 4 4-4 4 4" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">
+                <a href="index.html" title="dvlence | Music Production">
+                    <svg width="733.45mm" height="135.29mm" version="1.1" viewBox="0 0 733.45 135.29" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><path d="m732.4 103.67v-12.692h-93.73v12.692m0 31.62v-15.867h94.788l-11.238 15.867m11.23-60.06v-15.867h-83.55l-11.238 15.867m-273.71 28.44v-12.692h-93.73v12.692m0 31.62v-15.867h94.788l-11.238 15.867m11.24-60.06v-15.867h-83.55l-11.238 15.867m-103.53 60.06 32.282-46.341-1e-5 -27.451-38.03 53.693h-1.4258l-38.03-53.693-1e-5 27.451 32.282 46.341zm443.28-75.93h-94.788v75.931h94.788v-15.867h-78.922v-44.197h78.922zm-122.48 75.93v-53.529l-15.867-22.402h-78.922v75.931h15.867v-60.064h54.62l8.4347 12.108v47.955zm-260.83 0h15.867v-135.29l-15.867 22.402zm-148.73-135.29 15.867 22.402v112.89h-94.788v-75.931h78.922zm-63.055 119.43h63.055v-44.197h-63.055z"/></svg>
+                    <h3>Music Production</h3>
+                </a>
+            </div>
+            <button class="navi-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Otworz menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="navi" id="main-navigation">
+                <a href="#home"><h2>
+                    <span data-content-lang="en">Home</span>
+                    <span data-content-lang="pl">Strona główna</span></h2></a>
+                <a href="#about"><h2>
+                    <span data-content-lang="en">About Me</span>
+                    <span data-content-lang="pl">O mnie</span></h2></a>
+                <a href="#services"><h2>
+                    <span data-content-lang="en">Services</span>
+                    <span data-content-lang="pl">Oferta</span></h2></a>
+                <a href="#work"><h2>
+                    <span data-content-lang="en">My Work</span>
+                    <span data-content-lang="pl">Moje produkcje</span></h2></a>
+                <a href="#testimonials"><h2>
+                    <span data-content-lang="en">Testimonials</span>
+                    <span data-content-lang="pl">Opinie</span></h2></a>
+                <a href="#contact"><h2>
+                    <span data-content-lang="en">Contact</span>
+                    <span data-content-lang="pl">Kontakt</span></h2></a>
+            </div>
+        </header>
+
+        <div class="language-switch" role="group" aria-label="Language">
+            <button class="is-active" type="button" data-language="pl" aria-label="Polski" aria-pressed="true">pl</button>
+            <button type="button" data-language="en" aria-label="English" aria-pressed="false">en</button>
+        </div>
+
+        <div class="media">
+            <a href="https://www.instagram.com/dvlencemusic" rel="noopener noreferrer" target="_blank" title="Instagram">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@dvlence" rel="noopener noreferrer" target="_blank" title="YouTube">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-youtube" viewBox="0 0 16 16"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></svg>
+            </a>
+            <a href="https://open.spotify.com/artist/0Om5IbKCRXU6jKkQLAAUi2?si=A14MF7DESSuu-b1TL_jS_A" rel="noopener noreferrer" target="_blank" title="Spotify">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-spotify" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0m3.669 11.538a.5.5 0 0 1-.686.165c-1.879-1.147-4.243-1.407-7.028-.77a.499.499 0 0 1-.222-.973c3.048-.696 5.662-.397 7.77.892a.5.5 0 0 1 .166.686m.979-2.178a.624.624 0 0 1-.858.205c-2.15-1.321-5.428-1.704-7.972-.932a.625.625 0 0 1-.362-1.194c2.905-.881 6.517-.454 8.986 1.063a.624.624 0 0 1 .206.858m.084-2.268C10.154 5.56 5.9 5.419 3.438 6.166a.748.748 0 1 1-.434-1.432c2.825-.857 7.523-.692 10.492 1.07a.747.747 0 1 1-.764 1.288"/></svg>
+            </a>
+            <a href="https://soundcloud.com/dvlencemusic" rel="noopener noreferrer" target="_blank" title="SoundCloud">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M640.2 362.6C638.9 385.7 628.7 407.4 611.8 423.1C594.9 438.8 572.6 447.5 549.5 447.2L331.5 447.2C326.7 447.2 322.1 445.2 318.7 441.8C315.3 438.4 313.4 433.8 313.4 429L313.4 194.2C313.2 190.2 314.3 186.2 316.5 182.8C318.7 179.4 321.8 176.7 325.5 175.1C325.5 175.1 345.6 161.2 387.8 161.2C413.6 161.2 438.9 168.1 461.1 181.3C478.4 191.5 493.4 205.1 505.2 221.4C517 237.7 525.2 256.2 529.4 275.8C536.9 273.7 544.7 272.6 552.5 272.6C564.2 272.5 575.8 274.8 586.7 279.3C597.6 283.8 607.2 290.6 615.4 299C623.6 307.4 630 317.3 634.3 328.3C638.6 339.3 640.6 350.9 640.2 362.6zM286.2 209.1C286.3 208.1 286.2 207.1 285.9 206.2C285.6 205.3 285.1 204.4 284.4 203.6C283.7 202.8 282.9 202.3 282 201.9C280.2 201.1 278 201.1 276.2 201.9C275.3 202.3 274.5 202.9 273.8 203.6C273.1 204.3 272.6 205.2 272.3 206.2C272 207.2 271.9 208.1 272 209.1C266 288 261.4 362 272 440.7C272.2 442.4 273 444 274.3 445.2C276.9 447.6 281.1 447.6 283.7 445.2C285 444 285.8 442.4 286 440.7C297.3 361.3 292.6 288.7 286 209.1L286.2 209.1zM242.2 236.4C242 234.6 241.1 232.9 239.8 231.7C238.5 230.5 236.7 229.8 234.8 229.8C232.9 229.8 231.2 230.5 229.8 231.7C228.4 232.9 227.6 234.6 227.4 236.4C219.5 304.3 219.5 372.9 227.4 440.8C227.7 442.6 228.6 444.2 229.9 445.3C231.2 446.4 233 447.1 234.7 447.1C236.4 447.1 238.2 446.5 239.5 445.3C240.8 444.1 241.7 442.5 242 440.8C250.8 373 250.8 304.3 242.1 236.4L242.2 236.4zM197.9 229.5C197.7 227.7 196.9 226.1 195.6 224.9C194.3 223.7 192.6 223.1 190.8 223.1C189 223.1 187.3 223.8 186 224.9C184.7 226 183.9 227.7 183.7 229.5C177 301.5 173.5 368.8 183.7 440.6C183.7 442.5 184.4 444.3 185.8 445.6C187.2 446.9 188.9 447.7 190.8 447.7C192.7 447.7 194.5 447 195.8 445.6C197.1 444.2 197.9 442.5 197.9 440.6C208.4 367.8 205.2 302.4 198 229.5L197.9 229.5zM153.9 250.1C153.9 248.2 153.1 246.3 151.8 244.9C150.5 243.5 148.6 242.8 146.6 242.8C144.6 242.8 142.8 243.6 141.4 244.9C140 246.2 139.3 248.1 139.3 250.1C131.2 313.4 131.2 377.6 139.3 440.9C139.5 442.7 140.3 444.3 141.7 445.5C143.1 446.7 144.8 447.4 146.5 447.4C148.2 447.4 150 446.7 151.3 445.5C152.6 444.3 153.5 442.7 153.7 440.9C162.5 377.6 162.6 313.4 154 250.1L153.9 250.1zM109.4 297.7C109.4 295.8 108.6 293.9 107.3 292.6C106 291.3 104.1 290.5 102.2 290.5C100.3 290.5 98.4 291.3 97.1 292.6C95.8 293.9 95 295.8 95 297.7C84.5 346.9 89.5 391.6 95.4 441.3C95.7 442.9 96.5 444.4 97.7 445.5C98.9 446.6 100.5 447.2 102.2 447.2C103.9 447.2 105.4 446.6 106.7 445.5C108 444.4 108.8 443 109 441.3C115.6 390.9 120.6 347.2 109.4 297.7zM65.3 290.2C65.1 288.4 64.2 286.7 62.9 285.4C61.6 284.1 59.7 283.5 57.9 283.5C56.1 283.5 54.3 284.2 52.9 285.4C51.5 286.6 50.7 288.3 50.5 290.2C41.2 340.4 44.3 384.6 50.8 434.7C51.5 442.3 64.4 442.2 65.2 434.7C72.4 383.8 75.7 340.9 65.5 290.2L65.3 290.2zM20.7 314.8C20.5 313 19.6 311.3 18.3 310C17 308.7 15.1 308.1 13.3 308.1C11.5 308.1 9.7 308.8 8.3 310C6.9 311.2 6 312.9 5.9 314.8C-2.6 348.5 0 376.4 6.5 410.2C6.7 411.9 7.5 413.5 8.8 414.6C10.1 415.7 11.7 416.4 13.5 416.4C15.3 416.4 16.9 415.8 18.2 414.6C19.5 413.4 20.3 411.9 20.5 410.2C28 375.7 31.7 348.4 20.9 314.8L20.7 314.8z"/></svg>
+            </a>
+            <a href="https://music.apple.com/pl/artist/dvlence/6842173055?l=pl" rel="noopener noreferrer" target="_blank" title="SoundCloud">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-apple-music" viewBox="0 0 16 16"><path fill-rule="evenodd" d="m10.995 0 .573.001q.241 0 .483.007c.35.01.705.03 1.051.093.352.063.68.166.999.329a3.36 3.36 0 0 1 1.47 1.468c.162.32.265.648.328 1 .063.347.084.7.093 1.051q.007.241.007.483l.001.573v5.99l-.001.573q0 .241-.008.483c-.01.35-.03.704-.092 1.05a3.5 3.5 0 0 1-.33 1 3.36 3.36 0 0 1-1.468 1.468 3.5 3.5 0 0 1-1 .33 7 7 0 0 1-1.05.092q-.241.007-.483.008l-.573.001h-5.99l-.573-.001q-.241 0-.483-.008a7 7 0 0 1-1.052-.092 3.6 3.6 0 0 1-.998-.33 3.36 3.36 0 0 1-1.47-1.468 3.6 3.6 0 0 1-.328-1 7 7 0 0 1-.093-1.05Q.002 11.81 0 11.568V5.005l.001-.573q0-.241.007-.483c.01-.35.03-.704.093-1.05a3.6 3.6 0 0 1 .329-1A3.36 3.36 0 0 1 1.9.431 3.5 3.5 0 0 1 2.896.1 7 7 0 0 1 3.95.008Q4.19.002 4.432 0h.573zm-.107 2.518-4.756.959H6.13a.66.66 0 0 0-.296.133.5.5 0 0 0-.16.31c-.004.027-.01.08-.01.16v5.952c0 .14-.012.275-.106.39-.095.115-.21.15-.347.177l-.31.063c-.393.08-.65.133-.881.223a1.4 1.4 0 0 0-.519.333 1.25 1.25 0 0 0-.332.995c.031.297.166.582.395.792.156.142.35.25.578.296.236.047.49.031.858-.043.196-.04.38-.102.555-.205a1.4 1.4 0 0 0 .438-.405 1.5 1.5 0 0 0 .233-.55c.042-.202.052-.386.052-.588V6.347c0-.276.08-.35.302-.404.024-.005 3.954-.797 4.138-.833.257-.049.378.025.378.294v3.524c0 .14-.001.28-.096.396-.094.115-.211.15-.348.178l-.31.062c-.393.08-.649.133-.88.223a1.4 1.4 0 0 0-.52.334 1.26 1.26 0 0 0-.34.994c.03.297.174.582.404.792a1.2 1.2 0 0 0 .577.294c.237.048.49.03.858-.044.197-.04.381-.098.556-.202a1.4 1.4 0 0 0 .438-.405q.173-.252.233-.549a2.7 2.7 0 0 0 .044-.589V2.865c0-.273-.143-.443-.4-.42-.04.003-.383.064-.424.073"/></svg>
+            </a>
+            <a href="#contact" title="Contact">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l-12-9.725v15.438h24v-15.438l-12 9.725z"/></svg>
+            </a>
+        </div>
+
+        <a href="https://soundbetter.com/profiles/754117-dvlencemusic" rel="noopener noreferrer" target="_blank" title="SoundBetter" class="hire">
+            <img alt="SoundBetter" src="https://d2p6ecj15pyavq.cloudfront.net/assets/SoundBetterBadge-c84cb3e75c4267f5bee41f7f617a81d9.svg" style="max-width: 130px;" />
+        </a>
+
+        <div class="content" id="home">
+            <h5 class="blueText">
+                <span data-content-lang="en">Hi, I'm</span>
+                <span data-content-lang="pl">Cześć, tutaj</span>
+            </h5>
+                <svg width="733.45mm" height="135.29mm" version="1.1" viewBox="0 0 733.45 135.29" xml:space="preserve" xmlns="http://www.w3.org/2000/svg">
+                    <path id="dv1" d="m732.39 103.67v-12.692h-93.73v12.692m0 31.62v-15.867h94.788l-11.238 15.867m11.23-60.06v-15.867h-83.55l-11.238 15.867m-273.71 28.44v-12.692h-93.73v12.692m0 31.62v-15.867h94.788l-11.238 15.867m11.24-60.06v-15.867h-83.55l-11.238 15.867m339.75-15.87h-94.788v75.931h94.788v-15.867h-78.922v-44.197h78.922zm-122.48 75.93v-53.529l-15.867-22.402h-78.922v75.931h15.867v-60.064h54.62l8.4347 12.108v47.955zm-260.83 0h15.867v-100.4l-15.864 22.398zm-148.73-100.55 15.863 22.396 4e-3 78.158h-94.788v-75.931h78.922zm-63.055 84.692h63.055v-44.197h-63.055z"/>
+                    <path id="dv2" d="m94.787 48.827-15.867-22.402v-26.426l15.867 22.402zm132.87 0 15.867-22.402v-26.426l-15.867 22.402zm-59.97 86.462 32.282-46.341-1e-5 -27.451-38.03 53.693h-1.4258l-38.03-53.693-1e-5 27.451 32.282 46.341z" fill="#f00"/></svg>
+            <p>
+                <span data-content-lang="en">Welcome to my website.<br>Let's see what we can create together!</span>
+                <span data-content-lang="pl">Witaj na mojej stronie!<br>Zobaczmy co możemy razem stworzyć!</span>
+            </p>
+        </div>
+
+        <div class="content" id="about">
+            <h5>
+                <span data-content-lang="en">Who am I?</span>
+                <span data-content-lang="pl">O mnie</span>
+            </h5>
+            <p>
+                <span data-content-lang="en">My name is <strong>Adam</strong>.<br><br>
+                I'm a&nbsp;self-taught <strong>music producer</strong> with over <strong>12 years</strong> of experience.<br><br>
+                I&nbsp;blend atmospheric synths and driving drum grooves with an ear for catchy melodies.
+                I&nbsp;focus on creating emotionally driven productions.</span>
+                <span data-content-lang="pl">Jestem <strong>Adam</strong>.<br><br>
+                Jestem <strong>producentem muzycznym</strong> z ponad <strong>12-letnim</strong> doświadczeniem.<br><br>
+                Łączę atmosferyczne syntezatory i dynamiczne perkusje z refleksją dla zapamiętanych melodi.</span>
+            </p>
+        </div>
+
+        <div class="content" id="services">
+            <h5>
+                <span data-content-lang="en">What do I offer?</span>
+                <span data-content-lang="pl">Co oferuję?</span>
+            </h5>
+            <p>
+                <span data-content-lang="en">In addition to my own productions, I am also open to collaboration on:</span>
+                <span data-content-lang="pl">Oprócz moich własnych produkcji, jestem również otwarty na współpracę w zakresie:</span>
+            </p><br><br><br><br><br><br><br>
+            <div class="squares">
+                <div class="servSq">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M19.628 24c.392-.843.396-2.038-1.081-3.943-1.443 1.94-1.446 3.104-1.07 3.943-2.729-.507-6.159-3.336-3.543-9.764-.199 1.275.639 3.549 2.173 3.086 1.289-.388 1.95-3.306 1.089-5.322 4.085 1.112 2.48 5.12 4.197 5.275 1.344.121 1.888-2.23 1.614-3.574 2.055 4.642.914 9.509-3.379 10.299zm-15.315-10.926l-1 .125c.757 2.648 2.84 4.731 5.488 5.488l.125-1c-2.194-.683-3.93-2.418-4.613-4.613zm4.869 2.572c-1.293-.508-2.319-1.534-2.827-2.827l-1.025.128c.6 1.746 1.979 3.125 3.725 3.724l.127-1.025zm1.818-1.646c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3zm0-1c1.103 0 2-.897 2-2s-.897-2-2-2-2 .897-2 2 .897 2 2 2zm.146 6.993c-5.208.052-9.146-4.119-9.146-8.993 0-4.962 4.037-9 9-9 4.97 0 9.086 4.073 8.992 9.158.802.648 1.429 1.506 1.747 2.202 1.509-6.877-3.722-13.36-10.739-13.36-6.075 0-11 4.925-11 11 0 6.264 5.272 11.417 11.775 10.961-.262-.541-.49-1.196-.629-1.968zm1.672-13.639c1.293.508 2.319 1.534 2.827 2.828l1.025-.128c-.6-1.746-1.979-3.125-3.725-3.725l-.127 1.025zm.38-3.041l-.125 1c2.195.682 3.931 2.418 4.613 4.613l1-.125c-.755-2.648-2.838-4.732-5.488-5.488z"/></svg>
+                    <p>
+                        <span data-content-lang="en">Cooperation on a joint production with mix/mastering</span>
+                        <span data-content-lang="pl">Współpracy nad wspólnym utworem z mixem/masteringiem</span>
+                    </p>
+                </div>
+                <div class="servSq">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 13v11h12v-11h-12zm2 10h-1v-1h1v1zm0-2h-1v-1h1v1zm0-2h-1v-1h1v1zm0-2h-1v-1h1v1zm0-2h-1v-1h1v1zm7 8h-6v-4h6v4zm0-5h-6v-4h6v4zm2 5h-1v-1h1v1zm0-2h-1v-1h1v1zm0-2h-1v-1h1v1zm0-2h-1v-1h1v1zm0-2h-1v-1h1v1zm-14.073 2.687l-.125 1c-2.648-.756-4.731-2.839-5.488-5.488l1-.125c.682 2.195 2.418 3.93 4.613 4.613zm.127-1.016c-1.745-.599-3.125-1.978-3.725-3.724l1.025-.128c.508 1.293 1.534 2.319 2.827 2.827l-.127 1.025zm.946 5.279c-5.605-.507-10-5.212-10-10.95 0-6.075 4.925-11 11-11s11 4.925 11 11h-2c0-4.962-4.037-9-9-9s-9 4.038-9 9c0 4.624 3.507 8.441 8 8.941v2.009zm2.946-16.621c1.746.599 3.125 1.979 3.725 3.725l-1.025.128c-.508-1.293-1.534-2.32-2.827-2.828l.127-1.025zm-2.946 8.487c-1.163-.413-2-1.512-2-2.816 0-1.657 1.343-3 3-3s3 1.343 3 3h-1c0-1.103-.897-2-2-2s-2 .897-2 2c0 .737.405 1.375 1 1.722v1.094zm8.687-5.014l-1 .125c-.683-2.195-2.418-3.931-4.613-4.613l.125-1c2.649.755 4.732 2.839 5.488 5.488z"/></svg>
+                    <p>
+                        <span data-content-lang="en">Create a music for your production, e.g. your movie e.t.c.</span>
+                        <span data-content-lang="pl">Stworzenia muzyki do twojej produkcji, np. do filmu itp.</span>
+                    </p>
+                </div>
+                <div class="servSq">                    
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M24 20.682c-.002 1.555-1.17 2.318-2.24 2.318-.903 0-1.76-.544-1.76-1.616 0-1.104 1.201-2.118 2.515-2.118.161 0 .323.015.485.047v-4.312l-6 1.229v5.45c-.002 1.556-1.18 2.32-2.258 2.32-.906 0-1.742-.542-1.742-1.61 0-1.106 1.201-2.125 2.518-2.125.16 0 .322.015.484.047v-6.52l7.998-1.792v8.682zm-13-6.682c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3zm0-1c1.103 0 2-.897 2-2s-.897-2-2-2-2 .897-2 2 .897 2 2 2zm-1.818 2.646c-1.293-.508-2.319-1.534-2.827-2.827l-1.025.128c.6 1.746 1.979 3.125 3.725 3.724l.127-1.025zm-4.869-2.572l-1 .125c.757 2.648 2.84 4.731 5.488 5.488l.125-1c-2.194-.683-3.93-2.418-4.613-4.613zm8.505-6.72c1.293.508 2.319 1.534 2.827 2.828l1.025-.128c-.6-1.746-1.979-3.125-3.725-3.725l-.127 1.025zm-1.771 15.644c.082-.734.378-1.441.878-2.045-.304.03-.613.047-.925.047-4.963 0-9-4.038-9-9s4.037-9 9-9c4.912 0 8.91 3.957 8.992 8.849l1.978-.443c-.311-5.798-5.096-10.406-10.97-10.406-6.075 0-11 4.925-11 11s4.925 11 11 11l.047-.002zm2.151-18.685l-.125 1c2.195.682 3.931 2.418 4.613 4.613l1-.125c-.755-2.648-2.838-4.732-5.488-5.488z"/></svg>
+                    <p>
+                        <span data-content-lang="en">Process an existing backing track, e.g. for dance purposes</span>
+                        <span data-content-lang="pl">Edycji istniejących podkładów, np. do tańca</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content" id="work">
+            <h5>
+                <span data-content-lang="en">What do I do?</span>
+                <span data-content-lang="pl">Moje produkcje</span>
+            </h5>
+                <p>
+                    <span data-content-lang="en">Check out my latest song:</span>
+                    <span data-content-lang="pl">Sprawdź moje najnowsze wydanie:</span>
+                </p>
+            <div class="publicTrack">
+                <iframe class="youtube-embed" width="315" height="177.1875" src="https://youtu.be/xCPoFS-uv2c" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1ZU3cvrhE9wWByZrZwHB4v?utm_source=generator&theme=0&si=e9268793c3184904" width="50%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <p>
+                <span data-content-lang="en">And some of my demos:</span>
+                <span data-content-lang="pl">I kilka moich demo:</span>
+            </p>
+            <div class="squares">
+                <div class="servSq">
+                    <p>
+                        <span data-content-lang="en">Trap-like track</span>
+                        <span data-content-lang="pl">Trapowy track</span>
+                    </p>
+                    <audio controls>
+                        <source src="mp3/03.mp3" type="audio/mpeg">
+                            <span data-content-lang="en">Your browser does not support the audio element.</span>
+                            <span data-content-lang="pl">Twoja przeglądarka nie obsługuje elementu audio.</span>
+                        </source>
+                    </audio>
+                </div>
+                <div class="servSq">
+                    <p>
+                        <span data-content-lang="en">Pop-rock song</span>
+                        <span data-content-lang="pl">Utwór pop-rockowy</span>
+                    </p>
+                    <audio controls>
+                        <source src="mp3/01.mp3" type="audio/mpeg">
+                            <span data-content-lang="en">Your browser does not support the audio element.</span>
+                            <span data-content-lang="pl">Twoja przeglądarka nie obsługuje elementu audio.</span>
+                        </source>
+                    </audio>
+                </div>
+                <div class="servSq">
+                    <p>
+                        <span data-content-lang="en">Movie score</span>
+                        <span data-content-lang="pl">Muzyka do filmu</span>
+                    </p>
+                    <audio controls>
+                        <source src="mp3/04.mp3" type="audio/mpeg">
+                            <span data-content-lang="en">Your browser does not support the audio element.</span>
+                            <span data-content-lang="pl">Twoja przeglądarka nie obsługuje elementu audio.</span>
+                        </source>
+                    </audio>
+                </div>
+            </div>
+        </div>
+
+        <div class="content" id="testimonials">
+            <h5><span data-content-lang="en">What others say?</span><span data-content-lang="pl">Co mówią inni?</span></h5>
+            <div class="testimonial-carousel" aria-label="Client testimonials">
+                <button class="testimonial-arrow testimonial-previous" type="button" aria-label="Previous testimonial">
+                    <span>&#10094;</span>
+                </button>
+                <div class="testimonial-viewport">
+                    <div class="testimonial-track">
+                        <article class="testimonial-card">
+                            <img src="png/user.png" alt="" class="testimonial-avatar">
+                            <p>
+                                <span data-content-lang="en">Working with Adam is an&nbsp;absolute pleasure -&nbsp;he is highly professional and incredibly good at what he does.
+                                    If I&nbsp;had to choose someone to create the music, mix and master my song all over again, I&nbsp;wouldn't hesitate to choose Adam.
+                                    We also worked together on creating a&nbsp;full album of Christmas songs as part of the&nbsp;Creative Initiatives Team
+                                    at Stefan Żeromski High School No.&nbsp;2 in&nbsp;Sieradz. Adam created all the backing tracks from scratch for this project as well.
+                                    Even though quite a&nbsp;few years have passed since we worked together, I&nbsp;still look back on that experience with great fondness.</span>
+                                <span data-content-lang="pl">Współpraca to czysta przyjemność -&nbsp;Adam jest bardzo profesjonalny i&nbsp;turbo dobry w&nbsp;swojej pracy.
+                                    Gdybym miała jeszcze raz wybierać osobę, która stworzy muzykę oraz zrobi mix i&nbsp;mastering do mojej piosenki,
+                                    to bez zawahania wybrałabym znowu Adasia.
+                                    Oprócz tego współpracowaliśmy razem przy stworzeniu całej płyty piosenek świątecznych w&nbsp;ramach Zespołu Inicjatyw Twórczych
+                                    II&nbsp;LO im.&nbsp;Stefana Żeromskiego w&nbsp;Sieradzu. Tutaj również Adam stworzył wszystkie podkłady od zera
+                                    -&nbsp;choć minęło ładnych parę lat od naszej współpracy, to nadal bardzo przyjemnie ją wspominam.</span>
+                                </p>
+                            <h6>Zuzia</h6>
+                        </article>
+                        <article class="testimonial-card">
+                            <img src="png/testimonials/user_2.PNG" alt="" class="testimonial-avatar">
+                            <p>
+                                <span data-content-lang="en">I've worked with Adam on several projects -&nbsp;and he absolutely nailed every single one.
+                                    He created an&nbsp;amazing soundtrack for my medium-length film and patiently handled every single revision.
+                                    Adam also took care of the mixing and mastering of a&nbsp;song cover for me.
+                                    How would I&nbsp;describe our collaboration? DTC -&nbsp;dedicated, timely, and&nbsp;patient.<br>Highly&nbsp;recommended!</span>
+                                <span data-content-lang="pl">Współpracowałem z&nbsp;Adamem przy kilku projektach -&nbsp;i&nbsp;absolutnie każdy dowiózł.
+                                    Stworzył genialny soundtrack do mojego filmu średniometrażowego i&nbsp;cierpliwie znosił każdą poprawkę.
+                                    Dodatkowo Adam wykonał dla mnie mix oraz mastering covera piosenki.
+                                    Jak oceniam współpracę? ZTC -&nbsp;zaangażowanie, terminowo, cierpliwie.<br>Szczerze&nbsp;polecam!</span>
+                            </p>
+                            <h6>Patryk</h6>
+                        </article>
+                        <article class="testimonial-card">
+                            <img src="png/user.png" alt="" class="testimonial-avatar">
+                            <p>
+                                <span data-content-lang="en">Throughout our collaboration, Adam carefully incorporates all feedback and requests.
+                                    His work is precise and reliable. He created a&nbsp;fantastic backing track for my song, which helped me reach the Final
+                                    of the Sung Poetry Festival in&nbsp;Włocławek, for which I'm&nbsp;very grateful!
+                                    I&nbsp;recommend Adam's services to anyone looking to have a&nbsp;great instrumental created from scratch.</span>
+                                <span data-content-lang="pl">Podczas współpracy Adam uważnie wdraża wszystkie uwagi i&nbsp;prośby.
+                                    Jego praca jest konkretna i&nbsp;rzetelna.
+                                    Stworzył dla mnie świetny podkład do utworu, z&nbsp;którym udało mi sie dojść
+                                do Finału Festiwalu Poezji Śpiewanej we Włocławku, za co jestem bardzo wdzięczna!
+                                Usługi Adama polecam każdemu, kto potrzebuje od podstaw stworzyć dobry instrumental.</span></p>
+                            <h6>Martyna</h6>
+                        </article>
+                        <article class="testimonial-card">
+                            <img src="png/user.png" alt="" class="testimonial-avatar">
+                            <p>
+                                <span data-content-lang="en">I&nbsp;highly recommend working with Adam. He prepared music tracks for my dance choreographies,
+                                    perfectly matching the&nbsp;music to the character and dynamics of each routine.
+                                    Everything was delivered as&nbsp;agreed, with great attention to detail and a&nbsp;smooth turnaround.</span>
+                                <span data-content-lang="pl">Polecam współpracę z&nbsp;Adamem. Przygotował dla mnie podkłady muzyczne do choreografii tanecznych,
+                                    świetnie dopasowując muzykę do charakteru i&nbsp;dynamiki poszczególnych układów.
+                                    Wszystko zgodnie z&nbsp;ustaleniami, z&nbsp;dbałością o&nbsp;szczegóły i&nbsp;sprawną realizacją.</span>
+                            </p>
+                            <h6>Ula</h6>
+                        </article>
+                        <article class="testimonial-card">
+                            <img src="png/user.png" alt="" class="testimonial-avatar">
+                            <p>
+                                <span data-content-lang="en">Working with Adam on the&nbsp;music for my&nbsp;graduation performance was a&nbsp;smooth and professional experience.
+                                    Beyond excellent editing, he brought out exactly the&nbsp;character and&nbsp;details I&nbsp;cared about most.
+                                    The&nbsp;music editing also supported the dancers -&nbsp;the transitions and seamless blending of&nbsp;individual sections helped the&nbsp;team feel more confident while performing the&nbsp;choreography.
+                                    The&nbsp;final result gave the performance an&nbsp;added sense of flow and cohesion.</span>
+                                <span data-content-lang="pl">Współpraca z&nbsp;Adamem przy przygotowaniu muzyki do mojego spektaklu dyplomowego przebiegła sprawnie i&nbsp;profesjonalnie.
+                                    Poza świetnym montażem, wydobyto z&nbsp;niej dokładnie ten charakter i&nbsp;detale na których najbardziej mi zależało.
+                                    Odpowiednia edycja muzyki była również wsparciem dla tancerzy -&nbsp;przejścia i&nbsp;dopasowanie poszczególnych fragmentów sprawiły,
+                                    że zespół czuł się pewniej w&nbsp;trakcie wykonywania choreografii.
+                                    Efekt końcowy nadał spektaklowi dodatkową płynność i&nbsp;spójność.</span>
+                            </p>
+                            <h6>Natalia</h6>
+                        </article>
+                    </div>
+                </div>
+                <button class="testimonial-arrow testimonial-next" type="button" aria-label="Next testimonial">
+                    <span>&#10095;</span>
+                </button>
+                <div class="testimonial-dots" aria-label="Choose a testimonial"></div>
+            </div>
+        </div>
+
+        <div class="content" id="contact">
+            <h5>
+                <span data-content-lang="en">Keep in touch!</span>
+                <span data-content-lang="pl">Zostańmy w kontakcie!</span>
+            </h5>
+            <form id="contact-form" action="mailto:dvlencemusic@gmail.com" method="post" enctype="text/plain" data-mail-name-en="Name" data-mail-name-pl="Imię" data-mail-email-en="Reply email" data-mail-email-pl="Email" />
+                <input name="name" placeholder="Name" type="text" required data-lang-attribute="placeholder" data-lang-en="Name" data-lang-pl="Imię" />
+                <input name="email" placeholder="Email" type="email" required data-lang-attribute="placeholder" data-lang-en="Email" data-lang-pl="Adres email" />
+                <input name="subject" placeholder="Subject" type="text" required data-lang-attribute="placeholder" data-lang-en="Subject" data-lang-pl="Temat" />
+                <textarea name="message" placeholder="Message" required data-lang-attribute="placeholder" data-lang-en="Message" data-lang-pl="Wiadomość"></textarea>
+                <input class="formBtn" type="submit" value="Send" />
+                <input class="formBtn" type="reset" value="Reset" />
+            </form>
+        </div>
+        
+        <footer>
+            <h6>&copy;&nbsp;<span>2026&nbsp;-&nbsp;</span><span id="currentYear"></span>&nbsp;dvlence&nbsp;|&nbsp;Music Production</h6>
+        </footer>
+
+    </div>
+  
+    <script src="script.js"></script>
+
+</body>
+</html>
