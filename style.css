@@ -553,6 +553,7 @@ iframe {
 	display: flex;
 	flex: 0 0 288px;
 	flex-direction: column;
+	justify-content: center;
 	gap: 9px;
 	width: 288px;
 }
@@ -1109,8 +1110,7 @@ h6 {
 		flex-basis: auto;
 	}
 
-	#work .publicTrack-services .spotify-embed,
-	#work .publicTrack-services .apple-embed {
+	#work .publicTrack-services .spotify-embed {
 		height: 122px;
 	}
 
