@@ -14,6 +14,43 @@ if (window.location.hash) {
 }
 
 document.addEventListener("DOMContentLoaded", function() {
+    const protectedMediaSelector = "img, svg, audio, video, canvas";
+    const preventMediaAction = function(event) {
+        const target = event.target;
+        if (target && target.closest && target.closest(protectedMediaSelector)) {
+            event.preventDefault();
+        }
+    };
+    const preventMediaCopy = function(event) {
+        const clipboardTypes = event.clipboardData && event.clipboardData.types;
+        if (clipboardTypes) {
+            for (let index = 0; index < clipboardTypes.length; index += 1) {
+                if (clipboardTypes[index].indexOf("image/") === 0) {
+                    event.preventDefault();
+                    return;
+                }
+            }
+        }
+
+        const selection = window.getSelection();
+        const anchorNode = selection && selection.anchorNode;
+        const selectionElement = anchorNode && anchorNode.nodeType === 1
+            ? anchorNode
+            : anchorNode && anchorNode.parentElement;
+        if (selectionElement && selectionElement.closest &&
+            selectionElement.closest(protectedMediaSelector)) {
+            event.preventDefault();
+        }
+    };
+
+    document.querySelectorAll("img").forEach(function(image) {
+        image.draggable = false;
+    });
+    document.addEventListener("dragstart", preventMediaAction, true);
+    document.addEventListener("contextmenu", preventMediaAction, true);
+    document.addEventListener("selectstart", preventMediaAction, true);
+    document.addEventListener("copy", preventMediaCopy, true);
+
     const languageButtons = document.querySelectorAll(".language-switch button");
     let activeLanguage = "en";
 
@@ -33,6 +70,155 @@ document.addEventListener("DOMContentLoaded", function() {
             languageButton.setAttribute("aria-pressed", String(isActive));
         });
     };
+
+    const serviceDialog = document.querySelector("#service-details-dialog");
+    const serviceDialogClose = serviceDialog && serviceDialog.querySelector(".service-dialog-close");
+    const serviceCards = document.querySelectorAll("#services .squares .servSq");
+
+    if (serviceDialog && serviceDialogClose) {
+        let dialogIcon = serviceDialog.querySelector(".service-dialog-icon");
+        let activeServiceCard = null;
+        let previousScrollY = null;
+        let previousOverflow = null;
+        const serviceDialogContent = serviceDialog.querySelector(".service-dialog-content");
+        const sharedServiceDialogList = serviceDialog.querySelector(".service-dialog-shared-list");
+        const customServiceDialogList = serviceDialog.querySelector(".service-dialog-custom-list");
+        const previousServiceButton = serviceDialog.querySelector(".service-dialog-previous");
+        const nextServiceButton = serviceDialog.querySelector(".service-dialog-next");
+
+        const lockPageScroll = function(scrollY) {
+            const rootStyle = document.documentElement.style;
+            previousScrollY = scrollY;
+            previousOverflow = {
+                value: rootStyle.getPropertyValue("overflow"),
+                priority: rootStyle.getPropertyPriority("overflow")
+            };
+            rootStyle.setProperty("overflow", "clip");
+        };
+
+        const restorePageScroll = function() {
+            if (!previousOverflow) return;
+
+            const rootStyle = document.documentElement.style;
+            if (previousOverflow.value) {
+                rootStyle.setProperty("overflow", previousOverflow.value, previousOverflow.priority);
+            } else {
+                rootStyle.removeProperty("overflow");
+            }
+            previousOverflow = null;
+            if (previousScrollY !== null) {
+                window.scrollTo(0, previousScrollY);
+                previousScrollY = null;
+            }
+        };
+
+        const closeServiceDialog = function() {
+            if (!serviceDialog.open) return;
+            serviceDialog.close();
+            if (activeServiceCard) activeServiceCard.focus({ preventScroll: true });
+            restorePageScroll();
+            activeServiceCard = null;
+        };
+
+        const openServiceDialog = function(card) {
+            const contentTemplate = card.querySelector("template.service-dialog-content");
+            if (!contentTemplate) {
+                console.error("Missing service dialog content template.", card);
+                return;
+            }
+
+            activeServiceCard = card;
+            const content = contentTemplate.content.cloneNode(true);
+            const serviceListTemplate = content.querySelector(".service-dialog-service-list");
+            while (customServiceDialogList.firstChild) {
+                customServiceDialogList.removeChild(customServiceDialogList.firstChild);
+            }
+            if (serviceListTemplate) {
+                while (serviceListTemplate.firstChild) {
+                    customServiceDialogList.appendChild(serviceListTemplate.firstChild);
+                }
+                serviceListTemplate.parentNode.removeChild(serviceListTemplate);
+                sharedServiceDialogList.hidden = true;
+                customServiceDialogList.hidden = false;
+            } else {
+                sharedServiceDialogList.hidden = false;
+                customServiceDialogList.hidden = true;
+            }
+            while (serviceDialogContent.firstChild) {
+                serviceDialogContent.removeChild(serviceDialogContent.firstChild);
+            }
+            serviceDialogContent.appendChild(content);
+
+            const scrollY = window.pageYOffset;
+            const serviceIcon = card.querySelector("svg");
+            if (serviceIcon) {
+                const clonedIcon = serviceIcon.cloneNode(true);
+                clonedIcon.setAttribute("class", "service-dialog-icon");
+                clonedIcon.setAttribute("aria-hidden", "true");
+                dialogIcon.replaceWith(clonedIcon);
+                dialogIcon = clonedIcon;
+            }
+            if (!serviceDialog.open) {
+                serviceDialog.showModal();
+                lockPageScroll(scrollY);
+                window.scrollTo(0, scrollY);
+            }
+        };
+
+        const navigateServiceDialog = function(direction) {
+            const currentIndex = Array.prototype.indexOf.call(serviceCards, activeServiceCard);
+            if (currentIndex < 0 || serviceCards.length === 0) return;
+            const nextIndex = (currentIndex + direction + serviceCards.length) % serviceCards.length;
+            openServiceDialog(serviceCards[nextIndex]);
+        };
+
+        serviceCards.forEach(function(card) {
+            card.classList.add("service-card");
+            card.setAttribute("role", "button");
+            card.setAttribute("tabindex", "0");
+            card.setAttribute("aria-haspopup", "dialog");
+            card.setAttribute("aria-controls", "service-details-dialog");
+
+            card.addEventListener("click", function() {
+                openServiceDialog(card);
+            });
+            card.addEventListener("keydown", function(event) {
+                if (event.key !== "Enter" && event.key !== " ") return;
+                event.preventDefault();
+                openServiceDialog(card);
+            });
+        });
+
+        serviceDialogClose.addEventListener("click", function() {
+            closeServiceDialog();
+        });
+        previousServiceButton.addEventListener("click", function() {
+            navigateServiceDialog(-1);
+        });
+        nextServiceButton.addEventListener("click", function() {
+            navigateServiceDialog(1);
+        });
+        serviceDialog.addEventListener("click", function(event) {
+            if (event.target === serviceDialog) closeServiceDialog();
+        });
+        serviceDialog.addEventListener("cancel", function(event) {
+            event.preventDefault();
+            closeServiceDialog();
+        });
+        serviceDialog.addEventListener("close", restorePageScroll);
+        serviceDialog.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                closeServiceDialog();
+            } else if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                navigateServiceDialog(-1);
+            } else if (event.key === "ArrowRight") {
+                event.preventDefault();
+                navigateServiceDialog(1);
+            }
+        });
+    }
 
     languageButtons.forEach(function(button) {
         button.addEventListener("click", function() {
@@ -144,21 +330,41 @@ document.addEventListener("DOMContentLoaded", function() {
     updateActiveNavigation();
 
     let sectionSnapLocked = false;
-    let sectionSnapUnlockTimer;
+    let sectionScrollAnimationFrame = null;
+    const scrollToSection = function(section, onComplete) {
+        if (sectionScrollAnimationFrame !== null) {
+            window.cancelAnimationFrame(sectionScrollAnimationFrame);
+        }
+
+        const startY = window.pageYOffset;
+        const targetY = startY + section.getBoundingClientRect().top;
+        const startTime = window.performance.now();
+        const duration = 500;
+        const animateSectionScroll = function(currentTime) {
+            const progress = Math.min((currentTime - startTime) / duration, 1);
+            const easedProgress = progress < 0.5
+                ? 4 * progress * progress * progress
+                : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+            window.scrollTo(0, startY + (targetY - startY) * easedProgress);
+
+            if (progress < 1) {
+                sectionScrollAnimationFrame = window.requestAnimationFrame(animateSectionScroll);
+            } else {
+                sectionScrollAnimationFrame = null;
+                onComplete();
+            }
+        };
+        sectionScrollAnimationFrame = window.requestAnimationFrame(animateSectionScroll);
+    };
 
     /* Jeden ruch kółka/touchpada przełącza na sąsiednią sekcję.
        IE 11 i Edge 12-18 używają tego JS fallback zamiast CSS scroll-snap. */
     window.addEventListener("wheel", function(event) {
+        if (serviceDialog && serviceDialog.open) return;
         if (window.innerWidth <= 1000 || event.deltaY === 0) return;
         event.preventDefault();
 
-        if (sectionSnapLocked) {
-            window.clearTimeout(sectionSnapUnlockTimer);
-            sectionSnapUnlockTimer = window.setTimeout(function() {
-                sectionSnapLocked = false;
-            }, 250);
-            return;
-        }
+        if (sectionSnapLocked) return;
 
         let currentIndex = 0;
         let nearestDistance = Number.POSITIVE_INFINITY;
@@ -176,11 +382,9 @@ document.addEventListener("DOMContentLoaded", function() {
         if (targetIndex === currentIndex) return;
 
         sectionSnapLocked = true;
-        sections[targetIndex].scrollIntoView({ block: "start" });
-
-        sectionSnapUnlockTimer = window.setTimeout(function() {
+        scrollToSection(sections[targetIndex], function() {
             sectionSnapLocked = false;
-        }, 250);
+        });
     }, { passive: false });
 
     const playSectionFadeIn = function(section) {
@@ -219,35 +423,62 @@ document.addEventListener("DOMContentLoaded", function() {
         checkVisibleSections();
     }
 
-    const contactForm = document.querySelector("#contact-form");
-    if (contactForm) {
-        contactForm.addEventListener("reset", function() {
-            const fields = contactForm.querySelectorAll("input:not([type='submit']):not([type='reset']), textarea");
-            for (let i = 0; i < fields.length; i++) {
-                fields[i].value = "";
+    const contactEmail = document.querySelector("#contact-email");
+    const contactWriteButton = document.querySelector("#contact-write");
+    const contactCopyButton = document.querySelector("#contact-copy");
+    if (contactEmail && contactWriteButton && contactCopyButton) {
+        const emailAddress = contactEmail.textContent.trim();
+        const showCopyMessage = function(copied) {
+            if (copied) {
+                const message = activeLanguage === "en"
+                    ? "Email address copied: "
+                    : "Skopiowano adres email: ";
+                window.alert(message + emailAddress);
+                return;
             }
+
+            window.alert(activeLanguage === "en"
+                ? "Failed to copy email address."
+                : "Nie udało się skopiować adresu e-mail.");
+        };
+
+        contactWriteButton.addEventListener("click", function() {
+            window.location.href = "mailto:" + emailAddress;
         });
 
-        contactForm.addEventListener("submit", function(event) {
-            event.preventDefault();
+        contactCopyButton.addEventListener("click", function() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(emailAddress)
+                    .then(function() {
+                        showCopyMessage(true);
+                    })
+                    .catch(function(error) {
+                        console.error("Nie udało się skopiować adresu e-mail.", error);
+                        showCopyMessage(false);
+                    });
+                return;
+            }
 
-            const name = contactForm.querySelector('[name="name"]').value.trim();
-            const email = contactForm.querySelector('[name="email"]').value.trim();
-            const subject = contactForm.querySelector('[name="subject"]').value.trim();
-            const message = contactForm.querySelector('[name="message"]').value.trim();
+            const temporaryInput = document.createElement("textarea");
+            temporaryInput.value = emailAddress;
+            temporaryInput.setAttribute("readonly", "");
+            temporaryInput.style.position = "fixed";
+            temporaryInput.style.opacity = "0";
+            document.body.appendChild(temporaryInput);
+            temporaryInput.select();
 
-            const mailSubject = encodeURIComponent(subject);
-            const nameLabel = contactForm.getAttribute("data-mail-name-" + activeLanguage);
-            const emailLabel = contactForm.getAttribute("data-mail-email-" + activeLanguage);
-            const mailBody = encodeURIComponent(
-                nameLabel + ": " + name + "\n" +
-                emailLabel + ": " + email + "\n\n" +
-                message
-            );
+            let copied = false;
+            try {
+                copied = document.execCommand("copy");
+            } finally {
+                document.body.removeChild(temporaryInput);
+            }
 
-            window.location.href =
-                "mailto:dvlencemusic@gmail.com?subject=" + mailSubject +
-                "&body=" + mailBody;
+            if (copied) {
+                showCopyMessage(true);
+            } else {
+                showCopyMessage(false);
+            }
         });
     }
 
@@ -257,9 +488,10 @@ document.addEventListener("DOMContentLoaded", function() {
             if (!target) return;
 
             event.preventDefault();
-            /* Old browsers: scrollIntoView z "block: start" jest natychmiastowe
-               i dostępne także bez wsparcia dla automatycznej obsługi scroll-behavior. */
-            target.scrollIntoView({ block: "start" });
+            sectionSnapLocked = true;
+            scrollToSection(target, function() {
+                sectionSnapLocked = false;
+            });
             updateActiveNavigation();
 
             window.history.pushState(null, "", link.getAttribute("href"));
