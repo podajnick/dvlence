@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -23,14 +23,16 @@
         </linearGradient>
     </svg>
     
-    <button onclick="topFunction()" class="topButton" id="topButton" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm0 7.58l5.995 5.988-1.416 1.414-4.579-4.574-4.59 4.574-1.416-1.414 6.006-5.988z"/></svg></button>
+    <button onclick="topFunction()" class="topButton" id="topButton" title="" data-lang-attribute="title" data-lang-en="Back&nbsp;to the&nbsp;top" data-lang-pl="Powrót do&nbsp;góry" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm0 7.58l5.995 5.988-1.416 1.414-4.579-4.574-4.59 4.574-1.416-1.414 6.006-5.988z"/></svg></button>
 
     <div class="container">
 
         <header>
             <div class="logo">
-                <a href="index.html" title="dvlence | Music Production">
-                    <svg width="733.45mm" height="135.29mm" version="1.1" viewBox="0 0 733.45 135.29" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><path d="m732.4 103.67v-12.692h-93.73v12.692m0 31.62v-15.867h94.788l-11.238 15.867m11.23-60.06v-15.867h-83.55l-11.238 15.867m-273.71 28.44v-12.692h-93.73v12.692m0 31.62v-15.867h94.788l-11.238 15.867m11.24-60.06v-15.867h-83.55l-11.238 15.867m-103.53 60.06 32.282-46.341-1e-5 -27.451-38.03 53.693h-1.4258l-38.03-53.693-1e-5 27.451 32.282 46.341zm443.28-75.93h-94.788v75.931h94.788v-15.867h-78.922v-44.197h78.922zm-122.48 75.93v-53.529l-15.867-22.402h-78.922v75.931h15.867v-60.064h54.62l8.4347 12.108v47.955zm-260.83 0h15.867v-135.29l-15.867 22.402zm-148.73-135.29 15.867 22.402v112.89h-94.788v-75.931h78.922zm-63.055 119.43h63.055v-44.197h-63.055z"/></svg>
+                <a href="index.html" title="dvlence |&nbsp;Music&nbsp;Production">
+                    <svg width="733.45mm" height="135.29mm" version="1.1" viewBox="0 0 733.45 135.29" xml:space="preserve" xmlns="http://www.w3.org/2000/svg">
+                        <path id="dv" d="m732.39 103.67v-12.692h-93.73v12.692m0 31.62v-15.867h94.788l-11.238 15.867m11.23-60.06v-15.867h-83.55l-11.238 15.867m-273.71 28.44v-12.692h-93.73v12.692m0 31.62v-15.867h94.788l-11.238 15.867m11.24-60.06v-15.867h-83.55l-11.238 15.867m339.75-15.87h-94.788v75.931h94.788v-15.867h-78.922v-44.197h78.922zm-122.48 75.93v-53.529l-15.867-22.402h-78.922v75.931h15.867v-60.064h54.62l8.4347 12.108v47.955zm-260.83 0h15.867v-100.4l-15.864 22.398zm-148.73-100.55 15.863 22.396 4e-3 78.158h-94.788v-75.931h78.922zm-63.055 84.692h63.055v-44.197h-63.055z"/>
+                        <path id="dv" d="m94.787 48.827-15.867-22.402v-26.426l15.867 22.402zm132.87 0 15.867-22.402v-26.426l-15.867 22.402zm-59.97 86.462 32.282-46.341-1e-5 -27.451-38.03 53.693h-1.4258l-38.03-53.693-1e-5 27.451 32.282 46.341z" fill="#f00"/></svg>
                     <h3>Music Production</h3>
                 </a>
             </div>
@@ -62,8 +64,8 @@
         </header>
 
         <div class="language-switch" role="group" aria-label="Language">
-            <button class="is-active" type="button" data-language="pl" aria-label="Polski" aria-pressed="true">pl</button>
-            <button type="button" data-language="en" aria-label="English" aria-pressed="false">en</button>
+            <button class="is-active" type="button" data-language="pl" aria-label="Polski" aria-pressed="true" title="polish">pl</button>
+            <button type="button" data-language="en" aria-label="English" aria-pressed="false" title="english">en</button>
         </div>
 
         <div class="media">
@@ -82,7 +84,7 @@
             <a href="https://music.apple.com/pl/artist/dvlence/6842173055?l=pl" rel="noopener noreferrer" target="_blank" title="AppleMusic">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-apple-music" viewBox="0 0 16 16"><path fill-rule="evenodd" d="m10.995 0 .573.001q.241 0 .483.007c.35.01.705.03 1.051.093.352.063.68.166.999.329a3.36 3.36 0 0 1 1.47 1.468c.162.32.265.648.328 1 .063.347.084.7.093 1.051q.007.241.007.483l.001.573v5.99l-.001.573q0 .241-.008.483c-.01.35-.03.704-.092 1.05a3.5 3.5 0 0 1-.33 1 3.36 3.36 0 0 1-1.468 1.468 3.5 3.5 0 0 1-1 .33 7 7 0 0 1-1.05.092q-.241.007-.483.008l-.573.001h-5.99l-.573-.001q-.241 0-.483-.008a7 7 0 0 1-1.052-.092 3.6 3.6 0 0 1-.998-.33 3.36 3.36 0 0 1-1.47-1.468 3.6 3.6 0 0 1-.328-1 7 7 0 0 1-.093-1.05Q.002 11.81 0 11.568V5.005l.001-.573q0-.241.007-.483c.01-.35.03-.704.093-1.05a3.6 3.6 0 0 1 .329-1A3.36 3.36 0 0 1 1.9.431 3.5 3.5 0 0 1 2.896.1 7 7 0 0 1 3.95.008Q4.19.002 4.432 0h.573zm-.107 2.518-4.756.959H6.13a.66.66 0 0 0-.296.133.5.5 0 0 0-.16.31c-.004.027-.01.08-.01.16v5.952c0 .14-.012.275-.106.39-.095.115-.21.15-.347.177l-.31.063c-.393.08-.65.133-.881.223a1.4 1.4 0 0 0-.519.333 1.25 1.25 0 0 0-.332.995c.031.297.166.582.395.792.156.142.35.25.578.296.236.047.49.031.858-.043.196-.04.38-.102.555-.205a1.4 1.4 0 0 0 .438-.405 1.5 1.5 0 0 0 .233-.55c.042-.202.052-.386.052-.588V6.347c0-.276.08-.35.302-.404.024-.005 3.954-.797 4.138-.833.257-.049.378.025.378.294v3.524c0 .14-.001.28-.096.396-.094.115-.211.15-.348.178l-.31.062c-.393.08-.649.133-.88.223a1.4 1.4 0 0 0-.52.334 1.26 1.26 0 0 0-.34.994c.03.297.174.582.404.792a1.2 1.2 0 0 0 .577.294c.237.048.49.03.858-.044.197-.04.381-.098.556-.202a1.4 1.4 0 0 0 .438-.405q.173-.252.233-.549a2.7 2.7 0 0 0 .044-.589V2.865c0-.273-.143-.443-.4-.42-.04.003-.383.064-.424.073"/></svg>
             </a>
-            <a href="#contact" title="Contact">
+            <a href="#contact" title="" data-lang-attribute="title" data-lang-en="Contact" data-lang-pl="Kontakt">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l-12-9.725v15.438h24v-15.438l-12 9.725z"/></svg>
             </a>
         </div>
@@ -112,12 +114,31 @@
             </h5>
             <p>
                 <span data-content-lang="en">My name is <strong>Adam</strong>.<br>
-                I'm a&nbsp;self-taught <strong>music producer</strong> with over <strong>12 years</strong> of experience.<br>
-                I&nbsp;blend atmospheric synths and driving drum grooves with an ear for catchy melodies.
-                I&nbsp;focus on creating emotionally driven productions.</span>
-                <span data-content-lang="pl">Jestem <strong>Adam</strong>.<br>
-                Jestem <strong>producentem muzycznym</strong> z ponad <strong>12-letnim</strong> doświadczeniem.<br>
-                Łączę atmosferyczne syntezatory i dynamiczne perkusje z refleksją dla zapamiętanych melodi.</span>
+                    I'm a&nbsp;self-taught <strong>music producer</strong> with <strong>12 years</strong> of experience.<br>
+
+                    <span id="white-text">I&nbsp;explore new sounds, combining DAW production with guitar playing and creating synth textures
+                        to&nbsp;develop my own interpretation of electronic music.<br>
+                        My main influences lie in hybrid forms of post-punk, downtempo, trip-hop and synth ambient,
+                        moving towards experimental music /&nbsp;IDM<br>
+                        -&nbsp;exploring the emotional richness of sounds that defy musical classification.
+                    </span><br>
+
+                    <span><strong>However, I can adapt to any musical genre, which is reflected in my wide range of <a href="#services" title="My offer">collaboration offers</a>.</strong></span>
+
+                </span>
+
+                <span data-content-lang="pl">Mam na imię <strong>Adam</strong>.<br>
+                    Jestem <strong>producentem muzycznym</strong> z <strong>12-letnim</strong> doświadczeniem.<br>
+
+                    <span id="white-text">Poszukuję nowych brzmień, łącząc pracę w&nbsp;DAW z&nbsp;grą na gitarze
+                        i&nbsp;tworzeniem tekstur syntezatorowych, tworząc własną interpretację muzyki elektronicznej.<br>
+                        Moje główne rejony to hybrydy post-punku, downtempo, trip-hopu i&nbsp;synth-ambientu,
+                        zmierzające w&nbsp;stronę muzyki eksperymentalnej /&nbsp;IDM<br>
+                        -&nbsp;odkrywam emocjonalne bogactwo niesklasyfikowanych muzycznie treści.
+                    </span><br>
+
+                    <span><strong>Potrafię jednak odnaleźć się w&nbsp;każdym nurcie muzycznym, stąd moja szeroka <a href="#services" title="Moja oferta">oferta współpracy</a>.</strong></span>
+                </span>
             </p>
             <div class="about-images" aria-hidden="true">
                 <div class="about-image-frame">
@@ -138,67 +159,55 @@
                 <span data-content-lang="pl">Co&nbsp;ofertuję?</span>
             </h5>
             <p>
-                <span data-content-lang="en">In addition to my own productions, I am also open to collaboration on:</span>
-                <span data-content-lang="pl">Oprócz moich własnych produkcji, oferuję również poniższe usługi:</span>
+                <span data-content-lang="en">Click on an&nbsp;individual tile to&nbsp;learn more:</span>
+                <span data-content-lang="pl">Kliknij pojedyńczy kafelek, by&nbsp;dowiedzieć się więcej:</span>
             </p>
-            <div class="squares">
+            <div class="squares" title="" data-lang-attribute="title" data-lang-en="Check&nbsp;the&nbsp;offer" data-lang-pl="Sprawdź&nbsp;ofertę">
                 <div class="servSq">
                     <svg width="296.51mm" height="247.09mm" version="1.1" viewBox="0 0 296.51 247.09" xmlns="http://www.w3.org/2000/svg"><g transform="translate(69.585 -17.462)"><path d="m37.045 209.64h-23.787v47.573h23.787zm0-23.786h-23.787v11.893h23.787zm35.68-35.68h-23.787v107.04h23.787zm0-23.787h-23.787v11.893h23.787zm35.68 59.466h-23.786v71.359h23.786zm0-23.787h-23.786v11.893h23.786zm35.68 71.359h-23.787v23.787h23.787zm0-23.786h-23.787v11.893h23.787zm-157.88 54.922c-36.459-7.5361-55.794-38.176-55.794-67.951 0-32.307 21.386-64.22 65.27-67.951-17.482 19.656-28.206 45.811-28.206 74.128 0 22.016 7.635 44.477 18.73 61.773zm240.72-67.951c0 29.763-19.15 60.402-55.597 67.951 11.083-17.296 18.532-39.758 18.532-61.773 0-28.317-10.724-54.472-28.206-74.128 43.884 3.7449 65.27 35.655 65.27 67.951zm-62.688-92.5c11.638 1.0366 22.016 3.6329 31.246 7.425-15.691-54.213-57.647-94.069-116.81-94.069-59.13 0-100.98 39.844-116.65 93.982 9.1919-3.7449 19.545-6.3253 31.134-7.3512 16.642-31.356 47.467-49.913 85.52-49.839 38.065-0.0933 68.915 18.482 85.569 49.851z" stroke-width=".26458"/></g></svg>
                     <p>
-                        <span data-content-lang="en">Mix and mastering of your recorded song</span>
-                        <span data-content-lang="pl">Mix i mastering Twojego utworu</span>
+                        <span data-content-lang="en">Mix&nbsp;&amp;&nbsp;mastering</span>
+                        <span data-content-lang="pl">Mix&nbsp;i&nbsp;mastering</span>
                     </p>
                     <template class="service-dialog-content">
-                        <h5 id="service-dialog-title">
-                            <span data-content-lang="en">Mix &amp; mastering</span>
-                            <span data-content-lang="pl">Mix i mastering</span>
-                        </h5>
                         <h6 class="service-dialog-subtitle">
                             <span>120&nbsp;zł&nbsp;*</span>
                         </h6>
                         <p class="service-dialog-description">
-                            <span data-content-lang="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer at lectus vitae justo.</span>
-                            <span data-content-lang="pl">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer at lectus vitae justo.</span>
+                            <span data-content-lang="en">Lorem ipsum</span>
+                            <span data-content-lang="pl">Lorem ipsum</span>
                         </p>
                     </template>
                 </div>
                 <div class="servSq">
                     <svg width="296.51mm" height="247.09mm" version="1.1" viewBox="0 0 296.51 247.09" xmlns="http://www.w3.org/2000/svg"><g transform="translate(69.585 -17.462)"><path d="m-13.791 264.56c-36.459-7.5361-55.794-38.176-55.794-67.951 0-32.307 21.386-64.22 65.27-67.951-17.482 19.656-28.206 45.811-28.206 74.128 0 22.016 7.635 44.477 18.73 61.773zm240.72-67.951c0 29.763-19.15 60.402-55.596 67.951 11.082-17.296 18.532-39.758 18.532-61.773 0-28.317-10.724-54.472-28.206-74.128 43.884 3.7449 65.27 35.655 65.27 67.951zm-62.688-92.5c11.638 1.0366 22.016 3.6329 31.246 7.425-15.691-54.213-57.647-94.069-116.81-94.069-59.13 0-100.98 39.844-116.65 93.982 9.1919-3.7449 19.545-6.3253 31.134-7.3512 16.642-31.356 47.467-49.913 85.52-49.839 38.065-0.0933 68.915 18.482 85.569 49.851zm-175.03 76.795h12.841v-8.1705c0-10.18 2.7499-13.617 10.894-13.617 8.144 0 10.894 3.4371 10.894 13.617v8.1705h10.894v-13.617c0-16.122 1.6812-19.064 10.894-19.064 9.2126 0 10.894 2.9427 10.894 19.064v13.617h10.894v-24.511c0-22.696 0.20085-24.713 2.7233-27.235 3.6967-3.6963 12.645-3.6963 16.341 0 2.5218 2.5218 2.7237 4.5392 2.7237 27.235v24.511h10.894v-8.1705c0-10.18 2.7499-13.617 10.894-13.617 8.144 0 10.894 3.4371 10.894 13.617v8.1705h10.894v-13.617c0-16.122 1.6813-19.064 10.894-19.064 9.2121 0 10.894 2.9427 10.894 19.064v13.617h13.356c6.6834 0 6.3986 21.788 0 21.788h-13.356v13.618c0 16.122-1.6822 19.064-10.894 19.064-9.2124 0-10.894-2.9427-10.894-19.064v-13.618h-10.894v8.1705c0 10.18-2.7503 13.617-10.894 13.617-8.1442 0-10.894-3.4372-10.894-13.617v-8.1705h-10.894v24.511c0 22.696-0.20066 24.713-2.7237 27.235-3.6963 3.6963-12.645 3.6963-16.341 0-2.5214-2.5218-2.7233-4.5392-2.7233-27.235v-24.511h-10.894v13.618c0 16.122-1.6819 19.064-10.894 19.064-9.2128 0-10.894-2.9427-10.894-19.064v-13.618h-10.894v8.1705c0 10.18-2.7503 13.617-10.894 13.617-8.1442 0-10.894-3.4372-10.894-13.617v-8.1705h-12.841c-6.1258 0-6.3707-21.788 0-21.788z" stroke-width=".26458"/></g></svg>
                     <p>
-                        <span data-content-lang="en">Create a backing track fot your song / project</span>
-                        <span data-content-lang="pl">Stworzenie podkładu muzycznego do Twojej piosenki</span>
+                        <span data-content-lang="en">Music&nbsp;production</span>
+                        <span data-content-lang="pl">Produkcja&nbsp;muzyczna</span>
                     </p>
                     <template class="service-dialog-content">
-                        <h5 id="service-dialog-title">
-                            <span data-content-lang="en">Backing track</span>
-                            <span data-content-lang="pl">Podkład do Twojej piosenki</span>
-                        </h5>
                         <h6 class="service-dialog-subtitle">
-                            <span>200&nbsp;zł&nbsp;*</span>
+                            <span>350&nbsp;zł&nbsp;*</span>
                         </h6>
                         <p class="service-dialog-description">
-                            <span data-content-lang="en">Lorem ipsum dolor sit amet, sed do eiusmod tempor incididunt ut labore et dolore magna.</span>
-                            <span data-content-lang="pl">Lorem ipsum dolor sit amet, sed do eiusmod tempor incididunt ut labore et dolore magna.</span>
+                            <span data-content-lang="en">Lorem ipsum</span>
+                            <span data-content-lang="pl">Lorem ipsum</span>
                         </p>
                     </template>
                 </div>
-                <div class="servSq">                    
-                    <svg width="296.51mm" height="247.09mm" version="1.1" viewBox="0 0 296.51 247.09" xmlns="http://www.w3.org/2000/svg"><g transform="translate(69.585 -17.462)"><path d="m-13.791 264.56c-36.459-7.5361-55.794-38.176-55.794-67.951 0-32.307 21.386-64.22 65.27-67.951-17.482 19.656-28.206 45.811-28.206 74.128 0 22.016 7.6349 44.477 18.73 61.773zm240.72-67.951c0 29.763-19.15 60.402-55.596 67.951 11.082-17.296 18.532-39.758 18.532-61.773 0-28.317-10.724-54.472-28.206-74.128 43.884 3.7449 65.27 35.655 65.27 67.951zm-62.688-92.5c11.638 1.0366 22.016 3.6329 31.246 7.425-15.691-54.213-57.647-94.069-116.81-94.069-59.13 0-100.98 39.844-116.65 93.982 9.192-3.7449 19.545-6.3253 31.134-7.3512 16.642-31.356 47.467-49.913 85.52-49.839 38.065-0.0933 68.915 18.482 85.569 49.851zm-85.73 100.87c21.569 10.421 46.577 22.542 52.659 25.476 11.47 5.5374 21.985-9.0006 21.985-9.0006l-54.378-26.323zm-49.22 42.879c4.2576 0 8.6456-0.95935 12.811-2.9836 12.06-5.8614 18.329-18.693 15.504-30.235-1.6136-6.5839 1.837-7.4808 7.1069-10.041l88.07-42.767s-10.552-14.507-22.01-8.9446c-7.0384 3.4196-35.311 17.111-59.673 28.97l-6.114-2.9524c-5.2755-2.5476-8.7265-3.4383-7.1315-10.022 2.7994-11.554-3.5006-24.373-15.579-30.197-4.1521-1.9994-8.5217-2.9462-12.749-2.9462-14.344 0-25.107 10.564-25.107 23.676 0 9.854 6.1201 19.658 16.219 24.747 10.086 5.0827 17.162 1.121 27.186 6.0108l3.1286 1.526-3.4261 1.6818c-10.012 4.9145-17.094 0.97156-27.168 6.0793-10.08 5.1014-16.169 14.899-16.169 24.728 0 13.13 10.794 23.669 25.101 23.67zm15.858-79.822c-3.0352 6.3659-11.644 8.5833-19.192 4.9394-7.5538-3.6376-11.228-11.791-8.1994-18.163 3.0352-6.3659 11.644-8.5895 19.198-4.9457 7.5538 3.6438 11.222 11.797 8.1932 18.169zm22.611 22.579c0-2.5787 2.0784-4.6716 4.6553-4.6716 2.5695 0 4.6554 2.0929 4.6554 4.6716s-2.0859 4.6716-4.6554 4.6716-4.6553-2.0929-4.6553-4.6716zm-42.064 20.013c7.5414-3.6625 16.163-1.47 19.21 4.8958 3.0473 6.3658-0.6078 14.526-8.1498 18.182-7.5414 3.6625-16.157 1.4639-19.204-4.902-3.0543-6.3597 0.6026-14.513 8.1432-18.176z" stroke-width=".26458"/></g></svg>
+                <div class="servSq">
+                    <svg width="296.51mm" height="247.09mm" version="1.1" viewBox="0 0 296.51 247.09" xmlns="http://www.w3.org/2000/svg"><g transform="translate(69.585 -17.462)"><path d="m-13.791 264.56c-36.459-7.5361-55.794-38.176-55.794-67.951 0-32.307 21.386-64.22 65.27-67.951-17.482 19.656-28.206 45.811-28.206 74.128 0 22.016 7.635 44.477 18.73 61.773zm240.72-67.951c0 29.763-19.15 60.402-55.596 67.951 11.082-17.296 18.532-39.758 18.532-61.773 0-28.317-10.724-54.472-28.206-74.128 43.884 3.7449 65.27 35.655 65.27 67.951zm-62.688-92.5c11.638 1.0366 22.016 3.6329 31.246 7.425-15.691-54.213-57.647-94.069-116.81-94.069-59.13 0-100.98 39.844-116.65 93.982 9.1919-3.7449 19.545-6.3253 31.134-7.3512 16.642-31.356 47.467-49.913 85.52-49.839 38.065-0.0933 68.915 18.482 85.569 49.851zm-175.03 76.795h12.841v-8.1705c0-10.18 2.7499-13.617 10.894-13.617 8.144 0 10.894 3.4371 10.894 13.617v8.1705h10.894v-13.617c0-16.122 1.6812-19.064 10.894-19.064 9.2126 0 10.894 2.9427 10.894 19.064v13.617h10.894v-24.511c0-22.696 0.20085-24.713 2.7233-27.235 3.6967-3.6963 12.645-3.6963 16.341 0 2.5218 2.5218 2.7237 4.5392 2.7237 27.235v24.511h10.894v-8.1705c0-10.18 2.7499-13.617 10.894-13.617 8.144 0 10.894 3.4371 10.894 13.617v8.1705h10.894v-13.617c0-16.122 1.6813-19.064 10.894-19.064 9.2121 0 10.894 2.9427 10.894 19.064v13.617h13.356c6.6834 0 6.3986 21.788 0 21.788h-13.356v13.618c0 16.122-1.6822 19.064-10.894 19.064-9.2124 0-10.894-2.9427-10.894-19.064v-13.618h-10.894v8.1705c0 10.18-2.7503 13.617-10.894 13.617-8.1442 0-10.894-3.4372-10.894-13.617v-8.1705h-10.894v24.511c0 22.696-0.20066 24.713-2.7237 27.235-3.6963 3.6963-12.645 3.6963-16.341 0-2.5214-2.5218-2.7233-4.5392-2.7233-27.235v-24.511h-10.894v13.618c0 16.122-1.6819 19.064-10.894 19.064-9.2128 0-10.894-2.9427-10.894-19.064v-13.618h-10.894v8.1705c0 10.18-2.7503 13.617-10.894 13.617-8.1442 0-10.894-3.4372-10.894-13.617v-8.1705h-12.841c-6.1258 0-6.3707-21.788 0-21.788z" stroke-width=".26458"/></g></svg>
                     <p>
-                        <span data-content-lang="en">Process an existing backing track, e.g. for dance purposes</span>
-                        <span data-content-lang="pl">Edycja istniejącego podkładu, np. do tańca</span>
+                        <span data-content-lang="en">Music&nbsp;production</span>
+                        <span data-content-lang="pl">Produkcja&nbsp;muzyczna</span>
                     </p>
                     <template class="service-dialog-content">
-                        <h5 id="service-dialog-title">
-                            <span data-content-lang="en">Backing track for dance</span>
-                            <span data-content-lang="pl">Podkład do tańca</span>
-                        </h5>
                         <h6 class="service-dialog-subtitle">
-                            <span>40&nbsp;zł&nbsp;*</span>
+                            <span>350&nbsp;zł&nbsp;*</span>
                         </h6>
                         <p class="service-dialog-description">
-                            <span data-content-lang="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vitae urna in risus.</span>
-                            <span data-content-lang="pl">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vitae urna in risus.</span>
+                            <span data-content-lang="en">Lorem ipsum</span>
+                            <span data-content-lang="pl">Lorem ipsum</span>
                         </p>
                     </template>
                 </div>
@@ -209,17 +218,13 @@
                         <span data-content-lang="pl">Koperacja muzyczne</span>
                     </p>
                     <template class="service-dialog-content">
-                        <h5 id="service-dialog-title">
-                            <span data-content-lang="en">Music collaboration</span>
-                            <span data-content-lang="pl">Współpraca muzyczna</span>
-                        </h5>
                         <h6 class="service-dialog-subtitle">
                             <span data-content-lang="en">50/50&nbsp;royalty&nbsp;split&nbsp;*</span>
                             <span data-content-lang="pl">podział&nbsp;tantiem&nbsp;50/50&nbsp;*</span>
                         </h6>
                         <p class="service-dialog-description">
-                            <span data-content-lang="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam faucibus, neque at.</span>
-                            <span data-content-lang="pl">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam faucibus, neque at.</span>
+                            <span data-content-lang="en">Lorem ipsum</span>
+                            <span data-content-lang="pl">Lorem ipsum</span>
                         </p>
                         <ul class="service-dialog-service-list">
                             <li>
@@ -229,43 +234,19 @@
                         </ul>
                     </template>
                 </div>
-                <div class="servSq">
-                    <svg width="296.51mm" height="247.09mm" version="1.1" viewBox="0 0 296.51 247.09" xmlns="http://www.w3.org/2000/svg"><g transform="translate(69.585 -17.462)"><path d="m-13.791 264.56c-36.459-7.5361-55.794-38.176-55.794-67.951 0-32.307 21.386-64.22 65.27-67.951-17.482 19.656-28.206 45.811-28.206 74.128 0 22.016 7.635 44.477 18.73 61.773zm240.72-67.951c0 29.763-19.15 60.402-55.597 67.951 11.082-17.296 18.532-39.758 18.532-61.773 0-28.317-10.724-54.472-28.206-74.128 43.884 3.7449 65.27 35.655 65.27 67.951zm-62.688-92.5c11.638 1.0366 22.016 3.6329 31.246 7.425-15.691-54.213-57.647-94.069-116.81-94.069-59.13 0-100.98 39.844-116.65 93.982 9.192-3.7449 19.545-6.3253 31.134-7.3512 16.642-31.356 47.467-49.913 85.52-49.839 38.065-0.0933 68.915 18.482 85.569 49.851zm-147.09 30.91v113.56h123.03v-113.56zm20.505 103.24h-10.252v-10.324h10.252zm0-20.647h-10.252v-10.323h10.252zm0-20.647h-10.252v-10.323h10.252zm0-20.647h-10.252v-10.324h10.252zm0-20.647h-10.252v-10.323h10.252zm71.769 82.588h-61.516v-41.294h61.516zm0-51.618h-61.516v-41.294h61.516zm20.505 51.618h-10.253v-10.324h10.253zm0-20.647h-10.253v-10.323h10.253zm0-20.647h-10.253v-10.323h10.253zm0-20.647h-10.253v-10.324h10.253zm0-20.647h-10.253v-10.323h10.253z" stroke-width=".26458"/></g></svg>                   
-                    <p>
-                        <span data-content-lang="en">Create a backing track fot your projekt, eg. soundtrack to your movie</span>
-                        <span data-content-lang="pl">Stworzenie muzyki do Twojego projektu, np. do filmu</span>
-                    </p>
-                    <template class="service-dialog-content">
-                        <h5 id="service-dialog-title">
-                            <span data-content-lang="en">Soundtrack for your project</span>
-                            <span data-content-lang="pl">Muzyka do Twojego projektu</span>
-                        </h5>
-                        <h6 class="service-dialog-subtitle">
-                            <span>200&nbsp;zł&nbsp;*</span>
-                        </h6>
-                        <p class="service-dialog-description">
-                            <span data-content-lang="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean posuere interdum.</span>
-                            <span data-content-lang="pl">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean posuere interdum.</span>
-                        </p>
-                    </template>
-                </div>
                 <div class="servSq">                    
-                    <svg width="296.51mm" height="247.09mm" version="1.1" viewBox="0 0 296.51 247.09" xmlns="http://www.w3.org/2000/svg"><g transform="translate(69.585 -17.462)"><path d="m-13.791 264.56c-36.459-7.5361-55.794-38.176-55.794-67.951 0-32.307 21.386-64.22 65.27-67.951-17.482 19.656-28.206 45.811-28.206 74.128 0 22.016 7.6349 44.477 18.73 61.773zm240.72-67.951c0 29.763-19.15 60.402-55.596 67.951 11.082-17.296 18.532-39.758 18.532-61.773 0-28.317-10.724-54.472-28.206-74.128 43.884 3.7449 65.27 35.655 65.27 67.951zm-62.688-92.5c11.638 1.0366 22.016 3.6329 31.246 7.425-15.691-54.213-57.647-94.069-116.81-94.069-59.13 0-100.98 39.844-116.65 93.982 9.1919-3.7449 19.545-6.3253 31.134-7.3512 16.642-31.356 47.467-49.913 85.52-49.839 38.065-0.0933 68.915 18.482 85.569 49.851zm-54.667 127.88c-17.073 17.073-44.741 17.073-61.815 0-17.073-17.073-17.073-44.752 0-61.814 17.073-17.073 44.752-17.073 61.815 0 17.073 17.062 17.073 44.742 0 61.814zm-33.324-42.17-14.662-14.661-8.8349 8.8354 14.672 14.661zm77.116 15.803v-9.0806h-10.799c-0.3628-5.453-1.452-10.713-3.1135-15.707l9.9981-4.1294c-1.0042-2.8795-2.1535-5.6877-3.4804-8.3873l-10.009 4.1402c-2.4237-4.823-5.4207-9.294-8.9206-13.327l7.6616-7.651c-2.0045-2.2625-4.1617-4.4177-6.4348-6.4237l-7.6504 7.6509c-3.9162-3.4159-8.2701-6.3491-12.943-8.7286l4.2148-9.9662c-2.7101-1.3349-5.5062-2.5166-8.3765-3.5329l-4.1936 9.9663c-5.1115-1.7503-10.521-2.8594-16.112-3.2546v-10.809h-9.0806v10.788c-5.4526 0.4033-10.713 1.4519-15.707 3.1175l-4.1402-9.9981c-2.8795 0.99209-5.6871 2.1536-8.3867 3.4804l4.1402 10.009c-4.8125 2.4117-9.294 5.4207-13.328 8.9205l-7.6505-7.6505c-2.2627 2.0044-4.4179 4.1507-6.4238 6.4237l7.6505 7.6505c-3.4037 3.9281-6.3487 8.27-8.7281 12.943l-9.9667-4.204c-1.3429 2.698-2.5166 5.4953-3.5329 8.3761l9.9555 4.1939c-1.7382 5.111-2.8595 10.51-3.2426 16.112h-10.788v9.0806h10.798c0.4034 5.4417 1.4521 10.702 3.1174 15.696l-9.9979 4.1402c0.9918 2.8795 2.1535 5.6768 3.4764 8.3975l9.9986-4.1398c2.4237 4.823 5.4205 9.2831 8.9308 13.317l-7.7788 7.7679 6.4344 6.4024 14.203-14.192c-11.898-10.094-19.463-25.151-19.463-41.936 0-30.315 24.67-54.975 54.975-54.975 30.305 0 54.975 24.67 54.975 54.975 0 16.785-7.5653 31.841-19.463 41.936l14.085 14.096c2.2743-2.0044 4.4176-4.1616 6.4346-6.4237l-7.6616-7.6614c3.404-3.9281 6.3487-8.2591 8.7286-12.933l9.9767 4.204c1.3431-2.6981 2.5166-5.4953 3.5329-8.3656l-9.9663-4.2044c1.7502-5.111 2.8594-10.51 3.2545-16.102z" stroke-width=".26458"/></g></svg>
+                    <svg width="296.51mm" height="247.09mm" version="1.1" viewBox="0 0 296.51 247.09" xmlns="http://www.w3.org/2000/svg"><g transform="translate(69.585 -17.462)"><path d="m-13.791 264.56c-36.459-7.5361-55.794-38.176-55.794-67.951 0-32.307 21.386-64.22 65.27-67.951-17.482 19.656-28.206 45.811-28.206 74.128 0 22.016 7.6349 44.477 18.73 61.773zm240.72-67.951c0 29.763-19.15 60.402-55.596 67.951 11.082-17.296 18.532-39.758 18.532-61.773 0-28.317-10.724-54.472-28.206-74.128 43.884 3.7449 65.27 35.655 65.27 67.951zm-62.688-92.5c11.638 1.0366 22.016 3.6329 31.246 7.425-15.691-54.213-57.647-94.069-116.81-94.069-59.13 0-100.98 39.844-116.65 93.982 9.192-3.7449 19.545-6.3253 31.134-7.3512 16.642-31.356 47.467-49.913 85.52-49.839 38.065-0.0933 68.915 18.482 85.569 49.851zm-85.73 100.87c21.569 10.421 46.577 22.542 52.659 25.476 11.47 5.5374 21.985-9.0006 21.985-9.0006l-54.378-26.323zm-49.22 42.879c4.2576 0 8.6456-0.95935 12.811-2.9836 12.06-5.8614 18.329-18.693 15.504-30.235-1.6136-6.5839 1.837-7.4808 7.1069-10.041l88.07-42.767s-10.552-14.507-22.01-8.9446c-7.0384 3.4196-35.311 17.111-59.673 28.97l-6.114-2.9524c-5.2755-2.5476-8.7265-3.4383-7.1315-10.022 2.7994-11.554-3.5006-24.373-15.579-30.197-4.1521-1.9994-8.5217-2.9462-12.749-2.9462-14.344 0-25.107 10.564-25.107 23.676 0 9.854 6.1201 19.658 16.219 24.747 10.086 5.0827 17.162 1.121 27.186 6.0108l3.1286 1.526-3.4261 1.6818c-10.012 4.9145-17.094 0.97156-27.168 6.0793-10.08 5.1014-16.169 14.899-16.169 24.728 0 13.13 10.794 23.669 25.101 23.67zm15.858-79.822c-3.0352 6.3659-11.644 8.5833-19.192 4.9394-7.5538-3.6376-11.228-11.791-8.1994-18.163 3.0352-6.3659 11.644-8.5895 19.198-4.9457 7.5538 3.6438 11.222 11.797 8.1932 18.169zm22.611 22.579c0-2.5787 2.0784-4.6716 4.6553-4.6716 2.5695 0 4.6554 2.0929 4.6554 4.6716s-2.0859 4.6716-4.6554 4.6716-4.6553-2.0929-4.6553-4.6716zm-42.064 20.013c7.5414-3.6625 16.163-1.47 19.21 4.8958 3.0473 6.3658-0.6078 14.526-8.1498 18.182-7.5414 3.6625-16.157 1.4639-19.204-4.902-3.0543-6.3597 0.6026-14.513 8.1432-18.176z" stroke-width=".26458"/></g></svg>
                     <p>
-                        <span data-content-lang="en">Service 6</span>
-                        <span data-content-lang="pl">Usługa 6</span>
+                        <span data-content-lang="en">Process an&nbsp;existing track</span>
+                        <span data-content-lang="pl">Edycja istniejącego podkładu</span>
                     </p>
                     <template class="service-dialog-content">
-                        <h5 id="service-dialog-title">
-                            <span data-content-lang="en">X</span>
-                            <span data-content-lang="pl">X</span>
-                        </h5>
                         <h6 class="service-dialog-subtitle">
-                            <span>x&nbsp;zł&nbsp;*</span>
+                            <span>40&nbsp;zł&nbsp;*</span>
                         </h6>
                         <p class="service-dialog-description">
-                            <span data-content-lang="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer sed felis eget.</span>
-                            <span data-content-lang="pl">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer sed felis eget.</span>
+                            <span data-content-lang="en">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vitae urna in risus.</span>
+                            <span data-content-lang="pl">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vitae urna in risus.</span>
                         </p>
                     </template>
                 </div>
@@ -425,8 +406,8 @@
 
         <div class="content" id="contact">
             <h5>
-                <span data-content-lang="en">Keep&nbsp;in&nbsp;touch!</span>
-                <span data-content-lang="pl">Zostańmy&nbsp;w&nbsp;kontakcie!</span>
+                <span data-content-lang="en">Keep in&nbsp;touch!</span>
+                <span data-content-lang="pl">Zostańmy w&nbsp;kontakcie!</span>
             </h5>
             <div class="contact-details">
                 <p id="contact-email">dvlencemusic@gmail.com</p>
@@ -452,11 +433,11 @@
     </div>
   
     <dialog class="service-dialog" id="service-details-dialog" aria-labelledby="service-dialog-title">
-        <button class="service-dialog-close" type="button" aria-label="Close dialog / Zamknij okno">&times;</button>
-        <button class="testimonial-arrow testimonial-previous service-dialog-previous" type="button" aria-label="Previous service / Poprzednia usługa">
+        <button class="service-dialog-close" type="button" title="" data-lang-attribute="title" data-lang-en="Close" data-lang-pl="Zamknij" aria-label="Close dialog / Zamknij okno">&times;</button>
+        <button class="testimonial-arrow testimonial-previous service-dialog-previous" type="button" title="" data-lang-attribute="title" data-lang-en="Previous&nbsp;offer" data-lang-pl="Poprzednia&nbsp;oferta" aria-label="Previous service / Poprzednia usługa">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm0 7.58l5.995 5.988-1.416 1.414-4.579-4.574-4.59 4.574-1.416-1.414 6.006-5.988z"/></svg>
         </button>
-        <button class="testimonial-arrow testimonial-next service-dialog-next" type="button" aria-label="Next service / Następna usługa">
+        <button class="testimonial-arrow testimonial-next service-dialog-next" type="button" title="" data-lang-attribute="title" data-lang-en="Next&nbsp;offer" data-lang-pl="Następna&nbsp;oferta" aria-label="Next service / Następna usługa">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm0 7.58l5.995 5.988-1.416 1.414-4.579-4.574-4.59 4.574-1.416-1.414 6.006-5.988z"/></svg>
         </button>
         <svg class="service-dialog-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"></svg>
