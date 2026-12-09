@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", function() {
         activeLanguage = language;
         document.documentElement.lang = language;
 
-        document.querySelectorAll('[data-lang-attribute="placeholder"]').forEach(function(element) {
+        document.querySelectorAll("[data-lang-attribute]").forEach(function(element) {
             const attributeName = element.getAttribute("data-lang-attribute");
             const languageContent = element.getAttribute("data-lang-" + language);
             if (languageContent !== null) element.setAttribute(attributeName, languageContent);
@@ -127,8 +127,21 @@ document.addEventListener("DOMContentLoaded", function() {
                 return;
             }
 
+            const cardTitle = card.querySelector("p");
+            if (!cardTitle) {
+                console.error("Missing service dialog title.", card);
+                return;
+            }
+
             activeServiceCard = card;
             const content = contentTemplate.content.cloneNode(true);
+            const dialogTitle = document.createElement("h5");
+            dialogTitle.id = "service-dialog-title";
+            Array.prototype.forEach.call(cardTitle.childNodes, function(node) {
+                dialogTitle.appendChild(node.cloneNode(true));
+            });
+            content.insertBefore(dialogTitle, content.firstChild);
+
             const serviceListTemplate = content.querySelector(".service-dialog-service-list");
             while (customServiceDialogList.firstChild) {
                 customServiceDialogList.removeChild(customServiceDialogList.firstChild);
