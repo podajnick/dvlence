@@ -46,7 +46,7 @@ html::before {
     position: fixed;
     inset: 0;
     z-index: -1;
-    background-image: url("png/tlo.jpg");
+    background-image: url("png/tlo.png");
     background-size: cover;
     background-position: center bottom;
     background-repeat: no-repeat;
@@ -190,6 +190,7 @@ body {
 }
 
 /* Header and navigation */
+
 header {
 	position: fixed;
 	top: 0;
@@ -210,8 +211,11 @@ header {
 header svg {
 	width: 25vh;
 	height: auto;
+}
+
+header svg #dv {
 	fill: url(#gradient-horizontal) rgb(var(--color-main));
-    }
+}
 
 .navi {
 	display: flex;
@@ -438,7 +442,7 @@ h5 {
 
 p {
 	font-size: 1.1em;
-	font-family: "Montserrat", sans-serif;
+	font-family: "IBM Plex Sans", sans-serif;
 	font-weight: 400;
 	font-style: normal;
 	line-height: 1.75em;
@@ -460,6 +464,7 @@ strong {
 }
 
 /* Home */
+
 #home p {
 	padding-top: 3em;
 }
@@ -481,8 +486,17 @@ strong {
 
 /* About */
 
+#white-text {
+	font-size: 0.75em;
+	color: rgb(var(--color-white));
+}
+
 #about {
 	padding-top: 12vh;
+}
+
+#about p span a {
+	text-decoration: underline;
 }
 
 .about-images {
@@ -615,7 +629,6 @@ strong {
 	display: block;
 	margin-top: 1rem;
 	color: rgb(var(--color-gray));
-	font-family: "Montserrat", sans-serif;
 	font-size: 1em;
 	line-height: 1.5;
 }
@@ -711,7 +724,7 @@ strong {
 	background-image: var(--limeGradient);
 	background-clip: text;
 	-webkit-background-clip: text;
-	font-family: "Montserrat", sans-serif;
+	font-family: "IBM Plex Sans", sans-serif;
 	font-size: 1.25rem;
 	font-weight: 600;
 }
@@ -1381,6 +1394,13 @@ h6 {
 @media (max-width: 600px) {
 	html {
 		font-size: 80%;
+	}
+
+	.service-dialog {
+		top: auto;
+		bottom: calc(0.5vh + 1em);
+		width: 90vw;
+		margin: 0 auto;
 	}
 
 	.testimonial-previous {
