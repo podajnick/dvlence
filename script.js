@@ -240,6 +240,32 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     });
 
+    const faqItems = document.querySelectorAll("#faq .faq-item");
+    faqItems.forEach(function(item) {
+        const questionButton = item.querySelector(".faq-question button");
+        const answer = item.querySelector(".faq-answer");
+        if (!questionButton || !answer) return;
+
+        questionButton.addEventListener("click", function() {
+            const isOpen = item.classList.contains("is-open");
+
+            faqItems.forEach(function(otherItem) {
+                const otherButton = otherItem.querySelector(".faq-question button");
+                const otherAnswer = otherItem.querySelector(".faq-answer");
+                if (!otherButton || !otherAnswer) return;
+                otherItem.classList.remove("is-open");
+                otherButton.setAttribute("aria-expanded", "false");
+                otherAnswer.hidden = true;
+            });
+
+            if (!isOpen) {
+                item.classList.add("is-open");
+                questionButton.setAttribute("aria-expanded", "true");
+                answer.hidden = false;
+            }
+        });
+    });
+
     const mobileFadeTargets = document.querySelectorAll(".content > *");
     const updateMobileContentFade = function() {
         const viewportHeight = window.innerHeight;
