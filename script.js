@@ -464,6 +464,16 @@ const setLanguage = function(language) {
     window.addEventListener("wheel", function(event) {
         if (serviceDialog && serviceDialog.open) return;
         if (window.innerWidth <= 1000 || event.deltaY === 0) return;
+
+        const faqList = event.target instanceof Element && event.target.closest(".faq-list");
+        if (faqList) {
+            const maxScroll = faqList.scrollHeight - faqList.clientHeight;
+            // scrollTop can be fractional while scrollHeight and clientHeight are rounded.
+            const tolerance = Math.min(1, maxScroll / 2);
+            if (event.deltaY < 0 && faqList.scrollTop > tolerance) return;
+            if (event.deltaY > 0 && faqList.scrollTop < maxScroll - tolerance) return;
+        }
+
         event.preventDefault();
 
         if (sectionSnapLocked) return;
