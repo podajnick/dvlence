@@ -67,6 +67,15 @@ document.addEventListener("DOMContentLoaded", function() {
         naviToggle.setAttribute("aria-label", label);
     };
 
+    const playbackControls = [];
+    const updatePlaybackLabel = function(coverButton, isPlaying) {
+        const label = activeLanguage === "en"
+            ? (isPlaying ? "Pause track" : "Play track")
+            : (isPlaying ? "Wstrzymaj utwór" : "Odtwórz utwór");
+
+        coverButton.setAttribute("aria-label", label);
+    };
+
 const setLanguage = function(language) {
 
     // Dopuszczalne języki: PL i EN
@@ -76,6 +85,9 @@ const setLanguage = function(language) {
 
     activeLanguage = language;
     updateNavigationLabel();
+    playbackControls.forEach(function({ audio, coverButton }) {
+        updatePlaybackLabel(coverButton, !audio.paused && !audio.ended);
+    });
 
     // Aktualizacja języka dokumentu
     document.documentElement.setAttribute("lang", language);
@@ -622,6 +634,8 @@ const setLanguage = function(language) {
             return;
         }
 
+        playbackControls.push({ audio, coverButton });
+
         const setPlaybackState = function(isPlaying) {
             const coverIcon = coverButton.querySelector("use");
             trackCard.classList.toggle("is-playing", isPlaying);
@@ -629,7 +643,7 @@ const setLanguage = function(language) {
             if (coverIcon) {
                 coverIcon.setAttribute("href", isPlaying ? "#player-pause-icon" : "#track-play-icon");
             }
-            coverButton.setAttribute("aria-label", isPlaying ? "Pause track" : "Play track");
+            updatePlaybackLabel(coverButton, isPlaying);
             coverButton.setAttribute("aria-pressed", String(isPlaying));
         };
 
