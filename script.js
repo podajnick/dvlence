@@ -783,7 +783,11 @@ const setLanguage = function(language) {
         const dot = document.createElement("button");
         dot.type = "button";
         dot.className = "testimonial-dot";
-        dot.setAttribute("aria-label", "Show testimonial " + (index + 1));
+        const labelPl = "Pokaż opinię " + (index + 1);
+        const labelEn = "Show testimonial " + (index + 1);
+        dot.setAttribute("aria-label", activeLanguage === "en" ? labelEn : labelPl);
+        dot.setAttribute("data-lang-pl-aria-label", labelPl);
+        dot.setAttribute("data-lang-en-aria-label", labelEn);
         dot.setAttribute("aria-current", index === activeIndex ? "true" : "false");
         dot.addEventListener("click", function() {
             activeIndex = index;
