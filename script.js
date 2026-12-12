@@ -75,6 +75,7 @@ document.addEventListener("DOMContentLoaded", function() {
             : (isPlaying ? "Wstrzymaj utwór" : "Odtwórz utwór");
 
         coverButton.setAttribute("aria-label", label);
+        coverButton.setAttribute("title", label);
     };
 
 const setLanguage = function(language) {
