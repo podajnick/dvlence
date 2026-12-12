@@ -469,6 +469,7 @@ body.initial-fade-in > :not(.container):not(.topButton) {
 }
 
 h5,
+.hero-intro,
 p {
 	font-weight: 200;
 	text-align: center;
@@ -476,7 +477,8 @@ p {
 	padding: 0.25em;
 }
 
-h5 {
+h5,
+.hero-intro {
 	font-weight: 600;
 	font-size: 1.75em;
 	color: rgb(var(--color-white));
@@ -511,11 +513,17 @@ strong {
 	padding-top: 3em;
 }
 
-#home svg {	
+.hero-heading {
 	width: 50vw;
-	height: auto;
 	margin: 0;
 	padding: 0.1em;
+	font: inherit;
+}
+
+#home svg {
+	display: block;
+	width: 100%;
+	height: auto;
 }
 
 #dv1 {
@@ -1748,7 +1756,7 @@ h6 {
 		width: 100%;
 	}
 
-	#home svg {
+	.hero-heading {
 		width: 100%;
 	}
 
