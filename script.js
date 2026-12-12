@@ -790,6 +790,9 @@ const setLanguage = function(language) {
         dot.setAttribute("aria-label", activeLanguage === "en" ? labelEn : labelPl);
         dot.setAttribute("data-lang-pl-aria-label", labelPl);
         dot.setAttribute("data-lang-en-aria-label", labelEn);
+        dot.setAttribute("title", activeLanguage === "en" ? labelEn : labelPl);
+        dot.setAttribute("data-lang-pl-title", labelPl);
+        dot.setAttribute("data-lang-en-title", labelEn);
         dot.setAttribute("aria-current", index === activeIndex ? "true" : "false");
         dot.addEventListener("click", function() {
             activeIndex = index;
