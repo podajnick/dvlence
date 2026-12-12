@@ -288,55 +288,103 @@
                 <span data-content-lang="pl">Moje&nbsp;produkcje</span>
             </h5>
                 <p>
-                    <span data-content-lang="en">Check out my latest song:</span>
+                    <span data-content-lang="en">Check out my&nbsp;latest song:</span>
                     <span data-content-lang="pl">Sprawdź moje najnowsze wydanie:</span>
                 </p>
             <div class="publicTrack">
-                <iframe class="youtube-embed" width="560" height="315" src="https://www.youtube.com/embed/cot30z8hX3o?si=ONh8zyQViDb_yOc2" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                <div class="publicTrack-services">
-                    <iframe class="spotify-embed" data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1ZU3cvrhE9wWByZrZwHB4v?utm_source=generator&theme=0&si=e9268793c3184904" width="50%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-                </div>
+                <iframe class="youtube-embed" width="840" height="473" src="https://www.youtube.com/embed/cot30z8hX3o?si=ONh8zyQViDb_yOc2" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
             <p>
-                <span data-content-lang="en">And some of my demos:</span>
-                <span data-content-lang="pl">I kilka moich demo:</span>
+                <span data-content-lang="en">And some of my&nbsp;demos:</span>
+                <span data-content-lang="pl">I&nbsp;kilka moich demo:</span>
             </p>
             <div class="squares">
                 <div class="servSq">
-                    <p>
-                        <span data-content-lang="en">Trap-like track</span>
-                        <span data-content-lang="pl">Trapowy track</span>
-                    </p>
-                    <audio controls controlslist="nodownload">
-                        <source src="mp3/03.mp3" type="audio/mpeg">
-                            <span data-content-lang="en">Your browser does not support the audio element.</span>
-                            <span data-content-lang="pl">Twoja przeglądarka nie obsługuje elementu audio.</span>
-                        </source>
-                    </audio>
+                    <div class="servSq-image">
+                        <img src="png/tracki/01.jpg"/>
+                        <button class="servSq-cover-play" type="button" aria-label="Play track">
+                            <svg class="servSq-play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#track-play-icon"></use></svg>
+                        </button>
+                    </div>
+
+                    <p>Trap&nbsp;beat</p>
+                    
+                    <div class="track-player">
+                        <audio class="track-player-audio" preload="metadata">
+                            <source src="mp3/03.mp3" type="audio/mpeg">
+                        </audio>
+                        <div class="track-player-progress">
+                            <span class="track-player-time track-player-current">0:00</span>
+                            <input class="track-player-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Track progress">
+                            <span class="track-player-time track-player-duration">0:00</span>
+                        </div>
+                        <div class="track-player-dropdown">
+                            <button class="track-player-dropdown-button" type="button" aria-label="Volume" aria-expanded="false">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#player-volume-icon"></use></svg>
+                            </button>
+                            <div class="track-player-dropdown-content track-player-volume-content">
+                                <input class="track-player-volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="servSq">
-                    <p>
-                        <span data-content-lang="en">Pop-rock song</span>
-                        <span data-content-lang="pl">Utwór pop-rockowy</span>
-                    </p>
-                    <audio controls controlslist="nodownload">
-                        <source src="mp3/01.mp3" type="audio/mpeg">
-                            <span data-content-lang="en">Your browser does not support the audio element.</span>
-                            <span data-content-lang="pl">Twoja przeglądarka nie obsługuje elementu audio.</span>
-                        </source>
-                    </audio>
+                    <div class="servSq-image">
+                        <img src="png/tracki/02.jpg"/>
+                        <button class="servSq-cover-play" type="button" aria-label="Play track">
+                            <svg class="servSq-play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#track-play-icon"></use></svg>
+                        </button>
+                    </div>
+
+                    <p>Pop-rock</p>
+
+                    <div class="track-player">
+                        <audio class="track-player-audio" preload="metadata">
+                            <source src="mp3/01.mp3" type="audio/mpeg">
+                        </audio>
+                        <div class="track-player-progress">
+                            <span class="track-player-time track-player-current">0:00</span>
+                            <input class="track-player-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Track progress">
+                            <span class="track-player-time track-player-duration">0:00</span>
+                        </div>
+                        <div class="track-player-dropdown">
+                            <button class="track-player-dropdown-button" type="button" aria-label="Volume" aria-expanded="false">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#player-volume-icon"></use></svg>
+                            </button>
+                            <div class="track-player-dropdown-content track-player-volume-content">
+                                <input class="track-player-volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="servSq">
-                    <p>
-                        <span data-content-lang="en">Movie score</span>
-                        <span data-content-lang="pl">Muzyka do filmu</span>
-                    </p>
-                    <audio controls>
-                        <source src="mp3/04.mp3" type="audio/mpeg">
-                            <span data-content-lang="en">Your browser does not support the audio element.</span>
-                            <span data-content-lang="pl">Twoja przeglądarka nie obsługuje elementu audio.</span>
-                        </source>
-                    </audio>
+                    <div class="servSq-image">
+                        <img src="png/tracki/03.jpg"/>
+                        <button class="servSq-cover-play" type="button" aria-label="Play track">
+                            <svg class="servSq-play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#track-play-icon"></use></svg>
+                        </button>
+                    </div>
+
+                    <p>Soundtrack</p>
+
+                    <div class="track-player">
+                        <audio class="track-player-audio" preload="metadata">
+                            <source src="mp3/04.mp3" type="audio/mpeg">
+                        </audio>
+                        <div class="track-player-progress">
+                            <span class="track-player-time track-player-current">0:00</span>
+                            <input class="track-player-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Track progress">
+                            <span class="track-player-time track-player-duration">0:00</span>
+                        </div>
+                        <div class="track-player-dropdown">
+                            <button class="track-player-dropdown-button" type="button" aria-label="Volume" aria-expanded="false">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#player-volume-icon"></use></svg>
+                            </button>
+                            <div class="track-player-dropdown-content track-player-volume-content">
+                                <input class="track-player-volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -575,6 +623,24 @@
         </ul>
         <ul class="service-dialog-custom-list" hidden></ul>
     </dialog>
+
+    <svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="player-lime-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="rgb(var(--color-main))"/>
+                <stop offset="100%" stop-color="rgb(var(--color-gradient))"/>
+            </linearGradient>
+            <symbol id="track-play-icon" viewBox="0 0 24 24">
+                <path d="M3 22v-20l18 10-18 10z"/>
+            </symbol>
+            <symbol id="player-pause-icon" viewBox="0 0 24 24">
+                <path d="M5 3h5v18H5zm9 0h5v18h-5z"/>
+            </symbol>
+            <symbol id="player-volume-icon" viewBox="0 0 24 24">
+                <path d="M3 9v6h4l5 4V5L7 9H3zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zm-2.5-9v2.1a7 7 0 0 1 0 13.8V21a9 9 0 0 0 0-18z"/>
+            </symbol>
+        </defs>
+    </svg>
 
     <script src="script.js"></script>
 
