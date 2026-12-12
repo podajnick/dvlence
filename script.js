@@ -810,6 +810,8 @@ const setLanguage = function(language) {
         dot.setAttribute("data-lang-en-title", labelEn);
         dot.setAttribute("aria-current", index === activeIndex ? "true" : "false");
         dot.addEventListener("click", function() {
+            pendingSteps = 0;
+            window.clearTimeout(resetTimer);
             activeIndex = index;
             trackIndex = cardCount + index;
             updateCarousel();
@@ -831,10 +833,43 @@ const setLanguage = function(language) {
         });
     };
 
-    const move = function(direction) {
-        activeIndex = (activeIndex + direction + cardCount) % cardCount;
-        trackIndex += direction;
+    let pendingSteps = 0;
+    let resetTimer;
+
+    const onClone = function() {
+        return trackIndex !== cardCount + activeIndex;
+    };
+
+    const resetToOriginal = function() {
+        if (!onClone()) return;
+        window.clearTimeout(resetTimer);
+        trackIndex = cardCount + activeIndex;
+        track.classList.add("is-resetting");
         updateCarousel();
+        track.offsetHeight;
+        track.classList.remove("is-resetting");
+
+        if (pendingSteps) {
+            const direction = Math.max(-activeIndex - 1, Math.min(pendingSteps, cardCount - activeIndex));
+            pendingSteps -= direction;
+            move(direction);
+        }
+    };
+
+    const move = function(direction) {
+        if (onClone()) {
+            pendingSteps += direction;
+            return;
+        }
+
+        trackIndex = cardCount + activeIndex + direction;
+        activeIndex = (activeIndex + direction + cardCount) % cardCount;
+        updateCarousel();
+
+        if (onClone()) {
+            // Allow the 500 ms transition to finish even if transitionend is lost.
+            resetTimer = window.setTimeout(resetToOriginal, 600);
+        }
     };
 
     previousButton.addEventListener("click", function() {
@@ -845,19 +880,9 @@ const setLanguage = function(language) {
     });
 
     track.addEventListener("transitionend", function(event) {
-        if (event.propertyName !== "transform") return;
-        if (trackIndex >= cardCount * 2) {
-            trackIndex -= cardCount;
-        } else if (trackIndex < cardCount) {
-            trackIndex += cardCount;
-        } else {
-            return;
+        if (event.target === track && event.propertyName === "transform") {
+            resetToOriginal();
         }
-
-        track.classList.add("is-resetting");
-        updateCarousel();
-        track.offsetHeight;
-        track.classList.remove("is-resetting");
     });
 
     window.addEventListener("resize", updateCarousel);
