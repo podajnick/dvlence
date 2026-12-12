@@ -196,7 +196,7 @@ const setLanguage = function(language) {
 
             activeServiceCard = card;
             const content = contentTemplate.content.cloneNode(true);
-            const dialogTitle = document.createElement("h5");
+            const dialogTitle = document.createElement("h2");
             dialogTitle.id = "service-dialog-title";
             Array.prototype.forEach.call(cardTitle.childNodes, function(node) {
                 dialogTitle.appendChild(node.cloneNode(true));

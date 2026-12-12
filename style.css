@@ -469,7 +469,6 @@ body.initial-fade-in > :not(.container):not(.topButton) {
 }
 
 h2,
-h5,
 .hero-intro,
 p {
 	font-weight: 200;
@@ -479,7 +478,6 @@ p {
 }
 
 h2,
-h5,
 .hero-intro {
 	font-weight: 600;
 	font-size: 1.75em;
@@ -767,11 +765,14 @@ strong {
 	fill: rgb(var(--color-main));
 }
 
-.service-dialog h5 {
+.service-dialog h2 {
 	margin: 0.5rem 0;
 }
 
-.service-dialog h6 {
+.service-dialog-subtitle {
+	flex: 0 0 100%;
+	padding: 0;
+	text-align: center;
 	margin: 0.5rem 0 1rem;
 	color: transparent;
 	background-image: var(--limeGradient);
@@ -1180,7 +1181,9 @@ iframe {
 	transform: translateX(-50%);
 }
 
-.testimonial-card h6 {
+.testimonial-author {
+	padding: 0;
+	text-align: center;
 	flex: 0 0 auto;
 	margin: auto 0 0;
 	color: transparent;
@@ -1472,7 +1475,7 @@ footer {
 	z-index: 100;
 }
 
-h6 {
+.footer-copyright {
 	flex: 0 0 100%;
 	margin: 0;
 	text-align: center;
