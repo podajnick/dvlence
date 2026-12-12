@@ -10,13 +10,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
     <svg aria-hidden="true" focusable="false" style="width:0;height:0;position:absolute;">
+
+        <filter id="paski-glow" x="-45%" y="-45%" width="190%" height="190%" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="softGlow" />
+            <feFlood flood-color="#d9ff00" flood-opacity="0.9" result="softGlowColor" />
+            <feComposite in="softGlowColor" in2="softGlow" operator="in" result="softGlow" />
+            <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="wideGlow" />
+            <feFlood flood-color="#d9ff00" flood-opacity="0.5" result="wideGlowColor" />
+            <feComposite in="wideGlowColor" in2="wideGlow" operator="in" result="wideGlow" />
+            <feMerge>
+                <feMergeNode in="wideGlow" />
+                <feMergeNode in="softGlow" />
+                <feMergeNode in="SourceGraphic" />
+            </feMerge>
+        </filter>
 
         <linearGradient id="gradient-horizontal" x1="0%" y1="50%" x2="100%" y2="50%">
             <stop offset="0%" stop-color="var(--color-stop-1)" />
@@ -29,16 +42,26 @@
         
     </svg>
     
-    <button onclick="topFunction()" class="topButton" id="topButton" title="" data-lang-attribute="title" data-lang-en="Back&nbsp;to the&nbsp;top" data-lang-pl="Powrót do&nbsp;góry" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm0 7.58l5.995 5.988-1.416 1.414-4.579-4.574-4.59 4.574-1.416-1.414 6.006-5.988z"/></svg></button>
+    <button onclick="topFunction()" class="topButton" id="topButton" title="" data-lang-attribute="title" data-lang-en="Back&nbsp;to the&nbsp;top" data-lang-pl="Powrót do&nbsp;góry" aria-label="Back to top"><svg width="6.35mm" height="6.35mm" version="1.1" viewBox="0 0 6.35 6.35" xmlns="http://www.w3.org/2000/svg"><path d="m3.175 0c-1.7534 0-3.175 1.4216-3.175 3.175 0 1.7534 1.4216 3.175 3.175 3.175 1.7534 0 3.175-1.4216 3.175-3.175s-1.4216-3.175-3.175-3.175zm0 2.0211 1.9058 1.371v0.93689l-1.9058-1.371-1.9058 1.371v-0.93689l1.9058-1.371z" stroke-width=".26458"/></svg></button>
 
     <div class="container">
+
+        <svg class="paski-layout" id="paski-gora" viewBox="0 0 128.78 73.241" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+            <path d="m107.49 0-23.977 17.25h-9.0222l-47.526 34.209-26.965 19.406v2.3756l30.274-21.782h8.9576l47.576-34.209 9.91-7.1293h3.7274l14.079-10.12h-3.7383zm-18.378 28.539 39.668-28.539h-0.51314l-39.253 28.24h-2.791l24.76-17.815-0.40169-0.08013-25.288 18.195zm32.551-28.539-71.227 51.188h-7.121l47.213-33.938h-0.5116l-47.631 34.239h8.1468l71.642-51.488z"/>
+            <path d="m87.206 0c-6.3323 4.5529-4.3258 3.1115-10.66 7.6621h-9.3669c-6.3323 4.5529-12.664 9.107-18.998 13.658l-25.228 0.02946-22.953 16.504v5.4917l20.651-14.834h29.837c6.3323-4.5529 12.664-9.107 18.998-13.658l9.3633-0.01137 0.0036 0.01137c0.0052-0.0037 0.0103-0.0076 0.0155-0.01137 6.3284-4.5474 14.316-10.294 20.645-14.841zm-59.664 36.155-27.539 19.802v8.8284l39.856-28.63z"/>
+        </svg>
+
+        <svg class="paski-layout" id="paski-dol" viewBox="0 0 116.82 64.638" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" preserveAspectRatio="none"><g transform="translate(-43.127 -138.11)">
+            <path d="m159.94 138.11-41.184 29.631h-8.9576l-47.576 34.209-1.1069 0.79634h3.2964l1.1059-0.79634h9.0222l47.526-34.209 33.793-24.32h-2.7854l6.8668-4.9403zm-100.02 52.55-16.797 12.086h0.51314l16.381-11.787h2.791l-16.377 11.787h0.51263l16.794-12.086zm38.58-22.95-48.771 35.035h0.51108l48.356-34.734h7.121l-48.338 34.734h0.5116l48.756-35.035zm61.44-12.31-38.449 27.647h-12.318l50.767-36.467z"/>
+            <path d="m159.94 168.02-31.561 22.671h-29.837l-16.769 12.057h12.301l6.7746-4.8664 25.228-0.0295 33.863-24.349z"/></g>
+        </svg>
 
         <header>
             <div class="logo">
                 <a href="index.html" title="dvlence |&nbsp;Music&nbsp;Production">
                     <svg width="733.45mm" height="135.29mm" version="1.1" viewBox="0 0 733.45 135.29" xml:space="preserve" xmlns="http://www.w3.org/2000/svg">
                         <path id="dv" d="m732.39 103.67v-12.692h-93.73v12.692m0 31.62v-15.867h94.788l-11.238 15.867m11.23-60.06v-15.867h-83.55l-11.238 15.867m-273.71 28.44v-12.692h-93.73v12.692m0 31.62v-15.867h94.788l-11.238 15.867m11.24-60.06v-15.867h-83.55l-11.238 15.867m339.75-15.87h-94.788v75.931h94.788v-15.867h-78.922v-44.197h78.922zm-122.48 75.93v-53.529l-15.867-22.402h-78.922v75.931h15.867v-60.064h54.62l8.4347 12.108v47.955zm-260.83 0h15.867v-100.4l-15.864 22.398zm-148.73-100.55 15.863 22.396 4e-3 78.158h-94.788v-75.931h78.922zm-63.055 84.692h63.055v-44.197h-63.055z"/>
-                        <path id="dv" d="m94.787 48.827-15.867-22.402v-26.426l15.867 22.402zm132.87 0 15.867-22.402v-26.426l-15.867 22.402zm-59.97 86.462 32.282-46.341-1e-5 -27.451-38.03 53.693h-1.4258l-38.03-53.693-1e-5 27.451 32.282 46.341z" fill="#f00"/></svg>
+                        <path id="dv" d="m94.787 48.827-15.867-22.402v-26.426l15.867 22.402zm132.87 0 15.867-22.402v-26.426l-15.867 22.402zm-59.97 86.462 32.282-46.341-1e-5 -27.451-38.03 53.693h-1.4258l-38.03-53.693-1e-5 27.451 32.282 46.341z" fill="rgb(var(--color-main))"/></svg>
                     <h3>Music Production</h3>
                 </a>
             </div>
@@ -107,7 +130,7 @@
             </h5>
                 <svg width="733.45mm" height="135.29mm" version="1.1" viewBox="0 0 733.45 135.29" xml:space="preserve" xmlns="http://www.w3.org/2000/svg">
                     <path id="dv1" d="m732.39 103.67v-12.692h-93.73v12.692m0 31.62v-15.867h94.788l-11.238 15.867m11.23-60.06v-15.867h-83.55l-11.238 15.867m-273.71 28.44v-12.692h-93.73v12.692m0 31.62v-15.867h94.788l-11.238 15.867m11.24-60.06v-15.867h-83.55l-11.238 15.867m339.75-15.87h-94.788v75.931h94.788v-15.867h-78.922v-44.197h78.922zm-122.48 75.93v-53.529l-15.867-22.402h-78.922v75.931h15.867v-60.064h54.62l8.4347 12.108v47.955zm-260.83 0h15.867v-100.4l-15.864 22.398zm-148.73-100.55 15.863 22.396 4e-3 78.158h-94.788v-75.931h78.922zm-63.055 84.692h63.055v-44.197h-63.055z"/>
-                    <path id="dv2" d="m94.787 48.827-15.867-22.402v-26.426l15.867 22.402zm132.87 0 15.867-22.402v-26.426l-15.867 22.402zm-59.97 86.462 32.282-46.341-1e-5 -27.451-38.03 53.693h-1.4258l-38.03-53.693-1e-5 27.451 32.282 46.341z" fill="#f00"/></svg>
+                    <path id="dv2" d="m94.787 48.827-15.867-22.402v-26.426l15.867 22.402zm132.87 0 15.867-22.402v-26.426l-15.867 22.402zm-59.97 86.462 32.282-46.341-1e-5 -27.451-38.03 53.693h-1.4258l-38.03-53.693-1e-5 27.451 32.282 46.341z" fill="rgb(var(--color-main))"/></svg>
             <p>
                 <span data-content-lang="en">Welcome to my website.<br>Let's see what we can create together!</span>
                 <span data-content-lang="pl">Witaj na mojej stronie!<br>Zobaczmy co możemy razem stworzyć!</span>
