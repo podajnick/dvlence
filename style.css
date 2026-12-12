@@ -886,7 +886,10 @@ iframe {
 	background: var(--limeGradient);
 }
 
-#work .servSq.is-playing:not(:hover) .track-player-seek::-webkit-slider-thumb,
+#work .servSq.is-playing:not(:hover) .track-player-seek::-webkit-slider-thumb {
+	background: var(--limeGradient);
+}
+
 #work .servSq.is-playing:not(:hover) .track-player-seek::-moz-range-thumb {
 	background: var(--limeGradient);
 }
