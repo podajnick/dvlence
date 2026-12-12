@@ -54,6 +54,19 @@ document.addEventListener("DOMContentLoaded", function() {
     const languageButtons = document.querySelectorAll(".language-switch button");
     let activeLanguage = "pl";
 
+    const naviToggle = document.querySelector(".navi-toggle");
+
+    const updateNavigationLabel = function() {
+        if (!naviToggle) return;
+
+        const isOpen = naviToggle.getAttribute("aria-expanded") === "true";
+        const label = activeLanguage === "en"
+            ? (isOpen ? "Close menu" : "Open menu")
+            : (isOpen ? "Zamknij menu" : "Otwórz menu");
+
+        naviToggle.setAttribute("aria-label", label);
+    };
+
 const setLanguage = function(language) {
 
     // Dopuszczalne języki: PL i EN
@@ -62,6 +75,7 @@ const setLanguage = function(language) {
     }
 
     activeLanguage = language;
+    updateNavigationLabel();
 
     // Aktualizacja języka dokumentu
     document.documentElement.setAttribute("lang", language);
@@ -558,21 +572,20 @@ const setLanguage = function(language) {
         });
     });
 
-    const naviToggle = document.querySelector(".navi-toggle");
     const navi = document.querySelector(".navi");
 
     if (naviToggle && navi) {
         naviToggle.addEventListener("click", function() {
             const isOpen = naviToggle.getAttribute("aria-expanded") === "true";
             naviToggle.setAttribute("aria-expanded", String(!isOpen));
-            naviToggle.setAttribute("aria-label", isOpen ? "Otworz menu" : "Zamknij menu");
+            updateNavigationLabel();
             navi.classList.toggle("is-open", !isOpen);
         });
 
         navi.querySelectorAll("a").forEach(function(link) {
             link.addEventListener("click", function() {
                 naviToggle.setAttribute("aria-expanded", "false");
-                naviToggle.setAttribute("aria-label", "Otworz menu");
+                updateNavigationLabel();
                 navi.classList.remove("is-open");
             });
         });
@@ -580,7 +593,7 @@ const setLanguage = function(language) {
         window.addEventListener("resize", function() {
             if (window.innerWidth > 1080) {
                 naviToggle.setAttribute("aria-expanded", "false");
-                naviToggle.setAttribute("aria-label", "Otworz menu");
+                updateNavigationLabel();
                 navi.classList.remove("is-open");
             }
         });
