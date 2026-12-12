@@ -9,6 +9,18 @@
 	--limeGradient: linear-gradient(90deg, rgb(var(--color-main)) 0%, rgb(var(--color-gradient)) 100%);
 }
 
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
 [data-content-lang] {
 	display: none;
 	padding-left: 0;
