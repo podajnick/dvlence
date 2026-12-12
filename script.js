@@ -54,22 +54,34 @@ document.addEventListener("DOMContentLoaded", function() {
     const languageButtons = document.querySelectorAll(".language-switch button");
     let activeLanguage = "en";
 
-    const setLanguage = function(language) {
-        activeLanguage = language;
-        document.documentElement.lang = language;
+const setLanguage = function(language) {
 
-        document.querySelectorAll("[data-lang-attribute]").forEach(function(element) {
-            const attributeName = element.getAttribute("data-lang-attribute");
-            const languageContent = element.getAttribute("data-lang-" + language);
-            if (languageContent !== null) element.setAttribute(attributeName, languageContent);
-        });
+    // Dopuszczalne języki: PL i EN
+    if (!["pl", "en"].includes(language)) {
+        language = "pl";
+    }
 
-        languageButtons.forEach(function(languageButton) {
-            const isActive = languageButton.getAttribute("data-language") === language;
-            languageButton.classList.toggle("is-active", isActive);
-            languageButton.setAttribute("aria-pressed", String(isActive));
-        });
-    };
+    activeLanguage = language;
+
+    // Aktualizacja języka dokumentu
+    document.documentElement.setAttribute("lang", language);
+
+    document.querySelectorAll("[data-lang-attribute]").forEach(function(element) {
+        const attributeName = element.getAttribute("data-lang-attribute");
+        const languageContent = element.getAttribute("data-lang-" + language);
+
+        if (languageContent !== null) {
+            element.setAttribute(attributeName, languageContent);
+        }
+    });
+
+    languageButtons.forEach(function(languageButton) {
+        const isActive = languageButton.getAttribute("data-language") === language;
+
+        languageButton.classList.toggle("is-active", isActive);
+        languageButton.setAttribute("aria-pressed", String(isActive));
+    });
+};
 
     const serviceDialog = document.querySelector("#service-details-dialog");
     const serviceDialogClose = serviceDialog && serviceDialog.querySelector(".service-dialog-close");
@@ -565,6 +577,125 @@ document.addEventListener("DOMContentLoaded", function() {
             }
         });
     }
+
+    const formatTrackTime = function(seconds) {
+        if (!isFinite(seconds)) return "0:00";
+
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = Math.floor(seconds % 60);
+        return minutes + ":" + String(remainingSeconds).padStart(2, "0");
+    };
+
+    const trackPlayers = document.querySelectorAll("#work .track-player");
+    trackPlayers.forEach(function(player) {
+        const audio = player.querySelector(".track-player-audio");
+        const seek = player.querySelector(".track-player-seek");
+        const currentTime = player.querySelector(".track-player-current");
+        const duration = player.querySelector(".track-player-duration");
+        const volume = player.querySelector(".track-player-volume");
+        const trackCard = player.closest(".servSq");
+        const coverButton = trackCard && trackCard.querySelector(".servSq-cover-play");
+
+        if (!audio || !seek || !currentTime || !duration || !volume || !coverButton) {
+            console.error("Incomplete custom audio player markup.", player);
+            return;
+        }
+
+        const setPlaybackState = function(isPlaying) {
+            const coverIcon = coverButton.querySelector("use");
+            trackCard.classList.toggle("is-playing", isPlaying);
+
+            if (coverIcon) {
+                coverIcon.setAttribute("href", isPlaying ? "#player-pause-icon" : "#track-play-icon");
+            }
+            coverButton.setAttribute("aria-label", isPlaying ? "Pause track" : "Play track");
+            coverButton.setAttribute("aria-pressed", String(isPlaying));
+        };
+
+        setPlaybackState(false);
+
+        const togglePlayback = function() {
+            if (audio.paused) {
+                const playRequest = audio.play();
+                if (playRequest && typeof playRequest.catch === "function") {
+                    playRequest.catch(function(error) {
+                        if (!error || error.name !== "AbortError") {
+                            console.error("Unable to play audio track.", error);
+                        }
+                    });
+                }
+            } else {
+                audio.pause();
+            }
+        };
+
+        const updateDuration = function() {
+            duration.textContent = formatTrackTime(audio.duration);
+        };
+
+        coverButton.addEventListener("click", togglePlayback);
+        audio.addEventListener("play", function() {
+            setPlaybackState(true);
+        });
+        audio.addEventListener("pause", function() {
+            setPlaybackState(false);
+        });
+        audio.addEventListener("ended", function() {
+            setPlaybackState(false);
+        });
+        audio.addEventListener("loadedmetadata", updateDuration);
+        audio.addEventListener("error", function() {
+            console.error("Unable to load audio track.", audio.error);
+        });
+        audio.addEventListener("timeupdate", function() {
+            if (!isFinite(audio.duration)) return;
+            seek.value = audio.currentTime / audio.duration * 100;
+            currentTime.textContent = formatTrackTime(audio.currentTime);
+        });
+        seek.addEventListener("input", function() {
+            if (!isFinite(audio.duration)) return;
+            audio.currentTime = Number(seek.value) / 100 * audio.duration;
+        });
+
+        audio.volume = Number(volume.value);
+        volume.addEventListener("input", function() {
+            audio.volume = Number(volume.value);
+        });
+
+        player.querySelectorAll(".track-player-dropdown-button").forEach(function(button) {
+            button.addEventListener("click", function(event) {
+                event.stopPropagation();
+                const dropdown = button.closest(".track-player-dropdown");
+                const wasOpen = dropdown.classList.contains("is-open");
+
+                document.querySelectorAll(".track-player-dropdown").forEach(function(otherDropdown) {
+                    otherDropdown.classList.remove("is-open");
+                    otherDropdown.querySelector(".track-player-dropdown-button")
+                        .setAttribute("aria-expanded", "false");
+                });
+
+                if (!wasOpen) {
+                    dropdown.classList.add("is-open");
+                    button.setAttribute("aria-expanded", "true");
+                }
+            });
+        });
+        player.querySelectorAll(".track-player-dropdown-content").forEach(function(content) {
+            content.addEventListener("click", function(event) {
+                event.stopPropagation();
+            });
+        });
+
+        if (audio.readyState >= 1) updateDuration();
+    });
+
+    document.addEventListener("click", function() {
+        document.querySelectorAll(".track-player-dropdown.is-open").forEach(function(dropdown) {
+            dropdown.classList.remove("is-open");
+            dropdown.querySelector(".track-player-dropdown-button")
+                .setAttribute("aria-expanded", "false");
+        });
+    });
 
     document.addEventListener("play", function(event) {
         const playingAudio = event.target;
