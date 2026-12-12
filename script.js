@@ -65,6 +65,7 @@ document.addEventListener("DOMContentLoaded", function() {
             : (isOpen ? "Zamknij menu" : "Otwórz menu");
 
         naviToggle.setAttribute("aria-label", label);
+        naviToggle.setAttribute("title", label);
     };
 
     const playbackControls = [];
