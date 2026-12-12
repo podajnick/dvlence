@@ -78,6 +78,18 @@ document.addEventListener("DOMContentLoaded", function() {
         coverButton.setAttribute("title", label);
     };
 
+    const faqButtons = document.querySelectorAll("#faq .faq-question button");
+    const updateFaqTitles = function() {
+        faqButtons.forEach(function(button) {
+            const isOpen = button.getAttribute("aria-expanded") === "true";
+            const title = activeLanguage === "en"
+                ? (isOpen ? "Collapse answer" : "Expand answer")
+                : (isOpen ? "Zwiń odpowiedź" : "Rozwiń odpowiedź");
+
+            button.setAttribute("title", title);
+        });
+    };
+
 const setLanguage = function(language) {
 
     // Dopuszczalne języki: PL i EN
@@ -87,6 +99,7 @@ const setLanguage = function(language) {
 
     activeLanguage = language;
     updateNavigationLabel();
+    updateFaqTitles();
     playbackControls.forEach(function({ audio, coverButton }) {
         updatePlaybackLabel(coverButton, !audio.paused && !audio.ended);
     });
@@ -311,6 +324,8 @@ const setLanguage = function(language) {
                 questionButton.setAttribute("aria-expanded", "true");
                 answer.hidden = false;
             }
+
+            updateFaqTitles();
         });
     });
 
