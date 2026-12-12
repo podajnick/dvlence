@@ -66,13 +66,21 @@ const setLanguage = function(language) {
     // Aktualizacja języka dokumentu
     document.documentElement.setAttribute("lang", language);
 
-    document.querySelectorAll("[data-lang-attribute]").forEach(function(element) {
-        const attributeName = element.getAttribute("data-lang-attribute");
-        const languageContent = element.getAttribute("data-lang-" + language);
+    const prefix = "data-lang-" + language + "-";
+    const allowedAttributes = ["title", "aria-label", "alt"];
+    const selector = allowedAttributes.map(function(name) {
+        return "[" + prefix + name + "]";
+    }).join(", ");
 
-        if (languageContent !== null) {
-            element.setAttribute(attributeName, languageContent);
-        }
+    document.querySelectorAll(selector).forEach(function(element) {
+        Array.from(element.attributes).forEach(function(attribute) {
+            if (!attribute.name.startsWith(prefix)) return;
+
+            const attributeName = attribute.name.slice(prefix.length);
+            if (allowedAttributes.includes(attributeName)) {
+                element.setAttribute(attributeName, attribute.value);
+            }
+        });
     });
 
     languageButtons.forEach(function(languageButton) {
