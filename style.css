@@ -442,7 +442,8 @@ header .navi a.is-active .nav-label {
 	}
 }
 
-.container.initial-fade-in > :not(footer):not(.paski-layout) {
+.container.initial-fade-in > :not(footer):not(.paski-layout):not(main),
+.container.initial-fade-in > main > .content {
 	-webkit-animation: fadeIn 3s ease both;
 	-moz-animation: fadeIn 3s ease both;
 	animation: fadeIn 3s ease both;
