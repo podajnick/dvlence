@@ -253,7 +253,7 @@ header svg {
 	height: auto;
 }
 
-header svg #dv {
+header svg .dv {
 	fill: url(#gradient-horizontal) rgb(var(--color-main));
 }
 
