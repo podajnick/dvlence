@@ -301,7 +301,7 @@ h3 {
 	-webkit-background-clip: text;
 }
 
-h2 {
+.nav-label {
 	display: inline-block;
 	font-size: 1.1em;
 	font-weight: 200;
@@ -314,7 +314,7 @@ h2 {
 }
 
 @media (hover: hover) {
-	h2:hover {
+	.nav-label:hover {
 		color: rgb(var(--color-dark));
 		cursor: pointer;
 		font-weight: 600;
@@ -323,18 +323,18 @@ h2 {
 }
 
 header .navi a.is-active,
-header .navi a.is-active h2 {
+header .navi a.is-active .nav-label {
 	color: rgb(var(--color-main));
 	cursor: default;
 }
 
 @media (hover: hover) {
-	header .navi a.is-active h2:hover {
+	header .navi a.is-active .nav-label:hover {
 		font-weight: 200;
 		background: none;
 	}
 
-	header .navi a.is-current:not(.is-active) h2:hover {
+	header .navi a.is-current:not(.is-active) .nav-label:hover {
 		color: rgba(var(--color-white), 0.2);
 		font-weight: 200;
 		background: none;
@@ -1581,7 +1581,7 @@ h6 {
 		text-align: center;
 	}
 
-	.navi h2 {
+	.navi .nav-label {
 		width: calc(100% - 1.2em);
 		box-sizing: border-box;
 	}
