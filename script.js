@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", function() {
     document.addEventListener("copy", preventMediaCopy, true);
 
     const languageButtons = document.querySelectorAll(".language-switch button");
-    let activeLanguage = "en";
+    let activeLanguage = "pl";
 
 const setLanguage = function(language) {
 
@@ -716,7 +716,7 @@ const setLanguage = function(language) {
     const carousel = document.querySelector(".testimonial-carousel");
     if (!carousel) {
         const initiallyActiveLanguage = document.querySelector(".language-switch button.is-active");
-        setLanguage(initiallyActiveLanguage ? initiallyActiveLanguage.getAttribute("data-language") : "en");
+        setLanguage(initiallyActiveLanguage ? initiallyActiveLanguage.getAttribute("data-language") : "pl");
         return;
     }
 
@@ -809,7 +809,7 @@ const setLanguage = function(language) {
     }, 5000);
 
     const initiallyActiveLanguage = document.querySelector(".language-switch button.is-active");
-    setLanguage(initiallyActiveLanguage ? initiallyActiveLanguage.getAttribute("data-language") : "en");
+    setLanguage(initiallyActiveLanguage ? initiallyActiveLanguage.getAttribute("data-language") : "pl");
 });
 
 var topButton = document.getElementById("topButton");
