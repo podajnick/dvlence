@@ -820,7 +820,8 @@ iframe {
 	display: inline-block;
 	width: 31vw;
 	height: 13.82vw;
-	border-radius: 12px
+	border: 0;
+	border-radius: 12px;
 }
 
 .publicTrack > .youtube-embed {
