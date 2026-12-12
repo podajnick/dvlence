@@ -468,6 +468,7 @@ body.initial-fade-in > :not(.container):not(.topButton) {
 	padding-top: 27vh;
 }
 
+h2,
 h5,
 .hero-intro,
 p {
@@ -477,6 +478,7 @@ p {
 	padding: 0.25em;
 }
 
+h2,
 h5,
 .hero-intro {
 	font-weight: 600;
