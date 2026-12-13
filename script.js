@@ -14,6 +14,9 @@ if (window.location.hash) {
 }
 
 document.addEventListener("DOMContentLoaded", function() {
+    const root = document.documentElement;
+    root.dataset.scrollMode = "flow";
+
     const protectedMediaSelector = "img, svg, audio, video, canvas";
     const preventMediaAction = function(event) {
         const target = event.target;
@@ -194,6 +197,7 @@ const setLanguage = function(language) {
                 return;
             }
 
+            cancelSectionScroll();
             activeServiceCard = card;
             const content = contentTemplate.content.cloneNode(true);
             const dialogTitle = document.createElement("h2");
@@ -297,7 +301,7 @@ const setLanguage = function(language) {
     languageButtons.forEach(function(button) {
         button.addEventListener("click", function() {
             setLanguage(button.getAttribute("data-language"));
-            updateMobileContentFade();
+            scheduleScrollMode();
         });
     });
 
@@ -326,19 +330,29 @@ const setLanguage = function(language) {
             }
 
             updateFaqTitles();
+            const question = questionButton.getBoundingClientRect();
+            if (question.bottom > 0 && question.top < window.innerHeight) {
+                rememberPosition(item.closest(".content"));
+            }
+            scheduleScrollMode();
         });
     });
 
-    const mobileFadeTargets = document.querySelectorAll(".content > *");
-    const updateMobileContentFade = function() {
+    const isFullscreen = function() {
+        return root.dataset.scrollMode === "fullscreen";
+    };
+
+    const fadeTargets = document.querySelectorAll(".content > *");
+    const updateContentFade = function() {
+        const fullscreen = isFullscreen();
         const viewportHeight = window.innerHeight;
         const fadeSize = Math.min(144, viewportHeight * 0.2);
+        const atStart = window.scrollY <= 1;
+        const atEnd = window.scrollY + viewportHeight >= root.scrollHeight - 1;
 
-        for (let i = 0; i < mobileFadeTargets.length; i++) {
-            const element = mobileFadeTargets[i];
+        for (const element of fadeTargets) {
             const style = element.style;
-
-            if (window.innerWidth > 1000) {
+            if (fullscreen || element.contains(document.activeElement)) {
                 style.removeProperty("-webkit-mask-image");
                 style.removeProperty("mask-image");
                 continue;
@@ -348,10 +362,10 @@ const setLanguage = function(language) {
             if (rect.height === 0) continue;
 
             const stops = [
-                "transparent " + -rect.top + "px",
+                (atStart ? "#000 " : "transparent ") + -rect.top + "px",
                 "#000 " + (fadeSize - rect.top) + "px",
                 "#000 " + (viewportHeight - fadeSize - rect.top) + "px",
-                "transparent " + (viewportHeight - rect.top) + "px"
+                (atEnd ? "#000 " : "transparent ") + (viewportHeight - rect.top) + "px"
             ].join(", ");
             const webkitMask = "-webkit-linear-gradient(top, " + stops + ")";
             const standardMask = "linear-gradient(to bottom, " + stops + ")";
@@ -365,19 +379,21 @@ const setLanguage = function(language) {
         }
     };
 
-    let mobileFadeUpdatePending = false;
-    const scheduleMobileContentFadeUpdate = function() {
-        if (mobileFadeUpdatePending) return;
-        mobileFadeUpdatePending = true;
+    let fadeUpdatePending = false;
+    const scheduleContentFadeUpdate = function() {
+        if (fadeUpdatePending || isFullscreen()) return;
+        fadeUpdatePending = true;
         window.requestAnimationFrame(function() {
-            mobileFadeUpdatePending = false;
-            updateMobileContentFade();
+            fadeUpdatePending = false;
+            updateContentFade();
         });
     };
 
-    window.addEventListener("scroll", scheduleMobileContentFadeUpdate);
-    window.addEventListener("resize", scheduleMobileContentFadeUpdate);
-    updateMobileContentFade();
+    window.addEventListener("scroll", scheduleContentFadeUpdate);
+    window.addEventListener("resize", scheduleContentFadeUpdate);
+    document.addEventListener("focusin", scheduleContentFadeUpdate);
+    document.addEventListener("focusout", scheduleContentFadeUpdate);
+    updateContentFade();
 
     document.body.classList.add("initial-fade-in");
 
@@ -395,16 +411,10 @@ const setLanguage = function(language) {
 
     const sections = document.querySelectorAll(".content");
     const navigationLinks = document.querySelectorAll(".navi a[href^='#']");
-    const updateActiveNavigation = function() {
-        const marker = window.innerHeight * 0.35;
-        let currentSection = null;
-
-        sections.forEach(function(section) {
-            const rect = section.getBoundingClientRect();
-            if (rect.top <= marker && rect.bottom > marker) {
-                currentSection = section;
-            }
-        });
+    let activeSection = null;
+    const updateActiveNavigation = function(currentSection) {
+        if (currentSection === activeSection) return;
+        activeSection = currentSection;
 
         navigationLinks.forEach(function(link) {
             const isCurrent = currentSection &&
@@ -417,27 +427,35 @@ const setLanguage = function(language) {
         });
     };
 
-    let activeNavigationUpdatePending = false;
-    const scheduleActiveNavigationUpdate = function() {
-        if (activeNavigationUpdatePending) return;
-        activeNavigationUpdatePending = true;
-        window.requestAnimationFrame(function() {
-            activeNavigationUpdatePending = false;
-            updateActiveNavigation();
-        });
-    };
+    updateActiveNavigation(sections[0]);
 
-    window.addEventListener("scroll", scheduleActiveNavigationUpdate);
-    window.addEventListener("resize", updateActiveNavigation);
-    updateActiveNavigation();
+    let navigationTarget = null;
+    let nativeScrollTimer = null;
+    let nativeDestination = 0;
 
     let sectionSnapLocked = false;
     let sectionScrollAnimationFrame = null;
-    const scrollToSection = function(section, onComplete) {
-        if (sectionScrollAnimationFrame !== null) {
-            window.cancelAnimationFrame(sectionScrollAnimationFrame);
-        }
 
+    const cancelSectionScroll = function() {
+        if (nativeScrollTimer !== null) {
+            window.clearTimeout(nativeScrollTimer);
+            nativeScrollTimer = null;
+            window.scrollTo(0, window.scrollY);
+        }
+        navigationTarget = null;
+        if (sectionScrollAnimationFrame !== null) {
+            if (window.cancelAnimationFrame) window.cancelAnimationFrame(sectionScrollAnimationFrame);
+            else window.clearTimeout(sectionScrollAnimationFrame);
+        }
+        sectionScrollAnimationFrame = null;
+        sectionSnapLocked = false;
+    };
+
+    const scrollToSection = function(section) {
+        cancelSectionScroll();
+        navigationTarget = section;
+        updateActiveNavigation(section);
+        sectionSnapLocked = true;
         const startY = window.pageYOffset;
         const targetY = startY + section.getBoundingClientRect().top;
         const startTime = window.performance.now();
@@ -453,7 +471,9 @@ const setLanguage = function(language) {
                 sectionScrollAnimationFrame = window.requestAnimationFrame(animateSectionScroll);
             } else {
                 sectionScrollAnimationFrame = null;
-                onComplete();
+                sectionSnapLocked = false;
+                navigationTarget = null;
+                rememberPosition(section);
             }
         };
         sectionScrollAnimationFrame = window.requestAnimationFrame(animateSectionScroll);
@@ -461,9 +481,9 @@ const setLanguage = function(language) {
 
     /* Jeden ruch kółka/touchpada przełącza na sąsiednią sekcję.
        IE 11 i Edge 12-18 używają tego JS fallback zamiast CSS scroll-snap. */
-    window.addEventListener("wheel", function(event) {
+    const handleSectionWheel = function(event) {
         if (serviceDialog && serviceDialog.open) return;
-        if (window.innerWidth <= 1000 || event.deltaY === 0) return;
+        if (!isFullscreen() || event.ctrlKey || !event.cancelable || event.deltaY === 0) return;
 
         const faqList = event.target instanceof Element && event.target.closest(".faq-list");
         if (faqList) {
@@ -493,15 +513,11 @@ const setLanguage = function(language) {
         const targetIndex = Math.max(0, Math.min(sections.length - 1, currentIndex + direction));
         if (targetIndex === currentIndex) return;
 
-        sectionSnapLocked = true;
-        scrollToSection(sections[targetIndex], function() {
-            sectionSnapLocked = false;
-        });
-    }, { passive: false });
+        scrollToSection(sections[targetIndex]);
+    };
 
     const playSectionFadeIn = function(section) {
-        section.classList.remove("section-fade-in");
-        void section.offsetWidth;
+        if (section.classList.contains("section-fade-in")) return;
         section.classList.add("section-fade-in");
     };
 
@@ -512,6 +528,7 @@ const setLanguage = function(language) {
         const sectionObserver = new IntersectionObserver(function(entries) {
             entries.forEach(function(entry) {
                 if (entry.isIntersecting) playSectionFadeIn(entry.target);
+                else entry.target.classList.remove("section-fade-in");
             });
         }, {
             threshold: 0.15
@@ -527,6 +544,8 @@ const setLanguage = function(language) {
                 const rect = section.getBoundingClientRect();
                 if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) {
                     playSectionFadeIn(section);
+                } else {
+                    section.classList.remove("section-fade-in");
                 }
             });
         };
@@ -594,20 +613,59 @@ const setLanguage = function(language) {
         });
     }
 
+    // A native smooth scroll may be interrupted before reaching its destination.
+    const scheduleScrollEnd = function() {
+        window.clearTimeout(nativeScrollTimer);
+        // Two links may already be at the same document boundary.
+        if (window.scrollY === nativeDestination) {
+            nativeScrollTimer = null;
+            rememberPosition(navigationTarget);
+            navigationTarget = null;
+            return;
+        }
+        nativeScrollTimer = window.setTimeout(function() {
+            nativeScrollTimer = null;
+            const reached = Math.abs(window.scrollY - nativeDestination) <= 1;
+            const target = navigationTarget;
+            navigationTarget = null;
+            rememberPosition(reached ? target : null);
+        }, 150);
+    };
+
+    const getFlowDestination = function(target) {
+        const margin = parseFloat(window.getComputedStyle(target).scrollMarginTop) ||
+            header.getBoundingClientRect().bottom;
+        const top = target === home ? 0 : window.scrollY + target.getBoundingClientRect().top - margin;
+        return Math.max(0, Math.min(top, root.scrollHeight - window.innerHeight));
+    };
+
+    const scrollNaturally = function(target) {
+        cancelSectionScroll();
+        nativeDestination = getFlowDestination(target);
+        navigationTarget = target;
+        updateActiveNavigation(target);
+        window.scrollTo({ top: nativeDestination, behavior: "smooth" });
+        scheduleScrollEnd();
+    };
+
+    const navigateToSection = function(target) {
+        if (isFullscreen()) scrollToSection(target);
+        else scrollNaturally(target);
+    };
+
+    window.addEventListener("popstate", function() {
+        const target = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : home;
+        if (target && target.classList.contains("content")) navigateToSection(target);
+    });
+
     document.querySelectorAll('a[href^="#"]').forEach(function(link) {
         link.addEventListener("click", function(event) {
             const target = document.querySelector(link.getAttribute("href"));
             if (!target) return;
 
             event.preventDefault();
-            sectionSnapLocked = true;
-            scrollToSection(target, function() {
-                sectionSnapLocked = false;
-            });
-            updateActiveNavigation();
-
+            navigateToSection(target);
             window.history.pushState(null, "", link.getAttribute("href"));
-            playSectionFadeIn(target);
         });
     });
 
@@ -775,135 +833,471 @@ const setLanguage = function(language) {
           yearElement.textContent = currentYear;
       }
 
-    const carousel = document.querySelector(".testimonial-carousel");
-    if (!carousel) {
-        const initiallyActiveLanguage = document.querySelector(".language-switch button.is-active");
-        setLanguage(initiallyActiveLanguage ? initiallyActiveLanguage.getAttribute("data-language") : "pl");
-        return;
-    }
+    const initializeCarousel = function() {
+        const carousel = document.querySelector(".testimonial-carousel");
+        if (!carousel) return;
 
-    const track = carousel.querySelector(".testimonial-track");
-    const originalCards = Array.from(track.children);
-    const dotsContainer = carousel.querySelector(".testimonial-dots");
-    const previousButton = carousel.querySelector(".testimonial-previous");
-    const nextButton = carousel.querySelector(".testimonial-next");
-    const cardCount = originalCards.length;
-    let activeIndex = 0;
-    let trackIndex = cardCount;
+        const track = carousel.querySelector(".testimonial-track");
+        const originalCards = Array.from(track.children);
+        const dotsContainer = carousel.querySelector(".testimonial-dots");
+        const previousButton = carousel.querySelector(".testimonial-previous");
+        const nextButton = carousel.querySelector(".testimonial-next");
+        const cardCount = originalCards.length;
+        let activeIndex = 0;
+        let trackIndex = cardCount;
 
-    const makeClones = function(cards) {
-        const fragment = document.createDocumentFragment();
-        cards.forEach(function(card) {
-            const clone = card.cloneNode(true);
-            clone.setAttribute("aria-hidden", "true");
-            fragment.appendChild(clone);
-        });
-        return fragment;
-    };
+        const makeClones = function(cards) {
+            const fragment = document.createDocumentFragment();
+            cards.forEach(function(card) {
+                const clone = card.cloneNode(true);
+                clone.setAttribute("aria-hidden", "true");
+                fragment.appendChild(clone);
+            });
+            return fragment;
+        };
 
-    track.insertBefore(makeClones(originalCards), track.firstChild);
-    track.appendChild(makeClones(originalCards));
-    const viewport = carousel.querySelector(".testimonial-viewport");
-    const cards = Array.from(track.children);
+        track.insertBefore(makeClones(originalCards), track.firstChild);
+        track.appendChild(makeClones(originalCards));
+        const viewport = carousel.querySelector(".testimonial-viewport");
+        const cards = Array.from(track.children);
 
-    const dots = originalCards.map(function(card, index) {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "testimonial-dot";
-        const labelPl = "Pokaż opinię " + (index + 1);
-        const labelEn = "Show testimonial " + (index + 1);
-        dot.setAttribute("aria-label", activeLanguage === "en" ? labelEn : labelPl);
-        dot.setAttribute("data-lang-pl-aria-label", labelPl);
-        dot.setAttribute("data-lang-en-aria-label", labelEn);
-        dot.setAttribute("title", activeLanguage === "en" ? labelEn : labelPl);
-        dot.setAttribute("data-lang-pl-title", labelPl);
-        dot.setAttribute("data-lang-en-title", labelEn);
-        dot.setAttribute("aria-current", index === activeIndex ? "true" : "false");
-        dot.addEventListener("click", function() {
-            pendingSteps = 0;
-            window.clearTimeout(resetTimer);
-            activeIndex = index;
-            trackIndex = cardCount + index;
-            updateCarousel();
-        });
-        dotsContainer.appendChild(dot);
-        return dot;
-    });
-
-    const updateCarousel = function() {
-        const centeredCard = cards[trackIndex];
-        const offset = viewport.clientWidth / 2 - centeredCard.offsetLeft - centeredCard.offsetWidth / 2;
-        track.style.transform = "translateX(" + offset + "px)";
-
-        cards.forEach(function(card, index) {
-            card.classList.toggle("is-active", index === trackIndex);
-        });
-        dots.forEach(function(dot, index) {
+        const dots = originalCards.map(function(card, index) {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "testimonial-dot";
+            const labelPl = "Pokaż opinię " + (index + 1);
+            const labelEn = "Show testimonial " + (index + 1);
+            dot.setAttribute("aria-label", activeLanguage === "en" ? labelEn : labelPl);
+            dot.setAttribute("data-lang-pl-aria-label", labelPl);
+            dot.setAttribute("data-lang-en-aria-label", labelEn);
+            dot.setAttribute("title", activeLanguage === "en" ? labelEn : labelPl);
+            dot.setAttribute("data-lang-pl-title", labelPl);
+            dot.setAttribute("data-lang-en-title", labelEn);
             dot.setAttribute("aria-current", index === activeIndex ? "true" : "false");
+            dot.addEventListener("click", function() {
+                pendingSteps = 0;
+                window.clearTimeout(resetTimer);
+                activeIndex = index;
+                trackIndex = cardCount + index;
+                updateCarousel();
+            });
+            dotsContainer.appendChild(dot);
+            return dot;
         });
-    };
 
-    let pendingSteps = 0;
-    let resetTimer;
+        const updateCarousel = function() {
+            const centeredCard = cards[trackIndex];
+            const offset = viewport.clientWidth / 2 - centeredCard.offsetLeft - centeredCard.offsetWidth / 2;
+            track.style.transform = "translateX(" + offset + "px)";
 
-    const onClone = function() {
-        return trackIndex !== cardCount + activeIndex;
-    };
+            cards.forEach(function(card, index) {
+                card.classList.toggle("is-active", index === trackIndex);
+            });
+            dots.forEach(function(dot, index) {
+                dot.setAttribute("aria-current", index === activeIndex ? "true" : "false");
+            });
+        };
 
-    const resetToOriginal = function() {
-        if (!onClone()) return;
-        window.clearTimeout(resetTimer);
-        trackIndex = cardCount + activeIndex;
-        track.classList.add("is-resetting");
+        let pendingSteps = 0;
+        let resetTimer;
+
+        const onClone = function() {
+            return trackIndex !== cardCount + activeIndex;
+        };
+
+        const resetToOriginal = function() {
+            if (!onClone()) return;
+            window.clearTimeout(resetTimer);
+            trackIndex = cardCount + activeIndex;
+            track.classList.add("is-resetting");
+            updateCarousel();
+            track.offsetHeight;
+            track.classList.remove("is-resetting");
+
+            if (pendingSteps) {
+                const direction = Math.max(-activeIndex - 1, Math.min(pendingSteps, cardCount - activeIndex));
+                pendingSteps -= direction;
+                move(direction);
+            }
+        };
+
+        const move = function(direction) {
+            if (onClone()) {
+                pendingSteps += direction;
+                return;
+            }
+
+            trackIndex = cardCount + activeIndex + direction;
+            activeIndex = (activeIndex + direction + cardCount) % cardCount;
+            updateCarousel();
+
+            if (onClone()) {
+                // Allow the 500 ms transition to finish even if transitionend is lost.
+                resetTimer = window.setTimeout(resetToOriginal, 600);
+            }
+        };
+
+        previousButton.addEventListener("click", function() {
+            move(-1);
+        });
+        nextButton.addEventListener("click", function() {
+            move(1);
+        });
+
+        track.addEventListener("transitionend", function(event) {
+            if (event.target === track && event.propertyName === "transform") {
+                resetToOriginal();
+            }
+        });
+
+        window.addEventListener("resize", updateCarousel);
         updateCarousel();
-        track.offsetHeight;
-        track.classList.remove("is-resetting");
 
-        if (pendingSteps) {
-            const direction = Math.max(-activeIndex - 1, Math.min(pendingSteps, cardCount - activeIndex));
-            pendingSteps -= direction;
-            move(direction);
-        }
+        window.setInterval(function() {
+            move(1);
+        }, 5000);
     };
 
-    const move = function(direction) {
-        if (onClone()) {
-            pendingSteps += direction;
-            return;
-        }
-
-        trackIndex = cardCount + activeIndex + direction;
-        activeIndex = (activeIndex + direction + cardCount) % cardCount;
-        updateCarousel();
-
-        if (onClone()) {
-            // Allow the 500 ms transition to finish even if transitionend is lost.
-            resetTimer = window.setTimeout(resetToOriginal, 600);
-        }
-    };
-
-    previousButton.addEventListener("click", function() {
-        move(-1);
-    });
-    nextButton.addEventListener("click", function() {
-        move(1);
-    });
-
-    track.addEventListener("transitionend", function(event) {
-        if (event.target === track && event.propertyName === "transform") {
-            resetToOriginal();
-        }
-    });
-
-    window.addEventListener("resize", updateCarousel);
-    updateCarousel();
-
-    window.setInterval(function() {
-        move(1);
-    }, 5000);
+    initializeCarousel();
 
     const initiallyActiveLanguage = document.querySelector(".language-switch button.is-active");
     setLanguage(initiallyActiveLanguage ? initiallyActiveLanguage.getAttribute("data-language") : "pl");
+
+    const header = document.querySelector("header");
+    const footer = document.querySelector("footer");
+    // The embedded player does not dispatch focusin in the parent document.
+    window.addEventListener("blur", function() {
+        window.requestAnimationFrame(function() {
+            const frame = document.activeElement;
+            if (!frame || !frame.matches("iframe.youtube-embed")) return;
+
+            const rect = frame.getBoundingClientRect();
+            if (rect.top < header.getBoundingClientRect().bottom ||
+                rect.bottom > footer.getBoundingClientRect().top) {
+                frame.scrollIntoView({ block: "nearest", inline: "nearest" });
+            }
+        });
+    });
+
+    const sectionIds = ["home", "about", "services", "work", "testimonials", "faq", "contact"];
+    const tolerance = 1;
+    const enterMargin = 16;
+
+    const inputQueries = typeof window.matchMedia === "function" ? [
+        window.matchMedia("(min-width: 1001px)"),
+        window.matchMedia("(pointer: fine)"),
+        window.matchMedia("(hover: hover)"),
+        window.matchMedia("(any-pointer: fine)"),
+        window.matchMedia("(any-pointer: coarse)")
+    ] : [];
+
+    const canUseFullscreen = function() {
+        const [wide, fine, hover, anyFine, coarse] = inputQueries;
+        return typeof window.requestAnimationFrame === "function" &&
+            (!window.visualViewport || window.visualViewport.scale <= 1.01) &&
+            inputQueries.length > 0 && wide.matches && fine.matches && hover.matches &&
+            anyFine.matches && !coarse.matches && navigator.maxTouchPoints === 0;
+    };
+
+    const fontsLoaded = function() {
+        if (!document.fonts || !document.fonts.ready || typeof document.fonts.ready.then !== "function" ||
+            document.fonts.status !== "loaded") return false;
+        const fonts = Array.from(document.fonts);
+        return ["Michroma", "Montserrat"].every(function(family) {
+            return fonts.some(function(font) {
+                return font.family === family && font.status === "loaded";
+            });
+        });
+    };
+
+    const sectionFits = function(section, bounds) {
+        const rect = section.getBoundingClientRect();
+        if (Math.abs(rect.height - window.innerHeight) > tolerance ||
+            section.scrollHeight > section.clientHeight + tolerance) return false;
+
+        // Measure the FAQ and carousel viewports, not their scrollable or cloned contents.
+        const elements = section.querySelectorAll(
+            ":scope > *, .servSq, .servSq-cover-play, .track-player, .youtube-embed, " +
+            ".testimonial-viewport, .testimonial-arrow, .testimonial-dots, #contact-email, .contact-actions button"
+        );
+        let hasContent = false;
+        for (const element of elements) {
+            if (element.matches(".visually-hidden, .service-dialog, .svg-definitions, [hidden]")) continue;
+            const box = element.getBoundingClientRect();
+            if (!box.width || !box.height) continue;
+            hasContent = true;
+            if (box.top - rect.top < bounds.top || box.bottom - rect.top > bounds.bottom ||
+                box.left < -tolerance || box.right > window.innerWidth + tolerance) return false;
+        }
+
+        if (section.id === "contact") {
+            const heading = section.querySelector("h2").getBoundingClientRect();
+            const details = section.querySelector(".contact-details").getBoundingClientRect();
+            return details.height > 0 && details.top >= heading.bottom + bounds.margin &&
+                details.left >= rect.left - tolerance && details.right <= rect.right + tolerance;
+        }
+        return hasContent;
+    };
+
+    const measureFullscreen = function(headerHeight, footerHeight) {
+        const layoutSections = Array.from(document.querySelectorAll("main > .content"));
+        if (layoutSections.length !== sectionIds.length ||
+            layoutSections.some(function(section, index) { return section.id !== sectionIds[index]; })) return false;
+
+        const x = window.scrollX;
+        const y = window.scrollY;
+        const margin = root.dataset.scrollMode === "fullscreen" ? -tolerance : enterMargin;
+        const bounds = {
+            top: headerHeight + margin,
+            bottom: window.innerHeight - footerHeight - margin,
+            margin: margin
+        };
+
+        // Keep the entire probe in one frame, including restoration after document shrinkage.
+        try {
+            root.dataset.layoutProbe = "fullscreen";
+            const results = layoutSections.map(function(section) {
+                return sectionFits(section, bounds);
+            });
+            return results.every(Boolean);
+        } finally {
+            delete root.dataset.layoutProbe;
+            if (window.scrollX !== x || window.scrollY !== y) window.scrollTo(x, y);
+        }
+    };
+
+    // Keep the last reading position before a resize reflows the document.
+    let readingPosition = null;
+    const rememberPosition = function(restoredSection) {
+        const height = window.innerHeight;
+        const marker = height * (isFullscreen() ? 0.5 : 0.35);
+        let current = sections[0];
+        let distance = Infinity;
+        sections.forEach(function(section) {
+            const rect = section.getBoundingClientRect();
+            const gap = Math.max(rect.top - marker, marker - rect.bottom, 0);
+            if (gap < distance) {
+                current = section;
+                distance = gap;
+            }
+        });
+
+        const atStart = window.scrollY <= 1;
+        const atEnd = window.scrollY + height >= root.scrollHeight - 1;
+        if (atStart) current = sections[0];
+        else if (atEnd) current = sections[sections.length - 1];
+
+        // FAQ and Contact can share the same clamped scroll position on a tall screen.
+        if (restoredSection) current = restoredSection;
+
+        const headerBottom = header.getBoundingClientRect().bottom;
+        const content = Array.from(current.children).find(function(element) {
+            const rect = element.getBoundingClientRect();
+            return rect.height > 0 && rect.bottom > headerBottom && rect.top < height;
+        });
+        readingPosition = {
+            width: window.innerWidth,
+            height: height,
+            y: window.scrollY,
+            section: current,
+            content: content,
+            offset: content ? content.getBoundingClientRect().top - headerBottom : 0,
+            atStart: atStart,
+            atEnd: atEnd
+        };
+        updateActiveNavigation(navigationTarget || current);
+    };
+
+    const viewportChanged = function() {
+        return readingPosition && (readingPosition.width !== window.innerWidth ||
+            readingPosition.height !== window.innerHeight);
+    };
+
+    const restorePosition = function(position) {
+        if (position.atStart) {
+            window.scrollTo(0, 0);
+        } else if (isFullscreen()) {
+            window.scrollTo(0, window.scrollY + position.section.getBoundingClientRect().top);
+        } else if (position.atEnd) {
+            window.scrollTo(0, root.scrollHeight);
+        } else {
+            const element = position.content || position.section;
+            const top = header.getBoundingClientRect().bottom;
+            const offset = Math.max(0, Math.min(position.offset, window.innerHeight * 0.2));
+            window.scrollTo(0, window.scrollY + element.getBoundingClientRect().top - top - offset);
+        }
+    };
+
+    window.addEventListener("scroll", function() {
+        if (viewportChanged() || (serviceDialog && serviceDialog.open)) return;
+        if (nativeScrollTimer !== null) scheduleScrollEnd();
+        if (!readingPosition || readingPosition.y !== window.scrollY) rememberPosition();
+    }, { passive: true });
+
+    // Compare delayed notifications with the committed layout, never with the probe.
+    const observedSizes = new Map();
+    const saveLayoutSizes = function() {
+        observedSizes.forEach(function(previous, element) {
+            observedSizes.set(element, element.getBoundingClientRect());
+        });
+    };
+
+    const updateScrollMode = function() {
+        if (serviceDialog && serviceDialog.open) return;
+        let mode = "flow";
+        try {
+            const headerHeight = header.getBoundingClientRect().bottom;
+            const footerHeight = window.innerHeight - footer.getBoundingClientRect().top;
+            if (headerHeight > 0 && footerHeight > 0) {
+                root.style.setProperty("--header-height", headerHeight + "px");
+                root.style.setProperty("--footer-height", footerHeight + "px");
+
+                if (canUseFullscreen() && fontsLoaded() &&
+                    measureFullscreen(headerHeight, footerHeight)) {
+                    mode = "fullscreen";
+                }
+            }
+        } catch (error) {
+            console.warn("Unable to measure the fullscreen layout.", error);
+        }
+        const changed = root.dataset.scrollMode !== mode;
+        const resized = viewportChanged();
+        const heightChanged = resized && readingPosition.height !== window.innerHeight;
+        if (changed || (heightChanged && sectionSnapLocked)) cancelSectionScroll();
+        if (changed) {
+            root.dataset.scrollMode = mode;
+            if (isFullscreen()) {
+                window.addEventListener("wheel", handleSectionWheel, { passive: false });
+            } else {
+                window.removeEventListener("wheel", handleSectionWheel);
+            }
+        }
+        if (!changed && navigationTarget) {
+            if (nativeScrollTimer !== null && Math.abs(getFlowDestination(navigationTarget) - nativeDestination) > 1) {
+                scrollNaturally(navigationTarget);
+            }
+            if (resized) rememberPosition();
+        } else if (readingPosition && (changed || (resized && isFullscreen()))) {
+            restorePosition(readingPosition);
+            rememberPosition(readingPosition.section);
+        } else if (readingPosition && !isFullscreen()) {
+            const position = readingPosition;
+            if (position.atEnd && position.section.id === "contact") {
+                if (window.scrollY + window.innerHeight < root.scrollHeight - 1) window.scrollTo(0, root.scrollHeight);
+            } else if (!position.atStart && position.content) {
+                const offset = position.content.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
+                const shift = offset - position.offset;
+                if (Math.abs(shift) > 1) window.scrollTo(0, window.scrollY + shift);
+            }
+            rememberPosition(position.section);
+        } else if (!readingPosition || resized) {
+            rememberPosition();
+        }
+        saveLayoutSizes();
+        updateContentFade();
+        scrollFunction();
+    };
+
+    let layoutPending = false;
+    const scheduleScrollMode = function() {
+        if (layoutPending || (serviceDialog && serviceDialog.open)) return;
+        layoutPending = true;
+        const run = function() {
+            layoutPending = false;
+            updateScrollMode();
+        };
+        if (typeof window.requestAnimationFrame === "function") {
+            window.requestAnimationFrame(run);
+        } else {
+            run();
+        }
+    };
+
+    const watchLayout = function() {
+        window.addEventListener("resize", scheduleScrollMode);
+        if (window.visualViewport) window.visualViewport.addEventListener("resize", scheduleScrollMode);
+        if (window.screen.orientation && window.screen.orientation.addEventListener) {
+            window.screen.orientation.addEventListener("change", scheduleScrollMode);
+        } else {
+            window.addEventListener("orientationchange", scheduleScrollMode);
+        }
+        if (serviceDialog) serviceDialog.addEventListener("close", scheduleScrollMode);
+
+        inputQueries.forEach(function(query) {
+            if (query.addEventListener) query.addEventListener("change", scheduleScrollMode);
+            else if (query.addListener) query.addListener(scheduleScrollMode);
+        });
+
+        // maxTouchPoints has no dedicated change event.
+        let touchPoints = navigator.maxTouchPoints;
+        window.addEventListener("focus", function() {
+            if (touchPoints !== navigator.maxTouchPoints) {
+                touchPoints = navigator.maxTouchPoints;
+                scheduleScrollMode();
+            }
+        });
+
+        if (document.fonts && document.fonts.addEventListener) {
+            document.fonts.addEventListener("loadingdone", scheduleScrollMode);
+            document.fonts.addEventListener("loadingerror", scheduleScrollMode);
+        }
+        document.addEventListener("load", function(event) {
+            if (event.target.matches && event.target.matches("main img, main iframe, header img, footer img")) {
+                scheduleScrollMode();
+            }
+        }, true);
+
+        if (typeof window.ResizeObserver === "function") {
+            const observer = new ResizeObserver(function(entries) {
+                const changed = entries.some(function(entry) {
+                    const previous = observedSizes.get(entry.target);
+                    const rect = entry.target.getBoundingClientRect();
+                    return !previous || previous.width !== rect.width || previous.height !== rect.height;
+                });
+                if (changed) scheduleScrollMode();
+            });
+            const targets = document.querySelectorAll(
+                "header, footer, main > .content > :not(dialog), #services .servSq, #work .servSq, " +
+                ".testimonial-viewport, .testimonial-card:not([aria-hidden]), .faq-item, " +
+                "#contact-email, .contact-actions"
+            );
+            targets.forEach(function(element) {
+                observedSizes.set(element, null);
+                observer.observe(element, { box: "border-box" });
+            });
+        }
+        scheduleScrollMode();
+    };
+
+    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === "function") {
+        document.fonts.ready.then(watchLayout, watchLayout);
+    } else {
+        watchLayout();
+    }
+
+    window.topFunction = function() {
+        if ("scrollBehavior" in root.style) {
+            scrollNaturally(home);
+            return;
+        }
+
+        // Preserve the linear fallback on browsers without native smooth scrolling.
+        cancelSectionScroll();
+        const startY = getScrollTop();
+        const startedAt = Date.now();
+        const scrollStep = function() {
+            const elapsed = Math.min((Date.now() - startedAt) / 1000, 1);
+            window.scrollTo(0, startY * (1 - elapsed));
+            if (elapsed < 1) {
+                sectionScrollAnimationFrame = window.requestAnimationFrame
+                    ? window.requestAnimationFrame(scrollStep)
+                    : window.setTimeout(scrollStep, 16);
+            } else {
+                sectionScrollAnimationFrame = null;
+            }
+        };
+        scrollStep();
+    };
 });
 
 var topButton = document.getElementById("topButton");
@@ -920,30 +1314,5 @@ function scrollFunction() {
     topButton.style.display = "block";
   } else {
     topButton.style.display = "none";
-  }
-}
-
-function topFunction() {
-  if ("scrollBehavior" in document.documentElement.style) {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-  } else {
-    /* IE/Edge old and Safari <15.4: animated fallback */
-    const startY = getScrollTop();
-    const startedAt = (window.performance && performance.now) ? performance.now() : Date.now();
-    const duration = 1000;
-    const scrollStep = function(now) {
-      const currentTime = now || Date.now();
-      const elapsed = Math.min((currentTime - startedAt) / duration, 1);
-      window.scrollTo(0, startY * (1 - elapsed));
-      if (elapsed < 1) {
-        if (window.requestAnimationFrame) window.requestAnimationFrame(scrollStep);
-        else window.setTimeout(function() { scrollStep(Date.now()); }, 16);
-      }
-    };
-    if (window.requestAnimationFrame) window.requestAnimationFrame(scrollStep);
-    else scrollStep(Date.now());
   }
 }
