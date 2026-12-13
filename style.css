@@ -866,38 +866,35 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #work
 }
 
 .publicTrack {
-	display: flex;
-	width: fit-content;
+	width: 336px;
 	max-width: 100%;
-	margin: 0 auto;
-	padding: 0;
 	padding-bottom: 5vh;
-	gap: 13px;
-	align-items: stretch;
 }
 
-iframe {
-	display: inline-block;
-	width: 31vw;
-	height: 13.82vw;
+.publicTrack > .youtube-embed {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
 	border: 0;
 	border-radius: 12px;
 }
 
-.publicTrack > .youtube-embed {
-	flex: 0 0 336px;
-	width: 336px;
-	height: 189px;
+@media (min-width: 1001px) and (max-width: 1419px) {
+	.publicTrack {
+		width: 672px;
+	}
 }
 
 #work .squares {
 	display: block;
+	width: 100%;
 }
 
 #work .servSq {
 	display: flex;
 	align-items: center;
-	width: 62vw;
+	width: auto;
 	background: none;
 	-moz-transition: opacity 0.1s, background 0.1s;
 	transition: opacity 0.1s, background 0.1s;
@@ -1712,16 +1709,8 @@ footer {
 		width: 100%;
 	}
 
-	.publicTrack {
-		width: min(150%, calc(100vw - 2rem));
-		max-width: calc(100vw - 2rem);
-		margin-right: auto;
-		margin-left: auto;
-	}
-
-	#work .servSq {
+	#work {
 		width: 90vw;
-		box-sizing: border-box;
 	}
 
 	#services > br {
@@ -1858,23 +1847,9 @@ footer {
 		width: 100%;
 	}
 
-	#work .publicTrack {
-		width: min(150%, calc(100vw - 2rem));
-		max-width: calc(100vw - 2rem);
-		margin-right: auto;
-		margin-left: auto;
-		flex-direction: column;
-		padding-bottom: 2rem;
-	}
-
-	#work .publicTrack iframe {
+	.publicTrack {
 		width: 100%;
-	}
-
-	#work .publicTrack .youtube-embed {
-		flex-basis: auto;
-		height: auto;
-		aspect-ratio: 16 / 9;
+		padding-bottom: 2rem;
 	}
 
 	#work .servSq {
@@ -1898,22 +1873,4 @@ footer {
 	textarea {
 		min-height: 15rem;
 	}
-}
-
-@media (min-width: 1001px) and (max-width: 1419px) {
-	#work .publicTrack {
-		width: min(672px, calc(100vw - 2rem));
-		max-width: calc(100vw - 2rem);
-		margin-right: auto;
-		margin-left: auto;
-		flex-direction: column;
-	}
-
-	#work .publicTrack > .youtube-embed {
-		flex-basis: auto;
-		width: 100%;
-		height: auto;
-		aspect-ratio: 16 / 9;
-	}
-
 }
