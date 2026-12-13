@@ -395,19 +395,25 @@ const setLanguage = function(language) {
     document.addEventListener("focusout", scheduleContentFadeUpdate);
     updateContentFade();
 
-    document.body.classList.add("initial-fade-in");
-
+    const motionQuery = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reducedMotion = function() {
+        return motionQuery && motionQuery.matches;
+    };
     const container = document.querySelector(".container");
-    if (container) {
-        container.classList.remove("initial-fade-in");
-        void container.offsetWidth;
-        container.classList.add("initial-fade-in");
-    }
-
-    window.setTimeout(function() {
+    const finishIntro = function() {
         document.body.classList.remove("initial-fade-in");
         if (container) container.classList.remove("initial-fade-in");
-    }, 3000);
+    };
+    let introTimer;
+    if (!reducedMotion()) {
+        document.body.classList.add("initial-fade-in");
+        if (container) {
+            container.classList.remove("initial-fade-in");
+            void container.offsetWidth;
+            container.classList.add("initial-fade-in");
+        }
+        introTimer = window.setTimeout(finishIntro, 3000);
+    }
 
     const sections = document.querySelectorAll(".content");
     const navigationLinks = document.querySelectorAll(".navi a[href^='#']");
@@ -453,6 +459,11 @@ const setLanguage = function(language) {
 
     const scrollToSection = function(section) {
         cancelSectionScroll();
+        if (reducedMotion()) {
+            window.scrollTo(0, window.scrollY + section.getBoundingClientRect().top);
+            rememberPosition(section);
+            return;
+        }
         navigationTarget = section;
         updateActiveNavigation(section);
         sectionSnapLocked = true;
@@ -517,7 +528,7 @@ const setLanguage = function(language) {
     };
 
     const playSectionFadeIn = function(section) {
-        if (section.classList.contains("section-fade-in")) return;
+        if (reducedMotion() || section.classList.contains("section-fade-in")) return;
         section.classList.add("section-fade-in");
     };
 
@@ -644,7 +655,7 @@ const setLanguage = function(language) {
         nativeDestination = getFlowDestination(target);
         navigationTarget = target;
         updateActiveNavigation(target);
-        window.scrollTo({ top: nativeDestination, behavior: "smooth" });
+        window.scrollTo({ top: nativeDestination, behavior: reducedMotion() ? "instant" : "smooth" });
         scheduleScrollEnd();
     };
 
@@ -929,6 +940,7 @@ const setLanguage = function(language) {
 
             trackIndex = cardCount + activeIndex + direction;
             activeIndex = (activeIndex + direction + cardCount) % cardCount;
+            if (reducedMotion()) trackIndex = cardCount + activeIndex;
             updateCarousel();
 
             if (onClone()) {
@@ -953,12 +965,41 @@ const setLanguage = function(language) {
         window.addEventListener("resize", updateCarousel);
         updateCarousel();
 
-        window.setInterval(function() {
-            move(1);
-        }, 5000);
+        let autoplay;
+        const syncAutoplay = function() {
+            window.clearInterval(autoplay);
+            if (reducedMotion()) {
+                resetToOriginal();
+                return;
+            }
+            autoplay = window.setInterval(function() {
+                move(1);
+            }, 5000);
+        };
+        syncAutoplay();
+        return syncAutoplay;
     };
 
-    initializeCarousel();
+    const syncCarouselMotion = initializeCarousel();
+    const updateMotion = function() {
+        if (reducedMotion()) {
+            window.clearTimeout(introTimer);
+            finishIntro();
+            sections.forEach(function(section) {
+                section.classList.remove("section-fade-in");
+            });
+            if (navigationTarget) navigateToSection(navigationTarget);
+            else if (sectionScrollAnimationFrame !== null) {
+                cancelSectionScroll();
+                window.scrollTo(0, 0);
+            }
+        }
+        if (syncCarouselMotion) syncCarouselMotion();
+    };
+    if (motionQuery) {
+        if (motionQuery.addEventListener) motionQuery.addEventListener("change", updateMotion);
+        else if (motionQuery.addListener) motionQuery.addListener(updateMotion);
+    }
 
     const initiallyActiveLanguage = document.querySelector(".language-switch button.is-active");
     setLanguage(initiallyActiveLanguage ? initiallyActiveLanguage.getAttribute("data-language") : "pl");
@@ -1276,7 +1317,7 @@ const setLanguage = function(language) {
     }
 
     window.topFunction = function() {
-        if ("scrollBehavior" in root.style) {
+        if (reducedMotion() || "scrollBehavior" in root.style) {
             scrollNaturally(home);
             return;
         }

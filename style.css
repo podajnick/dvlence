@@ -1884,3 +1884,31 @@ footer {
 		min-height: 15rem;
 	}
 }
+
+@media (prefers-reduced-motion: reduce) {
+	.hire img:hover,
+	#services .service-card:hover,
+	.service-dialog-close:hover,
+	.topButton svg:hover {
+		transform: none;
+	}
+
+	.testimonial-arrow:hover svg {
+		transform: rotate(var(--arrow-rotation));
+	}
+
+	.hire img,
+	#services .service-card,
+	.service-dialog-close,
+	.topButton svg,
+	.testimonial-arrow svg,
+	.faq-question svg,
+	.navi-toggle span {
+		transition-property: color, background, fill, opacity;
+	}
+
+	.testimonial-track,
+	.testimonial-card {
+		transition: none;
+	}
+}
