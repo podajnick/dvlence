@@ -399,7 +399,13 @@ const setLanguage = function(language) {
     };
 
     const fadeTargets = document.querySelectorAll(".content > *");
+    let fadeFrame = null;
+    let layoutPending = false;
     const updateContentFade = function() {
+        if (fadeFrame !== null) {
+            if (window.cancelAnimationFrame) window.cancelAnimationFrame(fadeFrame);
+            fadeFrame = null;
+        }
         if (openVolumeDropdown) positionVolumePanel(openVolumeDropdown);
         const fullscreen = isFullscreen();
         const viewportHeight = window.innerHeight;
@@ -437,12 +443,12 @@ const setLanguage = function(language) {
         }
     };
 
-    let fadeUpdatePending = false;
     const scheduleContentFadeUpdate = function() {
-        if (fadeUpdatePending || isFullscreen()) return;
-        fadeUpdatePending = true;
-        window.requestAnimationFrame(function() {
-            fadeUpdatePending = false;
+        if (fadeFrame !== null || isFullscreen()) return;
+        fadeFrame = window.requestAnimationFrame(function() {
+            fadeFrame = null;
+            // A pending layout refresh also updates masks, unless the dialog blocks it.
+            if (layoutPending && !(serviceDialog && serviceDialog.open)) return;
             updateContentFade();
         });
     };
@@ -967,6 +973,7 @@ const setLanguage = function(language) {
           yearElement.textContent = currentYear;
       }
 
+    let checkCarouselVisibility = null;
     const initializeCarousel = function() {
         const carousel = document.querySelector(".testimonial-carousel");
         if (!carousel) return;
@@ -1096,21 +1103,60 @@ const setLanguage = function(language) {
             }
         });
 
-        window.addEventListener("resize", updateCarousel);
+        let resizePending = false;
+        window.addEventListener("resize", function() {
+            if (resizePending) return;
+            if (!window.requestAnimationFrame) {
+                updateCarousel();
+                return;
+            }
+            resizePending = true;
+            window.requestAnimationFrame(function() {
+                resizePending = false;
+                updateCarousel();
+            });
+        });
         updateCarousel();
 
-        let autoplay;
+        let autoplay = null;
+        let visible = false;
         const syncAutoplay = function() {
             window.clearInterval(autoplay);
+            autoplay = null;
             if (reducedMotion()) {
                 resetToOriginal();
                 return;
             }
+            if (!visible || document.hidden) return;
             autoplay = window.setInterval(function() {
+                if (document.hidden || reducedMotion()) return;
                 move(1);
             }, 5000);
         };
-        syncAutoplay();
+        const setVisible = function(value) {
+            if (visible === value) return;
+            visible = value;
+            syncAutoplay();
+        };
+        if (typeof window.IntersectionObserver === "function") {
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    setVisible(entry.isIntersecting && entry.intersectionRatio > 0);
+                });
+            }, { threshold: [0, Number.EPSILON] });
+            observer.observe(carousel);
+        } else {
+            checkCarouselVisibility = function() {
+                const rect = carousel.getBoundingClientRect();
+                setVisible(!document.hidden && rect.width > 0 && rect.height > 0 &&
+                    rect.bottom > 0 && rect.top < window.innerHeight &&
+                    rect.right > 0 && rect.left < window.innerWidth);
+            };
+            window.addEventListener("scroll", checkCarouselVisibility, { passive: true });
+            window.addEventListener("resize", checkCarouselVisibility);
+            checkCarouselVisibility();
+        }
+        document.addEventListener("visibilitychange", checkCarouselVisibility || syncAutoplay);
         return syncAutoplay;
     };
 
@@ -1397,10 +1443,10 @@ const setLanguage = function(language) {
         }
         saveLayoutSizes();
         updateContentFade();
+        if (checkCarouselVisibility) checkCarouselVisibility();
         scrollFunction();
     };
 
-    let layoutPending = false;
     const scheduleScrollMode = function() {
         if (layoutPending || (serviceDialog && serviceDialog.open)) return;
         layoutPending = true;
