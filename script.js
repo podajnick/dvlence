@@ -1303,7 +1303,11 @@ const setLanguage = function(language) {
         }
     };
 
+    let layoutWatchStarted = false;
     const watchLayout = function() {
+        if (layoutWatchStarted) return;
+        layoutWatchStarted = true;
+
         window.addEventListener("resize", scheduleScrollMode);
         if (window.visualViewport) window.visualViewport.addEventListener("resize", scheduleScrollMode);
         if (window.screen.orientation && window.screen.orientation.addEventListener) {
@@ -1337,30 +1341,41 @@ const setLanguage = function(language) {
             }
         }, true);
 
-        if (typeof window.ResizeObserver === "function") {
-            const observer = new ResizeObserver(function(entries) {
-                const changed = entries.some(function(entry) {
-                    const previous = observedSizes.get(entry.target);
-                    const rect = entry.target.getBoundingClientRect();
-                    return !previous || previous.width !== rect.width || previous.height !== rect.height;
+        let observer;
+        try {
+            if (typeof window.ResizeObserver === "function") {
+                observer = new ResizeObserver(function(entries) {
+                    const changed = entries.some(function(entry) {
+                        const previous = observedSizes.get(entry.target);
+                        const rect = entry.target.getBoundingClientRect();
+                        return !previous || previous.width !== rect.width || previous.height !== rect.height;
+                    });
+                    if (changed) scheduleScrollMode();
                 });
-                if (changed) scheduleScrollMode();
-            });
-            const targets = document.querySelectorAll(
-                "header, footer, main > .content > :not(dialog), #services .servSq, #work .servSq, " +
-                ".testimonial-viewport, .testimonial-card:not([aria-hidden]), .faq-item, " +
-                "#contact-email, .contact-actions"
-            );
-            targets.forEach(function(element) {
-                observedSizes.set(element, null);
-                observer.observe(element, { box: "border-box" });
-            });
+                const targets = document.querySelectorAll(
+                    "header, footer, main > .content > :not(dialog), #services .servSq, #work .servSq, " +
+                    ".testimonial-viewport, .testimonial-card:not([aria-hidden]), .faq-item, " +
+                    "#contact-email, .contact-actions"
+                );
+                targets.forEach(function(element) {
+                    observedSizes.set(element, null);
+                    observer.observe(element, { box: "border-box" });
+                });
+            }
+        } catch (error) {
+            observedSizes.clear();
+            if (observer) observer.disconnect();
+            console.warn("Unable to initialize ResizeObserver.", error);
+        } finally {
+            scheduleScrollMode();
         }
-        scheduleScrollMode();
     };
 
     if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === "function") {
-        document.fonts.ready.then(watchLayout, watchLayout);
+        document.fonts.ready.then(watchLayout, watchLayout).catch(function(error) {
+            console.error("Unable to initialize layout listeners.", error);
+            scheduleScrollMode();
+        });
     } else {
         watchLayout();
     }
