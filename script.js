@@ -72,8 +72,11 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
 
     /* Dynamic labels and HTML localization */
 
+    const metaDescription = document.querySelector("meta[name=description]");
     const translations = {
         pl: {
+            pageTitle: document.title,
+            pageDescription: metaDescription.content,
             openMenu: "Otwórz menu",
             closeMenu: "Zamknij menu",
             playTrack: "Odtwórz utwór",
@@ -85,6 +88,8 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
             copyFailed: "Nie udało się skopiować adresu e-mail."
         },
         en: {
+            pageTitle: "dvlence | Music Production, Mix & Mastering",
+            pageDescription: "Music production, mix and mastering, backing track creation and editing. Listen to my work and let's talk about working together.",
             openMenu: "Open menu",
             closeMenu: "Close menu",
             playTrack: "Play track",
@@ -137,6 +142,8 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
         });
 
         root.setAttribute("lang", language);
+        document.title = translations[language].pageTitle;
+        metaDescription.content = translations[language].pageDescription;
 
         const prefix = "data-lang-" + language + "-";
         const allowedAttributes = ["title", "aria-label", "alt"];
