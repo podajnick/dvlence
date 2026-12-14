@@ -985,6 +985,7 @@ strong {
 }
 
 #work .track-player-dropdown {
+	--volume-gap: 12px;
 	position: relative;
 	flex-shrink: 0;
 }
@@ -992,7 +993,7 @@ strong {
 #work .track-player-dropdown-content {
 	position: absolute;
 	right: 0;
-	bottom: calc(100% + 12px);
+	bottom: calc(100% + var(--volume-gap));
 	z-index: 10;
 	display: none;
 	align-items: center;
@@ -1008,6 +1009,18 @@ strong {
 
 #work .track-player-volume-content {
 	width: 115px;
+}
+
+#work .track-player-dropdown.is-inline {
+	--volume-width: clamp(76px, 13vw, 115px);
+	margin-left: calc(var(--volume-width) + var(--volume-gap));
+}
+
+#work .track-player-dropdown.is-inline .track-player-volume-content {
+	width: var(--volume-width);
+	right: calc(100% + var(--volume-gap));
+	bottom: 50%;
+	transform: translateY(50%);
 }
 
 #work .track-player-volume {

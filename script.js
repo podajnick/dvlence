@@ -366,8 +366,20 @@ const setLanguage = function(language) {
         return root.dataset.scrollMode === "fullscreen";
     };
 
+    let openVolumeDropdown = null;
+    const positionVolumePanel = function(dropdown) {
+        const panel = dropdown.querySelector(".track-player-dropdown-content");
+        const previous = dropdown.closest(".servSq").previousElementSibling;
+        const previousPlayer = previous && previous.querySelector(".track-player");
+        const limit = Math.max(getHeaderBottom(), previousPlayer ? previousPlayer.getBoundingClientRect().bottom : 0);
+        const gap = parseFloat(window.getComputedStyle(dropdown).getPropertyValue("--volume-gap"));
+        const spaceAbove = dropdown.getBoundingClientRect().top - limit;
+        dropdown.classList.toggle("is-inline", spaceAbove < panel.offsetHeight + gap);
+    };
+
     const fadeTargets = document.querySelectorAll(".content > *");
     const updateContentFade = function() {
+        if (openVolumeDropdown) positionVolumePanel(openVolumeDropdown);
         const fullscreen = isFullscreen();
         const viewportHeight = window.innerHeight;
         const fadeSize = Math.min(144, viewportHeight * 0.2);
@@ -376,7 +388,8 @@ const setLanguage = function(language) {
 
         for (const element of fadeTargets) {
             const style = element.style;
-            if (fullscreen || element.contains(document.activeElement)) {
+            if (fullscreen || element.contains(document.activeElement) ||
+                (openVolumeDropdown && element.contains(openVolumeDropdown))) {
                 style.removeProperty("-webkit-mask-image");
                 style.removeProperty("mask-image");
                 continue;
@@ -775,6 +788,20 @@ const setLanguage = function(language) {
         });
     }
 
+    const setVolumeDropdown = function(dropdown) {
+        if (openVolumeDropdown) {
+            openVolumeDropdown.classList.remove("is-open", "is-inline");
+            const button = openVolumeDropdown.querySelector(".track-player-dropdown-button");
+            if (button) button.setAttribute("aria-expanded", "false");
+        }
+        openVolumeDropdown = dropdown;
+        if (dropdown) {
+            dropdown.classList.add("is-open");
+            dropdown.querySelector(".track-player-dropdown-button").setAttribute("aria-expanded", "true");
+        }
+        updateContentFade();
+    };
+
     const formatTrackTime = function(seconds) {
         if (!isFinite(seconds)) return "0:00";
 
@@ -874,18 +901,7 @@ const setLanguage = function(language) {
             }
             button.addEventListener("click", function(event) {
                 event.stopPropagation();
-                const wasOpen = dropdown.classList.contains("is-open");
-
-                document.querySelectorAll(".track-player-dropdown").forEach(function(otherDropdown) {
-                    otherDropdown.classList.remove("is-open");
-                    const otherButton = otherDropdown.querySelector(".track-player-dropdown-button");
-                    if (otherButton) otherButton.setAttribute("aria-expanded", "false");
-                });
-
-                if (!wasOpen) {
-                    dropdown.classList.add("is-open");
-                    button.setAttribute("aria-expanded", "true");
-                }
+                setVolumeDropdown(openVolumeDropdown === dropdown ? null : dropdown);
             });
         });
         player.querySelectorAll(".track-player-dropdown-content").forEach(function(content) {
@@ -898,11 +914,7 @@ const setLanguage = function(language) {
     });
 
     document.addEventListener("click", function() {
-        document.querySelectorAll(".track-player-dropdown.is-open").forEach(function(dropdown) {
-            dropdown.classList.remove("is-open");
-            const button = dropdown.querySelector(".track-player-dropdown-button");
-            if (button) button.setAttribute("aria-expanded", "false");
-        });
+        if (openVolumeDropdown) setVolumeDropdown(null);
     });
 
     document.addEventListener("play", function(event) {
