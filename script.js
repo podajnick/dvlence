@@ -674,41 +674,35 @@ const setLanguage = function(language) {
             window.location.href = "mailto:" + emailAddress;
         });
 
-        contactCopyButton.addEventListener("click", function() {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(emailAddress)
-                    .then(function() {
-                        showCopyMessage(true);
-                    })
-                    .catch(function(error) {
-                        console.error("Nie udało się skopiować adresu e-mail.", error);
-                        showCopyMessage(false);
-                    });
-                return;
-            }
-
-            const temporaryInput = document.createElement("textarea");
-            temporaryInput.value = emailAddress;
-            temporaryInput.setAttribute("readonly", "");
-            temporaryInput.style.position = "fixed";
-            temporaryInput.style.opacity = "0";
-            document.body.appendChild(temporaryInput);
-            temporaryInput.select();
-
+        let copyInProgress = false;
+        contactCopyButton.addEventListener("click", async function() {
+            if (copyInProgress) return;
+            copyInProgress = true;
             let copied = false;
             try {
-                copied = document.execCommand("copy");
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(emailAddress);
+                    copied = true;
+                } else {
+                    const temporaryInput = document.createElement("textarea");
+                    temporaryInput.value = emailAddress;
+                    temporaryInput.setAttribute("readonly", "");
+                    temporaryInput.style.position = "fixed";
+                    temporaryInput.style.opacity = "0";
+                    document.body.appendChild(temporaryInput);
+                    try {
+                        temporaryInput.select();
+                        copied = document.execCommand("copy");
+                    } finally {
+                        document.body.removeChild(temporaryInput);
+                    }
+                }
             } catch (error) {
                 console.error("Nie udało się skopiować adresu e-mail.", error);
             } finally {
-                document.body.removeChild(temporaryInput);
+                copyInProgress = false;
             }
-
-            if (copied) {
-                showCopyMessage(true);
-            } else {
-                showCopyMessage(false);
-            }
+            showCopyMessage(copied);
         });
     }
 
@@ -762,6 +756,14 @@ const setLanguage = function(language) {
         if (target && target.classList.contains("content")) navigateToSection(target);
     });
 
+    const pushNavigationHash = function(hash) {
+        try {
+            window.history.pushState(null, "", hash);
+        } catch (error) {
+            console.warn("Unable to update navigation history.", error);
+        }
+    };
+
     document.querySelectorAll('a[href^="#"]').forEach(function(link) {
         link.addEventListener("click", function(event) {
             const hash = link.getAttribute("href");
@@ -776,38 +778,39 @@ const setLanguage = function(language) {
 
             event.preventDefault();
             navigateToSection(target);
-            try {
-                window.history.pushState(null, "", hash);
-            } catch (error) {
-                console.warn("Unable to update navigation history.", error);
-            }
+            pushNavigationHash(hash);
         });
     });
 
     const navi = document.querySelector(".navi");
 
     if (naviToggle && navi) {
-        naviToggle.addEventListener("click", function() {
-            const isOpen = naviToggle.getAttribute("aria-expanded") === "true";
-            naviToggle.setAttribute("aria-expanded", String(!isOpen));
+        const setMenuOpen = function(isOpen) {
+            naviToggle.setAttribute("aria-expanded", String(isOpen));
             updateNavigationLabel();
-            navi.classList.toggle("is-open", !isOpen);
+            navi.classList.toggle("is-open", isOpen);
+        };
+
+        naviToggle.addEventListener("click", function() {
+            setMenuOpen(naviToggle.getAttribute("aria-expanded") !== "true");
+        });
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key !== "Escape" || event.defaultPrevented ||
+                naviToggle.getAttribute("aria-expanded") !== "true") return;
+            event.preventDefault();
+            setMenuOpen(false);
+            naviToggle.focus({ preventScroll: true });
         });
 
         navi.querySelectorAll("a").forEach(function(link) {
             link.addEventListener("click", function() {
-                naviToggle.setAttribute("aria-expanded", "false");
-                updateNavigationLabel();
-                navi.classList.remove("is-open");
+                setMenuOpen(false);
             });
         });
 
         window.addEventListener("resize", function() {
-            if (window.innerWidth > 1080) {
-                naviToggle.setAttribute("aria-expanded", "false");
-                updateNavigationLabel();
-                navi.classList.remove("is-open");
-            }
+            if (window.innerWidth > 1080) setMenuOpen(false);
         });
     }
 
@@ -1476,6 +1479,7 @@ const setLanguage = function(language) {
     }
 
     window.topFunction = function() {
+        if (window.location.hash !== "#home") pushNavigationHash("#home");
         if (!home) {
             returnToStart();
             return;
