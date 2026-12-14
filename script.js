@@ -478,11 +478,7 @@ const setLanguage = function(language) {
     let introTimer;
     if (!reducedMotion()) {
         document.body.classList.add("initial-fade-in");
-        if (container) {
-            container.classList.remove("initial-fade-in");
-            void container.offsetWidth;
-            container.classList.add("initial-fade-in");
-        }
+        if (container) container.classList.add("initial-fade-in");
         introTimer = window.setTimeout(finishIntro, 3000);
     }
 
@@ -1292,7 +1288,8 @@ const setLanguage = function(language) {
 
         const x = window.scrollX;
         const y = window.scrollY;
-        const margin = isFullscreen() ? -tolerance : enterMargin;
+        const needsProbe = !isFullscreen();
+        const margin = needsProbe ? enterMargin : -tolerance;
         const bounds = {
             top: headerHeight + margin,
             bottom: window.innerHeight - footerHeight - margin,
@@ -1301,12 +1298,12 @@ const setLanguage = function(language) {
 
         // Keep the entire probe in one frame, including restoration after document shrinkage.
         try {
-            root.dataset.layoutProbe = "fullscreen";
+            if (needsProbe) root.dataset.layoutProbe = "fullscreen";
             return layoutSections.every(function(section) {
                 return sectionFits(section, bounds);
             });
         } finally {
-            delete root.dataset.layoutProbe;
+            if (needsProbe) delete root.dataset.layoutProbe;
             if (window.scrollX !== x || window.scrollY !== y) window.scrollTo(x, y);
         }
     };
