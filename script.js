@@ -413,17 +413,24 @@ const setLanguage = function(language) {
         const atStart = window.scrollY <= 1;
         const atEnd = window.scrollY + viewportHeight >= root.scrollHeight - 1;
 
+        const rects = [];
         for (const element of fadeTargets) {
-            const style = element.style;
-            if (fullscreen || element.contains(document.activeElement) ||
-                (openVolumeDropdown && element.contains(openVolumeDropdown))) {
-                style.removeProperty("-webkit-mask-image");
-                style.removeProperty("mask-image");
+            const skipMask = fullscreen || element.contains(document.activeElement) ||
+                (openVolumeDropdown && element.contains(openVolumeDropdown));
+            rects.push(skipMask ? null : element.getBoundingClientRect());
+        }
+
+        for (let index = 0; index < fadeTargets.length; index += 1) {
+            const style = fadeTargets[index].style;
+            const rect = rects[index];
+            // Prepare masks just before elements enter the viewport.
+            if (!rect || !rect.height || rect.bottom <= -fadeSize || rect.top >= viewportHeight + fadeSize) {
+                if (style.length) {
+                    style.removeProperty("-webkit-mask-image");
+                    style.removeProperty("mask-image");
+                }
                 continue;
             }
-
-            const rect = element.getBoundingClientRect();
-            if (rect.height === 0) continue;
 
             const stops = [
                 (atStart ? "#000 " : "transparent ") + -rect.top + "px",
