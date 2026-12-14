@@ -810,6 +810,15 @@ const setLanguage = function(language) {
         return minutes + ":" + String(remainingSeconds).padStart(2, "0");
     };
 
+    let activePlayback = null;
+    const stopPlayback = function() {
+        if (!activePlayback) return;
+        const previous = activePlayback;
+        activePlayback = null;
+        previous.audio.pause();
+        previous.sync();
+    };
+
     const trackPlayers = document.querySelectorAll("#work .track-player");
     trackPlayers.forEach(function(player) {
         const audio = player.querySelector(".track-player-audio");
@@ -827,7 +836,11 @@ const setLanguage = function(language) {
 
         playbackControls.push({ audio, coverButton });
 
-        const setPlaybackState = function(isPlaying) {
+        const syncPlaybackState = function() {
+            // A delayed play event must never stop the newly selected track.
+            const selected = activePlayback && activePlayback.audio === audio;
+            if (!selected && !audio.paused) audio.pause();
+            const isPlaying = !audio.paused && !audio.ended;
             const coverIcon = coverButton.querySelector("use");
             trackCard.classList.toggle("is-playing", isPlaying);
 
@@ -838,21 +851,29 @@ const setLanguage = function(language) {
             coverButton.setAttribute("aria-pressed", String(isPlaying));
         };
 
-        setPlaybackState(false);
+        syncPlaybackState();
 
-        const togglePlayback = function() {
-            if (audio.paused) {
-                const playRequest = audio.play();
-                if (playRequest && typeof playRequest.catch === "function") {
-                    playRequest.catch(function(error) {
-                        if (!error || error.name !== "AbortError") {
-                            console.error("Unable to play audio track.", error);
-                        }
-                    });
+        const togglePlayback = async function() {
+            const pauseRequested = activePlayback && activePlayback.audio === audio &&
+                (activePlayback.pending || (!audio.paused && !audio.ended));
+            stopPlayback();
+            if (pauseRequested) return;
+
+            // Each start has its own identity, including a rapid A → B → A switch.
+            const request = { audio, sync: syncPlaybackState, pending: true };
+            activePlayback = request;
+            try {
+                await audio.play();
+            } catch (error) {
+                if (activePlayback !== request) return;
+                stopPlayback();
+                if (!error || error.name !== "AbortError") {
+                    console.error("Unable to play audio track.", error);
                 }
-            } else {
-                audio.pause();
+                return;
             }
+            request.pending = false;
+            syncPlaybackState();
         };
 
         const updateDuration = function() {
@@ -860,15 +881,9 @@ const setLanguage = function(language) {
         };
 
         coverButton.addEventListener("click", togglePlayback);
-        audio.addEventListener("play", function() {
-            setPlaybackState(true);
-        });
-        audio.addEventListener("pause", function() {
-            setPlaybackState(false);
-        });
-        audio.addEventListener("ended", function() {
-            setPlaybackState(false);
-        });
+        audio.addEventListener("play", syncPlaybackState);
+        audio.addEventListener("pause", syncPlaybackState);
+        audio.addEventListener("ended", syncPlaybackState);
         audio.addEventListener("loadedmetadata", updateDuration);
         audio.addEventListener("error", function() {
             console.error("Unable to load audio track.", audio.error);
@@ -916,15 +931,6 @@ const setLanguage = function(language) {
     document.addEventListener("click", function() {
         if (openVolumeDropdown) setVolumeDropdown(null);
     });
-
-    document.addEventListener("play", function(event) {
-        const playingAudio = event.target;
-        if (!(playingAudio instanceof HTMLAudioElement)) return;
-
-        document.querySelectorAll("audio").forEach(function(audio) {
-            if (audio !== playingAudio) audio.pause();
-        });
-    }, true);
 
     const yearElement = document.querySelector("#currentYear");
       if (yearElement) {
