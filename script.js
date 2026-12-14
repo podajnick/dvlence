@@ -7,7 +7,11 @@ window.scrollTo(0, 0);
 
 if (window.location.hash) {
     if ("replaceState" in window.history) {
-        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        try {
+            window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        } catch (error) {
+            console.warn("Unable to clear the initial URL fragment.", error);
+        }
     } else {
         window.location.hash = "";
     }
@@ -246,7 +250,17 @@ const setLanguage = function(language) {
                 dialogIcon = clonedIcon;
             }
             if (!serviceDialog.open) {
-                serviceDialog.showModal();
+                try {
+                    serviceDialog.showModal();
+                    if (!serviceDialog.open) throw new Error("The service dialog did not open.");
+                } catch (error) {
+                    if (serviceDialog.open) serviceDialog.close();
+                    activeServiceCard = null;
+                    card.focus({ preventScroll: true });
+                    window.scrollTo(0, scrollY);
+                    console.error("Unable to open the service dialog.", error);
+                    return;
+                }
                 lockPageScroll(scrollY);
                 window.scrollTo(0, scrollY);
             }
@@ -626,6 +640,8 @@ const setLanguage = function(language) {
             let copied = false;
             try {
                 copied = document.execCommand("copy");
+            } catch (error) {
+                console.error("Nie udało się skopiować adresu e-mail.", error);
             } finally {
                 document.body.removeChild(temporaryInput);
             }
@@ -689,8 +705,10 @@ const setLanguage = function(language) {
 
     document.querySelectorAll('a[href^="#"]').forEach(function(link) {
         link.addEventListener("click", function(event) {
-            const target = document.querySelector(link.getAttribute("href"));
-            if (!target && link.getAttribute("href") === "#home") {
+            const hash = link.getAttribute("href");
+            if (!hash || hash === "#") return;
+            const target = document.getElementById(hash.slice(1));
+            if (!target && hash === "#home") {
                 event.preventDefault();
                 returnToStart();
                 return;
@@ -699,7 +717,11 @@ const setLanguage = function(language) {
 
             event.preventDefault();
             navigateToSection(target);
-            window.history.pushState(null, "", link.getAttribute("href"));
+            try {
+                window.history.pushState(null, "", hash);
+            } catch (error) {
+                console.warn("Unable to update navigation history.", error);
+            }
         });
     });
 
@@ -802,13 +824,15 @@ const setLanguage = function(language) {
             console.error("Unable to load audio track.", audio.error);
         });
         audio.addEventListener("timeupdate", function() {
-            if (!isFinite(audio.duration)) return;
-            seek.value = audio.currentTime / audio.duration * 100;
+            const durationSeconds = audio.duration;
+            if (!Number.isFinite(durationSeconds) || durationSeconds <= 0) return;
+            seek.value = audio.currentTime / durationSeconds * 100;
             currentTime.textContent = formatTrackTime(audio.currentTime);
         });
         seek.addEventListener("input", function() {
-            if (!isFinite(audio.duration)) return;
-            audio.currentTime = Number(seek.value) / 100 * audio.duration;
+            const durationSeconds = audio.duration;
+            if (!Number.isFinite(durationSeconds) || durationSeconds <= 0) return;
+            audio.currentTime = Number(seek.value) / 100 * durationSeconds;
         });
 
         if (volume) {
