@@ -33,9 +33,7 @@ html[lang="pl"] [data-content-lang="pl"] {
 
 img,
 svg,
-audio,
-video,
-canvas {
+audio {
 	-webkit-user-select: none;
 	user-select: none;
 	-webkit-user-drag: none;
@@ -1720,10 +1718,6 @@ footer {
 		width: 90vw;
 	}
 
-	#services > br {
-		display: none;
-	}
-
 	#services .squares {
 		width: 100%;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1784,18 +1778,6 @@ footer {
 
 	.topButton svg {
 		width: 2.1rem;
-	}
-
-	footer #telefon {
-		display: none;
-	}
-
-	.telefon-mobile {
-		display: inline-block;
-	}
-
-	.link {
-		font-size: 0.9em;
 	}
 }
 
