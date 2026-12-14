@@ -791,7 +791,7 @@ strong {
 	border-radius: 12px;
 }
 
-@media (min-width: 1001px) and (max-width: 1419px) {
+@media (width > 1000px) and (max-width: 1419px) {
 	.publicTrack {
 		width: 672px;
 	}
@@ -1580,6 +1580,10 @@ footer {
 
 	.navi.is-open {
 		display: flex;
+		box-sizing: border-box;
+		/* Keep at least one link reachable by panning at high zoom. */
+		max-height: min(100dvh - 100%, max(4rem, var(--menu-viewport-height, 100dvh) - 100%));
+		overflow-y: auto;
 	}
 
 	.navi a {

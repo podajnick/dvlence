@@ -1,19 +1,17 @@
 /* Start at the top of the page and clear the initial URL fragment. */
-if ("scrollRestoration" in window.history) {
+try {
     window.history.scrollRestoration = "manual";
+} catch (error) {
+    console.warn("Unable to disable automatic scroll restoration.", error);
 }
 
 window.scrollTo(0, 0);
 
 if (window.location.hash) {
-    if ("replaceState" in window.history) {
-        try {
-            window.history.replaceState(null, "", window.location.pathname + window.location.search);
-        } catch (error) {
-            console.warn("Unable to clear the initial URL fragment.", error);
-        }
-    } else {
-        window.location.hash = "";
+    try {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    } catch (error) {
+        console.warn("Unable to clear the initial URL fragment.", error);
     }
 }
 
@@ -403,7 +401,7 @@ const setLanguage = function(language) {
     let layoutPending = false;
     const updateContentFade = function() {
         if (fadeFrame !== null) {
-            if (window.cancelAnimationFrame) window.cancelAnimationFrame(fadeFrame);
+            window.cancelAnimationFrame(fadeFrame);
             fadeFrame = null;
         }
         if (openVolumeDropdown) positionVolumePanel(openVolumeDropdown);
@@ -517,8 +515,7 @@ const setLanguage = function(language) {
         }
         navigationTarget = null;
         if (sectionScrollAnimationFrame !== null) {
-            if (window.cancelAnimationFrame) window.cancelAnimationFrame(sectionScrollAnimationFrame);
-            else window.clearTimeout(sectionScrollAnimationFrame);
+            window.cancelAnimationFrame(sectionScrollAnimationFrame);
         }
         sectionScrollAnimationFrame = null;
         sectionSnapLocked = false;
@@ -589,6 +586,9 @@ const setLanguage = function(language) {
         if (wheelGesture.faqList && wheelGesture.faqList === faqList && canScrollFaq) return;
         event.preventDefault();
         if (wheelGesture.faqList) return;
+
+        // Keep vertical drift from predominantly horizontal swipes out of the snap threshold.
+        if (pixelMode && Math.abs(event.deltaX) > 2 * Math.abs(event.deltaY)) return;
 
         // Ignore small reversals, but allow a deliberate change of direction.
         if (Math.sign(wheelGesture.delta) !== direction) wheelGesture.delta = 0;
@@ -691,19 +691,6 @@ const setLanguage = function(language) {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     await navigator.clipboard.writeText(emailAddress);
                     copied = true;
-                } else {
-                    const temporaryInput = document.createElement("textarea");
-                    temporaryInput.value = emailAddress;
-                    temporaryInput.setAttribute("readonly", "");
-                    temporaryInput.style.position = "fixed";
-                    temporaryInput.style.opacity = "0";
-                    document.body.appendChild(temporaryInput);
-                    try {
-                        temporaryInput.select();
-                        copied = document.execCommand("copy");
-                    } finally {
-                        document.body.removeChild(temporaryInput);
-                    }
                 }
             } catch (error) {
                 console.error("Nie udało się skopiować adresu e-mail.", error);
@@ -793,10 +780,22 @@ const setLanguage = function(language) {
     const navi = document.querySelector(".navi");
 
     if (naviToggle && navi) {
+        const updateMenuHeight = function() {
+            navi.style.setProperty("--menu-viewport-height", window.visualViewport.height + "px");
+        };
         const setMenuOpen = function(isOpen) {
             naviToggle.setAttribute("aria-expanded", String(isOpen));
             updateNavigationLabel();
             navi.classList.toggle("is-open", isOpen);
+            if (window.visualViewport) {
+                if (isOpen) {
+                    updateMenuHeight();
+                    window.visualViewport.addEventListener("resize", updateMenuHeight);
+                } else {
+                    window.visualViewport.removeEventListener("resize", updateMenuHeight);
+                    navi.style.removeProperty("--menu-viewport-height");
+                }
+            }
         };
 
         naviToggle.addEventListener("click", function() {
@@ -817,11 +816,14 @@ const setLanguage = function(language) {
             });
         });
 
-        window.addEventListener("resize", function() {
-            if (window.innerWidth > 1080 && naviToggle.getAttribute("aria-expanded") === "true") {
-                setMenuOpen(false);
-            }
-        });
+        if (window.matchMedia) {
+            const mobileMenu = window.matchMedia("(max-width: 1080px)");
+            mobileMenu.addEventListener("change", function(event) {
+                if (!event.matches && naviToggle.getAttribute("aria-expanded") === "true") {
+                    setMenuOpen(false);
+                }
+            });
+        }
     }
 
     const setVolumeDropdown = function(dropdown) {
@@ -853,6 +855,21 @@ const setLanguage = function(language) {
         activePlayback = null;
         previous.audio.pause();
         previous.sync();
+    };
+
+    const canSetVolume = function(audio) {
+        try {
+            const previous = audio.volume;
+            const probe = previous > 0.5 ? 0.25 : 0.75;
+            try {
+                audio.volume = probe;
+                return Math.abs(audio.volume - probe) < 0.001;
+            } finally {
+                audio.volume = previous;
+            }
+        } catch (error) {
+            return false;
+        }
     };
 
     const trackPlayers = document.querySelectorAll("#work .track-player");
@@ -937,11 +954,13 @@ const setLanguage = function(language) {
             audio.currentTime = Number(seek.value) / 100 * durationSeconds;
         });
 
-        if (volume) {
-            audio.volume = Number(volume.value);
-            volume.addEventListener("input", function() {
+        const volumeSupported = volume && canSetVolume(audio);
+        if (volumeSupported) {
+            const updateVolume = function() {
                 audio.volume = Number(volume.value);
-            });
+            };
+            updateVolume();
+            volume.addEventListener("input", updateVolume);
         }
 
         player.querySelectorAll(".track-player-dropdown-button").forEach(function(button) {
@@ -949,6 +968,10 @@ const setLanguage = function(language) {
             const content = dropdown && dropdown.querySelector(".track-player-dropdown-content");
             if (!content || !volume || !content.contains(volume)) {
                 console.warn("Incomplete volume panel.", player);
+                return;
+            }
+            if (!volumeSupported) {
+                dropdown.hidden = true;
                 return;
             }
             button.addEventListener("click", function(event) {
@@ -1109,10 +1132,6 @@ const setLanguage = function(language) {
         let resizePending = false;
         window.addEventListener("resize", function() {
             if (resizePending) return;
-            if (!window.requestAnimationFrame) {
-                updateCarousel();
-                return;
-            }
             resizePending = true;
             window.requestAnimationFrame(function() {
                 resizePending = false;
@@ -1172,16 +1191,11 @@ const setLanguage = function(language) {
                 section.classList.remove("section-fade-in");
             });
             if (navigationTarget) navigateToSection(navigationTarget);
-            else if (sectionScrollAnimationFrame !== null) {
-                cancelSectionScroll();
-                window.scrollTo(0, 0);
-            }
         }
         if (syncCarouselMotion) syncCarouselMotion();
     };
     if (motionQuery) {
-        if (motionQuery.addEventListener) motionQuery.addEventListener("change", updateMotion);
-        else if (motionQuery.addListener) motionQuery.addListener(updateMotion);
+        motionQuery.addEventListener("change", updateMotion);
     }
 
     const initiallyActiveLanguage = document.querySelector(".language-switch button.is-active");
@@ -1217,7 +1231,7 @@ const setLanguage = function(language) {
     const enterMargin = 16;
 
     const inputQueries = typeof window.matchMedia === "function" ? [
-        window.matchMedia("(min-width: 1001px)"),
+        window.matchMedia("(width > 1000px)"),
         window.matchMedia("(pointer: fine)"),
         window.matchMedia("(hover: hover)"),
         window.matchMedia("(any-pointer: fine)"),
@@ -1226,16 +1240,16 @@ const setLanguage = function(language) {
 
     const canUseFullscreen = function() {
         const [wide, fine, hover, anyFine, coarse] = inputQueries;
-        return typeof window.requestAnimationFrame === "function" &&
-            (!window.visualViewport || window.visualViewport.scale <= 1.01) &&
+        return (!window.visualViewport || window.visualViewport.scale <= 1.01) &&
             inputQueries.length > 0 && wide.matches && fine.matches && hover.matches &&
             anyFine.matches && !coarse.matches && navigator.maxTouchPoints === 0;
     };
 
+    const fontSet = document.fonts;
+    const hasFontLoading = fontSet && fontSet.ready && typeof fontSet.ready.then === "function";
     const fontsLoaded = function() {
-        if (!document.fonts || !document.fonts.ready || typeof document.fonts.ready.then !== "function" ||
-            document.fonts.status !== "loaded") return false;
-        const fonts = Array.from(document.fonts);
+        if (!hasFontLoading || fontSet.status !== "loaded") return false;
+        const fonts = Array.from(fontSet);
         return ["Michroma", "Montserrat"].every(function(family) {
             return fonts.some(function(font) {
                 return font.family === family && font.status === "loaded";
@@ -1454,15 +1468,10 @@ const setLanguage = function(language) {
     const scheduleScrollMode = function() {
         if (layoutPending || (serviceDialog && serviceDialog.open)) return;
         layoutPending = true;
-        const run = function() {
+        window.requestAnimationFrame(function() {
             layoutPending = false;
             updateScrollMode();
-        };
-        if (typeof window.requestAnimationFrame === "function") {
-            window.requestAnimationFrame(run);
-        } else {
-            run();
-        }
+        });
     };
 
     let layoutWatchStarted = false;
@@ -1479,8 +1488,7 @@ const setLanguage = function(language) {
         }
 
         inputQueries.forEach(function(query) {
-            if (query.addEventListener) query.addEventListener("change", scheduleScrollMode);
-            else if (query.addListener) query.addListener(scheduleScrollMode);
+            query.addEventListener("change", scheduleScrollMode);
         });
 
         // maxTouchPoints has no dedicated change event.
@@ -1492,9 +1500,9 @@ const setLanguage = function(language) {
             }
         });
 
-        if (document.fonts && document.fonts.addEventListener) {
-            document.fonts.addEventListener("loadingdone", scheduleScrollMode);
-            document.fonts.addEventListener("loadingerror", scheduleScrollMode);
+        if (fontSet && fontSet.addEventListener) {
+            fontSet.addEventListener("loadingdone", scheduleScrollMode);
+            fontSet.addEventListener("loadingerror", scheduleScrollMode);
         }
         document.addEventListener("load", function(event) {
             if (event.target.matches && event.target.matches("main img, main iframe")) {
@@ -1532,8 +1540,8 @@ const setLanguage = function(language) {
         }
     };
 
-    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === "function") {
-        document.fonts.ready.then(watchLayout, watchLayout).catch(function(error) {
+    if (hasFontLoading) {
+        fontSet.ready.then(watchLayout, watchLayout).catch(function(error) {
             console.error("Unable to initialize layout listeners.", error);
             scheduleScrollMode();
         });
@@ -1547,27 +1555,7 @@ const setLanguage = function(language) {
             returnToStart();
             return;
         }
-        if (reducedMotion() || "scrollBehavior" in root.style) {
-            scrollNaturally(home);
-            return;
-        }
-
-        // Preserve the linear fallback on browsers without native smooth scrolling.
-        cancelSectionScroll();
-        const startY = getScrollTop();
-        const startedAt = Date.now();
-        const scrollStep = function() {
-            const elapsed = Math.min((Date.now() - startedAt) / 1000, 1);
-            window.scrollTo(0, startY * (1 - elapsed));
-            if (elapsed < 1) {
-                sectionScrollAnimationFrame = window.requestAnimationFrame
-                    ? window.requestAnimationFrame(scrollStep)
-                    : window.setTimeout(scrollStep, 16);
-            } else {
-                sectionScrollAnimationFrame = null;
-            }
-        };
-        scrollStep();
+        scrollNaturally(home);
     };
 });
 
