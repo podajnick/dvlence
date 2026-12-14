@@ -122,9 +122,6 @@ body {
 .language-switch {
 	position: fixed;
 	top: 50%;
-	-webkit-transform: translateY(-50%);
-	-moz-transform: translateY(-50%);
-	-ms-transform: translateY(-50%);
 	transform: translateY(-50%);
 	display: flex;
 	flex-direction: column;
@@ -152,9 +149,7 @@ body {
 	font: inherit;
 	line-height: 1;
 	cursor: pointer;
-	-moz-transition: color 0.1s, background 0.1s;
 	transition: color 0.1s, background 0.1s;
-	-webkit-transition: color 0.1s, background 0.1s;
 }
 
 .language-switch button.is-active {
@@ -192,8 +187,6 @@ body {
 	background-repeat: no-repeat;
 	opacity: 0;
 	pointer-events: none;
-	-webkit-transition: opacity 0.1s;
-	-moz-transition: opacity 0.1s;
 	transition: opacity 0.1s;
 }
 
@@ -224,9 +217,7 @@ body {
 
 	margin: 0.05em 0 0.05em 0.05em;
 	padding: 0.6em;
-	-moz-transition: fill 0.1s, background 0.1s;
 	transition: fill 0.1s, background 0.1s;
-	-webkit-transition: fill 0.1s, background 0.1s;
 }
 
 @media (hover: hover) {
@@ -302,10 +293,16 @@ a:active {
 	text-align: center;
 	border-top: 1px solid transparent;
 	border-image: var(--limeGradient) 1;
-	color: transparent;
-	background-image: var(--limeGradient);
-	background-clip: text;
-	-webkit-background-clip: text;
+	color: rgb(var(--color-main));
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+	.brand-tagline {
+		color: transparent;
+		background-image: var(--limeGradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+	}
 }
 
 .nav-label {
@@ -315,9 +312,7 @@ a:active {
 	margin: 0.05em;
 	padding: 0.6em;
 	color: rgba(var(--color-white), 0.2);
-	-moz-transition: color 0.1s, font-weight 0.1s, background 0.1s;
 	transition: color 0.1s, font-weight 0.1s, background 0.1s;
-	-webkit-transition: color 0.1s, font-weight 0.1s, background 0.1s;
 }
 
 @media (hover: hover) {
@@ -356,15 +351,11 @@ header .navi a.is-active .nav-label {
 	opacity: 0.1;
 	margin: 0;
 	padding: 0;
-	-moz-transition: -moz-transform 0.1s, opacity 0.1s;
 	transition: transform 0.1s, opacity 0.1s;
-	-webkit-transition: -webkit-transform 0.1s, opacity 0.1s;
 }
 
 @media (hover: hover) {
 	.hire img:hover {
-		-webkit-transform: scale(1.1025);
-		-moz-transform: scale(1.1025);
 		transform: scale(1.1025);
 		opacity: 1;
 	}
@@ -413,26 +404,6 @@ html:not([data-scroll-mode="fullscreen"]):not([data-layout-probe="fullscreen"]) 
 }
 
 /* Fade animations */
-/* Legacy WebKit animation syntax: Safari 4-8, Chrome 4-42, Opera 15-29 */
-@-webkit-keyframes fadeIn {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
-}
-
-/* Legacy Firefox animation syntax: Firefox 5-15 */
-@-moz-keyframes fadeIn {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
-}
-
 /* Modern browsers: Chrome 43+, Edge 12+, Firefox 16+, Safari 9+, Opera 30+ */
 @keyframes fadeIn {
 	from {
@@ -440,24 +411,6 @@ html:not([data-scroll-mode="fullscreen"]):not([data-layout-probe="fullscreen"]) 
 	}
 	to {
 		opacity: 1;
-	}
-}
-
-@-webkit-keyframes fadeInHire {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 0.1;
-	}
-}
-
-@-moz-keyframes fadeInHire {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 0.1;
 	}
 }
 
@@ -473,20 +426,14 @@ html:not([data-scroll-mode="fullscreen"]):not([data-layout-probe="fullscreen"]) 
 .container.initial-fade-in > :not(footer):not(.paski-layout):not(main),
 .container.initial-fade-in > main > .content,
 body.initial-fade-in > :not(.container):not(.topButton) {
-	-webkit-animation: fadeIn 3s ease both;
-	-moz-animation: fadeIn 3s ease both;
 	animation: fadeIn 3s ease both;
 }
 
 .container.initial-fade-in .hire img {
-	-webkit-animation: fadeInHire 3s ease backwards;
-	-moz-animation: fadeInHire 3s ease backwards;
 	animation: fadeInHire 3s ease backwards;
 }
 
 .content.section-fade-in {
-	-webkit-animation: fadeIn 1s ease both;
-	-moz-animation: fadeIn 1s ease both;
 	animation: fadeIn 1s ease both;
 }
 
@@ -532,17 +479,29 @@ p {
 	font-weight: 400;
 	font-style: normal;
 	line-height: 1.75em;
-	color: transparent;
-	background-image: var(--limeGradient);
-	background-clip: text;
-	-webkit-background-clip: text;
+	color: rgb(var(--color-main));
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+	p {
+		color: transparent;
+		background-image: var(--limeGradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+	}
 }
 
 .blueText {
-	color: transparent;
-	background-image: var(--limeGradient);
-	background-clip: text;
-	-webkit-background-clip: text;
+	color: rgb(var(--color-main));
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+	.blueText {
+		color: transparent;
+		background-image: var(--limeGradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+	}
 }
 
 strong {
@@ -599,7 +558,6 @@ strong {
 	aspect-ratio: 5 / 4;
 	box-sizing: border-box;
 	opacity: 0.4;
-	-webkit-transition: opacity 0.3s ease;
 	transition: opacity 0.3s ease;
 }
 
@@ -609,10 +567,8 @@ strong {
 	display: block;
 	width: 100%;
 	height: 100%;
-	-webkit-filter: grayscale(95%);
 	filter: grayscale(95%);
 	object-fit: cover;
-	-webkit-transition: -webkit-filter 0.3s ease;
 	transition: filter 0.3s ease;
 }
 
@@ -622,7 +578,6 @@ strong {
 	}
 
 	.about-image-frame:hover .about-image {
-		-webkit-filter: none;
 		filter: none;
 	}
 }
@@ -776,13 +731,19 @@ strong {
 .service-dialog-subtitle {
 	padding: 0;
 	margin: 0.5rem 0 1rem;
-	color: transparent;
-	background-image: var(--limeGradient);
-	background-clip: text;
-	-webkit-background-clip: text;
+	color: rgb(var(--color-main));
 	font-family: "Montserrat", sans-serif;
 	font-size: 1.25rem;
 	font-weight: 600;
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+	.service-dialog-subtitle {
+		color: transparent;
+		background-image: var(--limeGradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+	}
 }
 
 .service-dialog p {
@@ -845,21 +806,25 @@ strong {
 	align-items: center;
 	width: auto;
 	background: none;
-	-moz-transition: opacity 0.1s, background 0.1s;
 	transition: opacity 0.1s, background 0.1s;
-	-webkit-transition: opacity 0.1s, background 0.1s;
 	padding: 1vh;
 }
 
 #work .servSq.is-playing .track-player-dropdown-button svg {
-	fill: url("#player-lime-gradient");
+	fill: url("#player-lime-gradient") rgb(var(--color-main));
 }
 
 #work .servSq.is-playing .track-player-time {
-	color: transparent;
-	background-image: var(--limeGradient);
-	background-clip: text;
-	-webkit-background-clip: text;
+	color: rgb(var(--color-main));
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+	#work .servSq.is-playing .track-player-time {
+		color: transparent;
+		background-image: var(--limeGradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+	}
 }
 
 #work .servSq.is-playing .track-player-seek {
@@ -875,7 +840,7 @@ strong {
 }
 
 #work .servSq.is-playing .servSq-play-icon {
-	fill: url("#player-lime-gradient");
+	fill: url("#player-lime-gradient") rgb(var(--color-main));
 	opacity: 1;
 }
 
@@ -980,8 +945,8 @@ strong {
 }
 
 #work .track-player input[type="range"] {
-	appearance: none;
 	-webkit-appearance: none;
+	appearance: none;
 	height: 2px;
 	padding: 0;
 	border: 0;
@@ -1002,8 +967,8 @@ strong {
 }
 
 #work .track-player input[type="range"]::-webkit-slider-thumb {
-	appearance: none;
 	-webkit-appearance: none;
+	appearance: none;
 	width: 8px;
 	height: 8px;
 	border: 0;
@@ -1133,19 +1098,12 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #test
 	display: flex;
 	gap: 1rem;
 	width: 100%;
-	-webkit-transform: translateX(0);
-	-moz-transform: translateX(0);
-	-ms-transform: translateX(0);
 	transform: translateX(0);
-	-moz-transition: -moz-transform 500ms ease;
-	-webkit-transition: -webkit-transform 500ms ease;
 	transition: transform 500ms ease;
 }
 
 .testimonial-track.is-resetting,
 .testimonial-track.is-resetting .testimonial-card {
-	-webkit-transition: none;
-	-moz-transition: none;
 	transition: none;
 }
 
@@ -1164,8 +1122,6 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #test
 	background: rgba(var(--color-white), 0.08);
 	opacity: 0.45;
 	text-align: center;
-	-webkit-transition: opacity 500ms ease;
-	-moz-transition: opacity 500ms ease;
 	transition: opacity 500ms ease;
 }
 
@@ -1184,8 +1140,6 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #test
 	border: 2px solid rgb(var(--color-white));
 	border-radius: 50%;
 	filter: grayscale(40%);
-	-webkit-transform: translateX(-50%);
-	-moz-transform: translateX(-50%);
 	transform: translateX(-50%);
 }
 
@@ -1194,11 +1148,17 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #test
 	text-align: center;
 	flex: 0 0 auto;
 	margin: auto 0 0;
-	color: transparent;
-	background-image: var(--limeGradient);
-	background-clip: text;
-	-webkit-background-clip: text;
+	color: rgb(var(--color-main));
 	font-weight: 600;
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+	.testimonial-author {
+		color: transparent;
+		background-image: var(--limeGradient);
+		-webkit-background-clip: text;
+		background-clip: text;
+	}
 }
 
 .testimonial-arrow {
@@ -1208,9 +1168,6 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #test
 	width: 2.5rem;
 	height: 2.5rem;
 	padding: 0;
-	-webkit-transform: translateY(-50%);
-	-moz-transform: translateY(-50%);
-	-ms-transform: translateY(-50%);
 	transform: translateY(-50%);
 	border: 0;
 	background: none;
@@ -1226,18 +1183,12 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #test
 	width: 100%;
 	height: auto;
 	fill: rgba(var(--color-white), 0.2);
-	-webkit-transform: rotate(var(--arrow-rotation));
-	-moz-transform: rotate(var(--arrow-rotation));
 	transform: rotate(var(--arrow-rotation));
-	-moz-transition: -moz-transform 0.1s, fill 0.1s;
 	transition: transform 0.1s, fill 0.1s;
-	-webkit-transition: -webkit-transform 0.1s, fill 0.1s;
 }
 
 @media (hover: hover) {
 	.testimonial-arrow:hover svg {
-		-webkit-transform: rotate(var(--arrow-rotation)) scale(1.44);
-		-moz-transform: rotate(var(--arrow-rotation)) scale(1.44);
 		transform: rotate(var(--arrow-rotation)) scale(1.44);
 	}
 }
@@ -1255,9 +1206,6 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #test
 .service-dialog .testimonial-arrow {
 	position: fixed;
 	top: 50vh;
-	-webkit-transform: translateY(-50%);
-	-moz-transform: translateY(-50%);
-	-ms-transform: translateY(-50%);
 	transform: translateY(-50%);
 }
 
@@ -1414,9 +1362,6 @@ html[data-layout-probe="fullscreen"] #contact .contact-details {
 	position: absolute;
 	top: 50%;
 	left: 50%;
-	-webkit-transform: translate(-50%, -50%);
-	-moz-transform: translate(-50%, -50%);
-	-ms-transform: translate(-50%, -50%);
 	transform: translate(-50%, -50%);
 }
 
@@ -1467,8 +1412,6 @@ textarea {
 	font-family: inherit;
 	cursor: pointer;
 	margin: 0;
-	-webkit-transition: color 0.1s, font-weight 0.1s, background 0.1s;
-	-moz-transition: color 0.1s, font-weight 0.1s, background 0.1s;
 	transition: color 0.1s, font-weight 0.1s, background 0.1s;
 }
 
@@ -1536,15 +1479,11 @@ footer {
 	padding: 0;
 	margin: 0;
 	fill: rgba(var(--color-white), 0.2);
-	-moz-transition: -moz-transform 0.1s, fill 0.1s;
 	transition: transform 0.1s, fill 0.1s;
-	-webkit-transition: -webkit-transform 0.1s, fill 0.1s;
 }
 
 @media (hover: hover) {
 	.topButton svg:hover {
-		-webkit-transform: scale(1.44);
-		-moz-transform: scale(1.44);
 		transform: scale(1.44);
 	}
 
@@ -1579,8 +1518,6 @@ footer {
 		width: 100%;
 		height: 3px;
 		background: rgb(var(--color-white));
-		-webkit-transition: transform 0.2s ease, opacity 0.2s ease;
-		-moz-transition: transform 0.2s ease, opacity 0.2s ease;
 		transition: transform 0.2s ease, opacity 0.2s ease;
 	}
 
@@ -1595,8 +1532,6 @@ footer {
 	}
 
 	.navi-toggle[aria-expanded="true"] span:nth-child(1) {
-		-webkit-transform: translateY(9px) rotate(45deg);
-		-moz-transform: translateY(9px) rotate(45deg);
 		transform: translateY(9px) rotate(45deg);
 	}
 
@@ -1605,8 +1540,6 @@ footer {
 	}
 
 	.navi-toggle[aria-expanded="true"] span:nth-child(3) {
-		-webkit-transform: translateY(-9px) rotate(-45deg);
-		-moz-transform: translateY(-9px) rotate(-45deg);
 		transform: translateY(-9px) rotate(-45deg);
 	}
 
@@ -1688,9 +1621,6 @@ footer {
 
 	.testimonial-arrow {
 		top: 1.25rem;
-		-webkit-transform: none;
-		-moz-transform: none;
-		-ms-transform: none;
 		transform: none;
 	}
 
