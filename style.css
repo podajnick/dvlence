@@ -1073,6 +1073,16 @@ strong {
 	}
 }
 
+@media (any-pointer: coarse) {
+	#work .servSq .track-player input[type="range"] {
+		height: 24px;
+		/* Keep the 2px track centered within the existing vertical margins. */
+		padding: 11px 0;
+		margin-block: calc(0.8em - 11px);
+		background-clip: content-box;
+	}
+}
+
 /* Testimonials */
 
 html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #testimonials {
