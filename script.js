@@ -1,4 +1,4 @@
-/* Start position: Chrome, Firefox, Edge, Safari, Opera i IE/Edge Legacy */
+/* Start at the top of the page and clear the initial URL fragment. */
 if ("scrollRestoration" in window.history) {
     window.history.scrollRestoration = "manual";
 }
@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const root = document.documentElement;
     root.dataset.scrollMode = "flow";
 
-    const protectedMediaSelector = "img, svg, audio, video, canvas";
+    const protectedMediaSelector = "img, svg, audio";
     const preventMediaAction = function(event) {
         const target = event.target;
         if (target && target.closest && target.closest(protectedMediaSelector)) {
@@ -289,7 +289,7 @@ const setLanguage = function(language) {
 
         const navigateServiceDialog = function(direction) {
             const currentIndex = Array.prototype.indexOf.call(serviceCards, activeServiceCard);
-            if (currentIndex < 0 || serviceCards.length === 0) return;
+            if (currentIndex < 0) return;
             const nextIndex = (currentIndex + direction + serviceCards.length) % serviceCards.length;
             openServiceDialog(serviceCards[nextIndex]);
         };
@@ -620,7 +620,7 @@ const setLanguage = function(language) {
         window.scrollTo(0, 0);
     };
 
-    /* IE 11, Edge 12-14, Safari 11 i starsze: fallback przez zdarzenia scroll/resize */
+    /* Check section visibility on scroll and resize if IntersectionObserver is unavailable. */
     if ("IntersectionObserver" in window) {
         const sectionObserver = new IntersectionObserver(function(entries) {
             entries.forEach(function(entry) {
@@ -1006,13 +1006,10 @@ const setLanguage = function(language) {
             dot.className = "testimonial-dot";
             const labelPl = "Pokaż opinię " + (index + 1);
             const labelEn = "Show testimonial " + (index + 1);
-            dot.setAttribute("aria-label", activeLanguage === "en" ? labelEn : labelPl);
             dot.setAttribute("data-lang-pl-aria-label", labelPl);
             dot.setAttribute("data-lang-en-aria-label", labelEn);
-            dot.setAttribute("title", activeLanguage === "en" ? labelEn : labelPl);
             dot.setAttribute("data-lang-pl-title", labelPl);
             dot.setAttribute("data-lang-en-title", labelEn);
-            dot.setAttribute("aria-current", index === activeIndex ? "true" : "false");
             dot.addEventListener("click", function() {
                 pendingSteps = 0;
                 window.clearTimeout(resetTimer);
@@ -1205,7 +1202,7 @@ const setLanguage = function(language) {
         );
         let hasContent = false;
         for (const element of elements) {
-            if (element.matches(".visually-hidden, .service-dialog, .svg-definitions, [hidden]")) continue;
+            if (element.matches("[hidden]")) continue;
             const box = element.getBoundingClientRect();
             if (!box.width || !box.height) continue;
             hasContent = true;
@@ -1325,9 +1322,9 @@ const setLanguage = function(language) {
     // Compare delayed notifications with the committed layout, never with the probe.
     const observedSizes = new Map();
     const saveLayoutSizes = function() {
-        observedSizes.forEach(function(previous, element) {
+        for (const element of observedSizes.keys()) {
             observedSizes.set(element, element.getBoundingClientRect());
-        });
+        }
     };
 
     const updateScrollMode = function() {
@@ -1379,7 +1376,7 @@ const setLanguage = function(language) {
                 if (Math.abs(shift) > 1) window.scrollTo(0, window.scrollY + shift);
             }
             rememberPosition(position.section);
-        } else if (!readingPosition || resized) {
+        } else if (!readingPosition) {
             rememberPosition();
         }
         saveLayoutSizes();
@@ -1434,7 +1431,7 @@ const setLanguage = function(language) {
             document.fonts.addEventListener("loadingerror", scheduleScrollMode);
         }
         document.addEventListener("load", function(event) {
-            if (event.target.matches && event.target.matches("main img, main iframe, header img, footer img")) {
+            if (event.target.matches && event.target.matches("main img, main iframe")) {
                 scheduleScrollMode();
             }
         }, true);
