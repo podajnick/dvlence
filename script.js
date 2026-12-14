@@ -356,7 +356,9 @@ const setLanguage = function(language) {
 
     languageButtons.forEach(function(button) {
         button.addEventListener("click", function() {
-            setLanguage(button.getAttribute("data-language"));
+            const language = button.getAttribute("data-language");
+            if (language === activeLanguage) return;
+            setLanguage(language);
             scheduleScrollMode();
         });
     });
@@ -807,7 +809,9 @@ const setLanguage = function(language) {
         });
 
         window.addEventListener("resize", function() {
-            if (window.innerWidth > 1080) setMenuOpen(false);
+            if (window.innerWidth > 1080 && naviToggle.getAttribute("aria-expanded") === "true") {
+                setMenuOpen(false);
+            }
         });
     }
 
@@ -915,7 +919,8 @@ const setLanguage = function(language) {
             const durationSeconds = audio.duration;
             if (!isValidDuration(durationSeconds)) return;
             seek.value = audio.currentTime / durationSeconds * 100;
-            currentTime.textContent = formatTrackTime(audio.currentTime);
+            const time = formatTrackTime(audio.currentTime);
+            if (currentTime.textContent !== time) currentTime.textContent = time;
         });
         seek.addEventListener("input", function() {
             const durationSeconds = audio.duration;
@@ -1199,23 +1204,28 @@ const setLanguage = function(language) {
             ":scope > *, .servSq, .servSq-cover-play, .track-player, .youtube-embed, " +
             ".testimonial-viewport, .testimonial-arrow, .testimonial-dots, #contact-email, .contact-actions button"
         );
+        const isContact = section.id === "contact";
+        const headingElement = isContact && section.querySelector("h2");
+        const detailsElement = isContact && section.querySelector(".contact-details");
+        let heading;
+        let details;
         let hasContent = false;
         for (const element of elements) {
             if (element.matches("[hidden]")) continue;
             const box = element.getBoundingClientRect();
+            if (element === headingElement) heading = box;
+            if (element === detailsElement) details = box;
             if (!box.width || !box.height) continue;
             hasContent = true;
             if (box.top - rect.top < bounds.top || box.bottom - rect.top > bounds.bottom ||
                 box.left < -tolerance || box.right > window.innerWidth + tolerance) return false;
         }
 
-        if (section.id === "contact") {
-            const headingElement = section.querySelector("h2");
-            const detailsElement = section.querySelector(".contact-details");
+        if (isContact) {
             if (!headingElement || !detailsElement || !contactEmail ||
                 !contactWriteButton || !contactCopyButton) return false;
-            const heading = headingElement.getBoundingClientRect();
-            const details = detailsElement.getBoundingClientRect();
+            if (!heading) heading = headingElement.getBoundingClientRect();
+            if (!details) details = detailsElement.getBoundingClientRect();
             return details.height > 0 && details.top >= heading.bottom + bounds.margin &&
                 details.left >= rect.left - tolerance && details.right <= rect.right + tolerance;
         }
@@ -1253,30 +1263,38 @@ const setLanguage = function(language) {
     const rememberPosition = function(restoredSection) {
         if (!sections.length) return;
         const height = window.innerHeight;
-        const marker = height * (isFullscreen() ? 0.5 : 0.35);
-        let current = sections[0];
-        let distance = Infinity;
-        sections.forEach(function(section) {
-            const rect = section.getBoundingClientRect();
-            const gap = Math.max(rect.top - marker, marker - rect.bottom, 0);
-            if (gap < distance) {
-                current = section;
-                distance = gap;
-            }
-        });
-
         const atStart = window.scrollY <= 1;
         const atEnd = window.scrollY + height >= root.scrollHeight - 1;
-        if (atStart) current = sections[0];
-        else if (atEnd) current = sections[sections.length - 1];
 
         // FAQ and Contact can share the same clamped scroll position on a tall screen.
-        if (restoredSection) current = restoredSection;
+        let current = restoredSection;
+        if (!current) {
+            if (atStart) current = sections[0];
+            else if (atEnd) current = sections[sections.length - 1];
+            else {
+                const marker = height * (isFullscreen() ? 0.5 : 0.35);
+                current = sections[0];
+                let distance = Infinity;
+                sections.forEach(function(section) {
+                    const rect = section.getBoundingClientRect();
+                    const gap = Math.max(rect.top - marker, marker - rect.bottom, 0);
+                    if (gap < distance) {
+                        current = section;
+                        distance = gap;
+                    }
+                });
+            }
+        }
 
         const headerBottom = getHeaderBottom();
+        let offset = 0;
         const content = Array.from(current.children).find(function(element) {
             const rect = element.getBoundingClientRect();
-            return rect.height > 0 && rect.bottom > headerBottom && rect.top < height;
+            if (rect.height > 0 && rect.bottom > headerBottom && rect.top < height) {
+                offset = rect.top - headerBottom;
+                return true;
+            }
+            return false;
         });
         readingPosition = {
             width: window.innerWidth,
@@ -1284,7 +1302,7 @@ const setLanguage = function(language) {
             y: window.scrollY,
             section: current,
             content: content,
-            offset: content ? content.getBoundingClientRect().top - headerBottom : 0,
+            offset: offset,
             atStart: atStart,
             atEnd: atEnd
         };
@@ -1513,9 +1531,6 @@ function getScrollTop() {
 
 function scrollFunction() {
   if (!topButton) return;
-  if (getScrollTop() > 80) {
-    topButton.style.display = "block";
-  } else {
-    topButton.style.display = "none";
-  }
+  const display = getScrollTop() > 80 ? "block" : "none";
+  if (topButton.style.display !== display) topButton.style.display = display;
 }
