@@ -406,6 +406,11 @@ html:not([data-scroll-mode="fullscreen"]):not([data-layout-probe="fullscreen"]) 
 	scroll-margin-top: var(--flow-header);
 }
 
+html:not([data-scroll-mode="fullscreen"]):not([data-layout-probe="fullscreen"]) main > #home {
+	min-height: 100vh;
+	min-height: 100svh;
+}
+
 @media (max-width: 1000px) {
 	html:not([data-scroll-mode="fullscreen"]):not([data-layout-probe="fullscreen"]) main {
 		/* Keep the first and last controls outside the existing edge fade. */
@@ -817,7 +822,6 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #serv
 }
 
 .service-dialog-subtitle {
-	flex: 0 0 100%;
 	padding: 0;
 	text-align: center;
 	margin: 0.5rem 0 1rem;
@@ -1233,7 +1237,6 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #test
 	left: 50%;
 	width: 64px;
 	height: 64px;
-	flex: 0 0 64px;
 	object-fit: cover;
 	background-color: rgb(var(--color-gray));
 	border: 2px solid rgb(var(--color-white));
@@ -1539,7 +1542,6 @@ textarea {
 	flex-shrink: 0;
 	margin-right: 0.35em;
 	fill: currentColor;
-	vertical-align: middle;
 }
 
 @media (hover: hover) {
@@ -1555,7 +1557,6 @@ textarea {
 
 footer {
 	position: fixed;
-	flex-wrap: wrap;
 	bottom: 0;
 	left: 0;
 	right: 0;
@@ -1565,7 +1566,6 @@ footer {
 }
 
 .footer-copyright {
-	flex: 0 0 100%;
 	margin: 0;
 	text-align: center;
 	font-weight: 200;
@@ -1699,9 +1699,6 @@ footer {
 @media (max-width: 1000px) {
 	html {
 		background-color: rgb(24, 24, 24);
-		background-size: auto 100vh;
-		background-position: top center;
-		background-attachment: fixed;
 	}
 
 	.content {
@@ -1736,7 +1733,6 @@ footer {
 
 	#services .servSq {
 		box-sizing: border-box;
-		flex: 1 1 0;
 		width: auto;
 		min-width: 0;
 		margin: 0;
@@ -1853,7 +1849,6 @@ footer {
 	}
 
 	#services .servSq {
-		flex: 0 0 auto;
 		width: 100%;
 	}
 
