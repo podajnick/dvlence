@@ -76,6 +76,12 @@ document.addEventListener("DOMContentLoaded", function() {
     };
 
     const playbackControls = [];
+    const isAudioPlaying = function(audio) {
+        return !audio.paused && !audio.ended;
+    };
+    const isValidDuration = function(seconds) {
+        return Number.isFinite(seconds) && seconds > 0;
+    };
     const updatePlaybackLabel = function(coverButton, isPlaying) {
         const label = activeLanguage === "en"
             ? (isPlaying ? "Pause track" : "Play track")
@@ -108,11 +114,11 @@ const setLanguage = function(language) {
     updateNavigationLabel();
     updateFaqTitles();
     playbackControls.forEach(function({ audio, coverButton }) {
-        updatePlaybackLabel(coverButton, !audio.paused && !audio.ended);
+        updatePlaybackLabel(coverButton, isAudioPlaying(audio));
     });
 
     // Aktualizacja języka dokumentu
-    document.documentElement.setAttribute("lang", language);
+    root.setAttribute("lang", language);
 
     const prefix = "data-lang-" + language + "-";
     const allowedAttributes = ["title", "aria-label", "alt"];
@@ -121,12 +127,10 @@ const setLanguage = function(language) {
     }).join(", ");
 
     document.querySelectorAll(selector).forEach(function(element) {
-        Array.from(element.attributes).forEach(function(attribute) {
-            if (!attribute.name.startsWith(prefix)) return;
-
-            const attributeName = attribute.name.slice(prefix.length);
-            if (allowedAttributes.includes(attributeName)) {
-                element.setAttribute(attributeName, attribute.value);
+        allowedAttributes.forEach(function(attributeName) {
+            const value = element.getAttribute(prefix + attributeName);
+            if (value !== null) {
+                element.setAttribute(attributeName, value);
             }
         });
     });
@@ -164,7 +168,7 @@ const setLanguage = function(language) {
         }
 
         const lockPageScroll = function(scrollY) {
-            const rootStyle = document.documentElement.style;
+            const rootStyle = root.style;
             previousScrollY = scrollY;
             previousOverflow = {
                 value: rootStyle.getPropertyValue("overflow"),
@@ -179,7 +183,7 @@ const setLanguage = function(language) {
 
             const card = activeServiceCard;
             activeServiceCard = null;
-            const rootStyle = document.documentElement.style;
+            const rootStyle = root.style;
             if (previousOverflow.value) {
                 rootStyle.setProperty("overflow", previousOverflow.value, previousOverflow.priority);
             } else {
@@ -201,7 +205,7 @@ const setLanguage = function(language) {
             if (card && !isFullscreen()) {
                 const rect = card.getBoundingClientRect();
                 const top = getHeaderBottom();
-                const bottom = footer ? footer.getBoundingClientRect().top : window.innerHeight;
+                const bottom = getFooterTop();
                 if (rect.top < top || rect.bottom > bottom) {
                     window.scrollTo(0, window.scrollY + rect.top - top -
                         Math.max(0, (bottom - top - rect.height) / 2));
@@ -860,14 +864,14 @@ const setLanguage = function(language) {
             return;
         }
 
+        const coverIcon = coverButton.querySelector("use");
         playbackControls.push({ audio, coverButton });
 
         const syncPlaybackState = function() {
             // A delayed play event must never stop the newly selected track.
             const selected = activePlayback && activePlayback.audio === audio;
             if (!selected && !audio.paused) audio.pause();
-            const isPlaying = !audio.paused && !audio.ended;
-            const coverIcon = coverButton.querySelector("use");
+            const isPlaying = isAudioPlaying(audio);
             trackCard.classList.toggle("is-playing", isPlaying);
 
             if (coverIcon) {
@@ -881,7 +885,7 @@ const setLanguage = function(language) {
 
         const togglePlayback = async function() {
             const pauseRequested = activePlayback && activePlayback.audio === audio &&
-                (activePlayback.pending || (!audio.paused && !audio.ended));
+                (activePlayback.pending || isAudioPlaying(audio));
             stopPlayback();
             if (pauseRequested) return;
 
@@ -916,13 +920,13 @@ const setLanguage = function(language) {
         });
         audio.addEventListener("timeupdate", function() {
             const durationSeconds = audio.duration;
-            if (!Number.isFinite(durationSeconds) || durationSeconds <= 0) return;
+            if (!isValidDuration(durationSeconds)) return;
             seek.value = audio.currentTime / durationSeconds * 100;
             currentTime.textContent = formatTrackTime(audio.currentTime);
         });
         seek.addEventListener("input", function() {
             const durationSeconds = audio.duration;
-            if (!Number.isFinite(durationSeconds) || durationSeconds <= 0) return;
+            if (!isValidDuration(durationSeconds)) return;
             audio.currentTime = Number(seek.value) / 100 * durationSeconds;
         });
 
@@ -1141,6 +1145,9 @@ const setLanguage = function(language) {
     const getHeaderBottom = function() {
         return header ? header.getBoundingClientRect().bottom : 0;
     };
+    const getFooterTop = function() {
+        return footer ? footer.getBoundingClientRect().top : window.innerHeight;
+    };
     if (!header || !footer || !sections.length) {
         console.warn("Missing header, footer or sections. Using flow layout.");
     }
@@ -1152,8 +1159,7 @@ const setLanguage = function(language) {
             if (!frame || !frame.matches("iframe.youtube-embed")) return;
 
             const rect = frame.getBoundingClientRect();
-            if (rect.top < header.getBoundingClientRect().bottom ||
-                rect.bottom > footer.getBoundingClientRect().top) {
+            if (rect.top < getHeaderBottom() || rect.bottom > getFooterTop()) {
                 frame.scrollIntoView({ block: "nearest", inline: "nearest" });
             }
         });
@@ -1230,7 +1236,7 @@ const setLanguage = function(language) {
 
         const x = window.scrollX;
         const y = window.scrollY;
-        const margin = root.dataset.scrollMode === "fullscreen" ? -tolerance : enterMargin;
+        const margin = isFullscreen() ? -tolerance : enterMargin;
         const bounds = {
             top: headerHeight + margin,
             bottom: window.innerHeight - footerHeight - margin,
@@ -1240,10 +1246,9 @@ const setLanguage = function(language) {
         // Keep the entire probe in one frame, including restoration after document shrinkage.
         try {
             root.dataset.layoutProbe = "fullscreen";
-            const results = layoutSections.map(function(section) {
+            return layoutSections.every(function(section) {
                 return sectionFits(section, bounds);
             });
-            return results.every(Boolean);
         } finally {
             delete root.dataset.layoutProbe;
             if (window.scrollX !== x || window.scrollY !== y) window.scrollTo(x, y);
@@ -1332,7 +1337,7 @@ const setLanguage = function(language) {
         let mode = "flow";
         try {
             const headerHeight = getHeaderBottom();
-            const footerHeight = footer ? window.innerHeight - footer.getBoundingClientRect().top : 0;
+            const footerHeight = window.innerHeight - getFooterTop();
             if (headerHeight > 0 && footerHeight > 0) {
                 root.style.setProperty("--header-height", headerHeight + "px");
                 root.style.setProperty("--footer-height", footerHeight + "px");
