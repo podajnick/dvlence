@@ -1016,6 +1016,7 @@ const setLanguage = function(language) {
                 activeIndex = index;
                 trackIndex = cardCount + index;
                 updateCarousel();
+                syncAutoplay();
             });
             dotsContainer.appendChild(dot);
             return dot;
@@ -1044,6 +1045,10 @@ const setLanguage = function(language) {
         const resetToOriginal = function() {
             if (!onClone()) return;
             window.clearTimeout(resetTimer);
+            if (reducedMotion()) {
+                activeIndex = (activeIndex + (pendingSteps % cardCount) + cardCount) % cardCount;
+                pendingSteps = 0;
+            }
             trackIndex = cardCount + activeIndex;
             track.classList.add("is-resetting");
             updateCarousel();
@@ -1076,9 +1081,11 @@ const setLanguage = function(language) {
 
         previousButton.addEventListener("click", function() {
             move(-1);
+            syncAutoplay();
         });
         nextButton.addEventListener("click", function() {
             move(1);
+            syncAutoplay();
         });
 
         track.addEventListener("transitionend", function(event) {
