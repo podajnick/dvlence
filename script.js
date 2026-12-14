@@ -514,23 +514,47 @@ const setLanguage = function(language) {
         sectionScrollAnimationFrame = window.requestAnimationFrame(animateSectionScroll);
     };
 
-    /* Jeden ruch kółka/touchpada przełącza na sąsiednią sekcję.
-       IE 11 i Edge 12-18 używają tego JS fallback zamiast CSS scroll-snap. */
+    // Keep tracking momentum after the section animation has finished.
+    let wheelGesture = null;
     const handleSectionWheel = function(event) {
         if (serviceDialog && serviceDialog.open) return;
         if (!sections.length || !isFullscreen() || event.ctrlKey || !event.cancelable || event.deltaY === 0) return;
 
+        const pixelMode = event.deltaMode === WheelEvent.DOM_DELTA_PIXEL;
+        const idleGap = pixelMode ? 180 : 90;
+        const direction = Math.sign(event.deltaY);
         const faqList = event.target instanceof Element && event.target.closest(".faq-list");
+        let canScrollFaq = false;
         if (faqList) {
             const maxScroll = faqList.scrollHeight - faqList.clientHeight;
             // scrollTop can be fractional while scrollHeight and clientHeight are rounded.
             const tolerance = Math.min(1, maxScroll / 2);
-            if (event.deltaY < 0 && faqList.scrollTop > tolerance) return;
-            if (event.deltaY > 0 && faqList.scrollTop < maxScroll - tolerance) return;
+            canScrollFaq = direction < 0 ? faqList.scrollTop > tolerance :
+                faqList.scrollTop < maxScroll - tolerance;
         }
 
-        event.preventDefault();
+        if (!wheelGesture || event.timeStamp - wheelGesture.lastTime >= idleGap) {
+            wheelGesture = {
+                faqList: canScrollFaq ? faqList : null,
+                usedDirection: 0,
+                delta: 0
+            };
+        }
+        wheelGesture.lastTime = event.timeStamp;
 
+        // A gesture started inside the FAQ stays there even at the list boundary.
+        if (wheelGesture.faqList && wheelGesture.faqList === faqList && canScrollFaq) return;
+        event.preventDefault();
+        if (wheelGesture.faqList) return;
+
+        // Ignore small reversals, but allow a deliberate change of direction.
+        if (Math.sign(wheelGesture.delta) !== direction) wheelGesture.delta = 0;
+        if (wheelGesture.usedDirection === direction) return;
+        wheelGesture.delta += event.deltaY;
+        if (pixelMode && Math.abs(wheelGesture.delta) < 12) return;
+
+        wheelGesture.usedDirection = direction;
+        wheelGesture.delta = 0;
         if (sectionSnapLocked) return;
 
         let currentIndex = 0;
@@ -544,7 +568,6 @@ const setLanguage = function(language) {
             }
         });
 
-        const direction = event.deltaY > 0 ? 1 : -1;
         const targetIndex = Math.max(0, Math.min(sections.length - 1, currentIndex + direction));
         if (targetIndex === currentIndex) return;
 
@@ -1279,6 +1302,7 @@ const setLanguage = function(language) {
         const heightChanged = resized && readingPosition.height !== window.innerHeight;
         if (changed || (heightChanged && sectionSnapLocked)) cancelSectionScroll();
         if (changed) {
+            wheelGesture = null;
             root.dataset.scrollMode = mode;
             if (isFullscreen()) {
                 window.addEventListener("wheel", handleSectionWheel, { passive: false });
