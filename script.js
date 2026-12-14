@@ -91,16 +91,20 @@ document.addEventListener("DOMContentLoaded", function() {
         coverButton.setAttribute("title", label);
     };
 
-    const faqButtons = document.querySelectorAll("#faq .faq-question button");
-    const updateFaqTitles = function() {
-        faqButtons.forEach(function(button) {
-            const isOpen = button.getAttribute("aria-expanded") === "true";
-            const title = activeLanguage === "en"
-                ? (isOpen ? "Collapse answer" : "Expand answer")
-                : (isOpen ? "Zwiń odpowiedź" : "Rozwiń odpowiedź");
+    const faqItems = [];
+    document.querySelectorAll("#faq .faq-item").forEach(function(item) {
+        const button = item.querySelector(".faq-question button");
+        const answer = item.querySelector(".faq-answer");
+        if (!button || !answer) return;
+        faqItems.push({ item, button, answer });
+    });
 
-            button.setAttribute("title", title);
-        });
+    const updateFaqTitle = function(button, isOpen) {
+        const title = activeLanguage === "en"
+            ? (isOpen ? "Collapse answer" : "Expand answer")
+            : (isOpen ? "Zwiń odpowiedź" : "Rozwiń odpowiedź");
+
+        button.setAttribute("title", title);
     };
 
 const setLanguage = function(language) {
@@ -112,7 +116,9 @@ const setLanguage = function(language) {
 
     activeLanguage = language;
     updateNavigationLabel();
-    updateFaqTitles();
+    faqItems.forEach(function({ button }) {
+        updateFaqTitle(button, button.getAttribute("aria-expanded") === "true");
+    });
     playbackControls.forEach(function({ audio, coverButton }) {
         updatePlaybackLabel(coverButton, isAudioPlaying(audio));
     });
@@ -355,34 +361,21 @@ const setLanguage = function(language) {
         });
     });
 
-    const faqItems = document.querySelectorAll("#faq .faq-item");
-    faqItems.forEach(function(item) {
-        const questionButton = item.querySelector(".faq-question button");
-        const answer = item.querySelector(".faq-answer");
-        if (!questionButton || !answer) return;
+    faqItems.forEach(function(selected) {
+        selected.button.addEventListener("click", function() {
+            const shouldOpen = !selected.item.classList.contains("is-open");
 
-        questionButton.addEventListener("click", function() {
-            const isOpen = item.classList.contains("is-open");
-
-            faqItems.forEach(function(otherItem) {
-                const otherButton = otherItem.querySelector(".faq-question button");
-                const otherAnswer = otherItem.querySelector(".faq-answer");
-                if (!otherButton || !otherAnswer) return;
-                otherItem.classList.remove("is-open");
-                otherButton.setAttribute("aria-expanded", "false");
-                otherAnswer.hidden = true;
+            faqItems.forEach(function({ item, button, answer }) {
+                const isOpen = shouldOpen && item === selected.item;
+                item.classList.toggle("is-open", isOpen);
+                button.setAttribute("aria-expanded", String(isOpen));
+                answer.hidden = !isOpen;
+                updateFaqTitle(button, isOpen);
             });
 
-            if (!isOpen) {
-                item.classList.add("is-open");
-                questionButton.setAttribute("aria-expanded", "true");
-                answer.hidden = false;
-            }
-
-            updateFaqTitles();
-            const question = questionButton.getBoundingClientRect();
+            const question = selected.button.getBoundingClientRect();
             if (question.bottom > 0 && question.top < window.innerHeight) {
-                rememberPosition(item.closest(".content"));
+                rememberPosition(selected.item.closest(".content"));
             }
             scheduleScrollMode();
         });
