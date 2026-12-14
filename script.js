@@ -139,7 +139,11 @@ const setLanguage = function(language) {
     const serviceDialogClose = serviceDialog && serviceDialog.querySelector(".service-dialog-close");
     const serviceCards = document.querySelectorAll("#services .squares .servSq");
 
-    if (serviceDialog && serviceDialogClose) {
+    const initializeServiceDialog = function() {
+        if (!serviceDialog || !serviceDialogClose) {
+            if (serviceCards.length) console.warn("Missing service dialog or close button.");
+            return;
+        }
         let dialogIcon = serviceDialog.querySelector(".service-dialog-icon");
         let activeServiceCard = null;
         let previousScrollY = null;
@@ -149,6 +153,11 @@ const setLanguage = function(language) {
         const customServiceDialogList = serviceDialog.querySelector(".service-dialog-custom-list");
         const previousServiceButton = serviceDialog.querySelector(".service-dialog-previous");
         const nextServiceButton = serviceDialog.querySelector(".service-dialog-next");
+        if (!dialogIcon || !serviceDialogContent || !sharedServiceDialogList ||
+            !customServiceDialogList || !previousServiceButton || !nextServiceButton) {
+            console.warn("Incomplete service dialog markup.", serviceDialog);
+            return;
+        }
 
         const lockPageScroll = function(scrollY) {
             const rootStyle = document.documentElement.style;
@@ -296,7 +305,8 @@ const setLanguage = function(language) {
                 navigateServiceDialog(1);
             }
         });
-    }
+    };
+    initializeServiceDialog();
 
     languageButtons.forEach(function(button) {
         button.addEventListener("click", function() {
@@ -494,7 +504,7 @@ const setLanguage = function(language) {
        IE 11 i Edge 12-18 używają tego JS fallback zamiast CSS scroll-snap. */
     const handleSectionWheel = function(event) {
         if (serviceDialog && serviceDialog.open) return;
-        if (!isFullscreen() || event.ctrlKey || !event.cancelable || event.deltaY === 0) return;
+        if (!sections.length || !isFullscreen() || event.ctrlKey || !event.cancelable || event.deltaY === 0) return;
 
         const faqList = event.target instanceof Element && event.target.closest(".faq-list");
         if (faqList) {
@@ -533,6 +543,10 @@ const setLanguage = function(language) {
     };
 
     const home = document.querySelector("#home");
+    const returnToStart = function() {
+        cancelSectionScroll();
+        window.scrollTo(0, 0);
+    };
 
     /* IE 11, Edge 12-14, Safari 11 i starsze: fallback przez zdarzenia scroll/resize */
     if ("IntersectionObserver" in window) {
@@ -645,7 +659,7 @@ const setLanguage = function(language) {
 
     const getFlowDestination = function(target) {
         const margin = parseFloat(window.getComputedStyle(target).scrollMarginTop) ||
-            header.getBoundingClientRect().bottom;
+            getHeaderBottom();
         const top = target === home ? 0 : window.scrollY + target.getBoundingClientRect().top - margin;
         return Math.max(0, Math.min(top, root.scrollHeight - window.innerHeight));
     };
@@ -665,6 +679,10 @@ const setLanguage = function(language) {
     };
 
     window.addEventListener("popstate", function() {
+        if (!home && (!window.location.hash || window.location.hash === "#home")) {
+            returnToStart();
+            return;
+        }
         const target = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : home;
         if (target && target.classList.contains("content")) navigateToSection(target);
     });
@@ -672,6 +690,11 @@ const setLanguage = function(language) {
     document.querySelectorAll('a[href^="#"]').forEach(function(link) {
         link.addEventListener("click", function(event) {
             const target = document.querySelector(link.getAttribute("href"));
+            if (!target && link.getAttribute("href") === "#home") {
+                event.preventDefault();
+                returnToStart();
+                return;
+            }
             if (!target) return;
 
             event.preventDefault();
@@ -725,7 +748,7 @@ const setLanguage = function(language) {
         const trackCard = player.closest(".servSq");
         const coverButton = trackCard && trackCard.querySelector(".servSq-cover-play");
 
-        if (!audio || !seek || !currentTime || !duration || !volume || !coverButton) {
+        if (!audio || !seek || !currentTime || !duration || !coverButton) {
             console.error("Incomplete custom audio player markup.", player);
             return;
         }
@@ -788,21 +811,28 @@ const setLanguage = function(language) {
             audio.currentTime = Number(seek.value) / 100 * audio.duration;
         });
 
-        audio.volume = Number(volume.value);
-        volume.addEventListener("input", function() {
+        if (volume) {
             audio.volume = Number(volume.value);
-        });
+            volume.addEventListener("input", function() {
+                audio.volume = Number(volume.value);
+            });
+        }
 
         player.querySelectorAll(".track-player-dropdown-button").forEach(function(button) {
+            const dropdown = button.closest(".track-player-dropdown");
+            const content = dropdown && dropdown.querySelector(".track-player-dropdown-content");
+            if (!content || !volume || !content.contains(volume)) {
+                console.warn("Incomplete volume panel.", player);
+                return;
+            }
             button.addEventListener("click", function(event) {
                 event.stopPropagation();
-                const dropdown = button.closest(".track-player-dropdown");
                 const wasOpen = dropdown.classList.contains("is-open");
 
                 document.querySelectorAll(".track-player-dropdown").forEach(function(otherDropdown) {
                     otherDropdown.classList.remove("is-open");
-                    otherDropdown.querySelector(".track-player-dropdown-button")
-                        .setAttribute("aria-expanded", "false");
+                    const otherButton = otherDropdown.querySelector(".track-player-dropdown-button");
+                    if (otherButton) otherButton.setAttribute("aria-expanded", "false");
                 });
 
                 if (!wasOpen) {
@@ -823,8 +853,8 @@ const setLanguage = function(language) {
     document.addEventListener("click", function() {
         document.querySelectorAll(".track-player-dropdown.is-open").forEach(function(dropdown) {
             dropdown.classList.remove("is-open");
-            dropdown.querySelector(".track-player-dropdown-button")
-                .setAttribute("aria-expanded", "false");
+            const button = dropdown.querySelector(".track-player-dropdown-button");
+            if (button) button.setAttribute("aria-expanded", "false");
         });
     });
 
@@ -849,7 +879,7 @@ const setLanguage = function(language) {
         if (!carousel) return;
 
         const track = carousel.querySelector(".testimonial-track");
-        const originalCards = Array.from(track.children);
+        const originalCards = track ? Array.from(track.children) : [];
         const dotsContainer = carousel.querySelector(".testimonial-dots");
         const previousButton = carousel.querySelector(".testimonial-previous");
         const nextButton = carousel.querySelector(".testimonial-next");
@@ -867,9 +897,16 @@ const setLanguage = function(language) {
             return fragment;
         };
 
+        const viewport = carousel.querySelector(".testimonial-viewport");
+        if (!track || !viewport || !viewport.contains(track) || !dotsContainer ||
+            !previousButton || !nextButton || !cardCount ||
+            !originalCards.every(function(card) { return card.matches(".testimonial-card"); })) {
+            console.warn("Incomplete or empty testimonial carousel.", carousel);
+            return;
+        }
+
         track.insertBefore(makeClones(originalCards), track.firstChild);
         track.appendChild(makeClones(originalCards));
-        const viewport = carousel.querySelector(".testimonial-viewport");
         const cards = Array.from(track.children);
 
         const dots = originalCards.map(function(card, index) {
@@ -1006,8 +1043,15 @@ const setLanguage = function(language) {
 
     const header = document.querySelector("header");
     const footer = document.querySelector("footer");
+    const getHeaderBottom = function() {
+        return header ? header.getBoundingClientRect().bottom : 0;
+    };
+    if (!header || !footer || !sections.length) {
+        console.warn("Missing header, footer or sections. Using flow layout.");
+    }
     // The embedded player does not dispatch focusin in the parent document.
     window.addEventListener("blur", function() {
+        if (!header || !footer) return;
         window.requestAnimationFrame(function() {
             const frame = document.activeElement;
             if (!frame || !frame.matches("iframe.youtube-embed")) return;
@@ -1072,8 +1116,12 @@ const setLanguage = function(language) {
         }
 
         if (section.id === "contact") {
-            const heading = section.querySelector("h2").getBoundingClientRect();
-            const details = section.querySelector(".contact-details").getBoundingClientRect();
+            const headingElement = section.querySelector("h2");
+            const detailsElement = section.querySelector(".contact-details");
+            if (!headingElement || !detailsElement || !contactEmail ||
+                !contactWriteButton || !contactCopyButton) return false;
+            const heading = headingElement.getBoundingClientRect();
+            const details = detailsElement.getBoundingClientRect();
             return details.height > 0 && details.top >= heading.bottom + bounds.margin &&
                 details.left >= rect.left - tolerance && details.right <= rect.right + tolerance;
         }
@@ -1110,6 +1158,7 @@ const setLanguage = function(language) {
     // Keep the last reading position before a resize reflows the document.
     let readingPosition = null;
     const rememberPosition = function(restoredSection) {
+        if (!sections.length) return;
         const height = window.innerHeight;
         const marker = height * (isFullscreen() ? 0.5 : 0.35);
         let current = sections[0];
@@ -1131,7 +1180,7 @@ const setLanguage = function(language) {
         // FAQ and Contact can share the same clamped scroll position on a tall screen.
         if (restoredSection) current = restoredSection;
 
-        const headerBottom = header.getBoundingClientRect().bottom;
+        const headerBottom = getHeaderBottom();
         const content = Array.from(current.children).find(function(element) {
             const rect = element.getBoundingClientRect();
             return rect.height > 0 && rect.bottom > headerBottom && rect.top < height;
@@ -1163,7 +1212,7 @@ const setLanguage = function(language) {
             window.scrollTo(0, root.scrollHeight);
         } else {
             const element = position.content || position.section;
-            const top = header.getBoundingClientRect().bottom;
+            const top = getHeaderBottom();
             const offset = Math.max(0, Math.min(position.offset, window.innerHeight * 0.2));
             window.scrollTo(0, window.scrollY + element.getBoundingClientRect().top - top - offset);
         }
@@ -1187,8 +1236,8 @@ const setLanguage = function(language) {
         if (serviceDialog && serviceDialog.open) return;
         let mode = "flow";
         try {
-            const headerHeight = header.getBoundingClientRect().bottom;
-            const footerHeight = window.innerHeight - footer.getBoundingClientRect().top;
+            const headerHeight = getHeaderBottom();
+            const footerHeight = footer ? window.innerHeight - footer.getBoundingClientRect().top : 0;
             if (headerHeight > 0 && footerHeight > 0) {
                 root.style.setProperty("--header-height", headerHeight + "px");
                 root.style.setProperty("--footer-height", footerHeight + "px");
@@ -1226,7 +1275,7 @@ const setLanguage = function(language) {
             if (position.atEnd && position.section.id === "contact") {
                 if (window.scrollY + window.innerHeight < root.scrollHeight - 1) window.scrollTo(0, root.scrollHeight);
             } else if (!position.atStart && position.content) {
-                const offset = position.content.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
+                const offset = position.content.getBoundingClientRect().top - getHeaderBottom();
                 const shift = offset - position.offset;
                 if (Math.abs(shift) > 1) window.scrollTo(0, window.scrollY + shift);
             }
@@ -1317,6 +1366,10 @@ const setLanguage = function(language) {
     }
 
     window.topFunction = function() {
+        if (!home) {
+            returnToStart();
+            return;
+        }
         if (reducedMotion() || "scrollBehavior" in root.style) {
             scrollNaturally(home);
             return;
