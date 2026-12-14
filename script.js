@@ -174,8 +174,11 @@ const setLanguage = function(language) {
         };
 
         const restorePageScroll = function() {
-            if (!previousOverflow) return;
+            // A queued close event can arrive after another showModal().
+            if (serviceDialog.open || !previousOverflow) return;
 
+            const card = activeServiceCard;
+            activeServiceCard = null;
             const rootStyle = document.documentElement.style;
             if (previousOverflow.value) {
                 rootStyle.setProperty("overflow", previousOverflow.value, previousOverflow.priority);
@@ -183,18 +186,33 @@ const setLanguage = function(language) {
                 rootStyle.removeProperty("overflow");
             }
             previousOverflow = null;
-            if (previousScrollY !== null) {
-                window.scrollTo(0, previousScrollY);
-                previousScrollY = null;
+            const resized = viewportChanged();
+            if (!resized && previousScrollY !== null) window.scrollTo(0, previousScrollY);
+            previousScrollY = null;
+            if (card) card.focus({ preventScroll: true });
+
+            if (!resized) {
+                scheduleScrollMode();
+                return;
+            }
+
+            // Reflow can move the focused card within the services grid.
+            updateScrollMode();
+            if (card && !isFullscreen()) {
+                const rect = card.getBoundingClientRect();
+                const top = getHeaderBottom();
+                const bottom = footer ? footer.getBoundingClientRect().top : window.innerHeight;
+                if (rect.top < top || rect.bottom > bottom) {
+                    window.scrollTo(0, window.scrollY + rect.top - top -
+                        Math.max(0, (bottom - top - rect.height) / 2));
+                    rememberPosition(card.closest(".content"));
+                }
             }
         };
 
         const closeServiceDialog = function() {
-            if (!serviceDialog.open) return;
-            serviceDialog.close();
-            if (activeServiceCard) activeServiceCard.focus({ preventScroll: true });
+            if (serviceDialog.open) serviceDialog.close();
             restorePageScroll();
-            activeServiceCard = null;
         };
 
         const openServiceDialog = function(card) {
@@ -210,7 +228,10 @@ const setLanguage = function(language) {
                 return;
             }
 
+            if (!serviceDialog.open && previousOverflow) restorePageScroll();
             cancelSectionScroll();
+            // Opening can precede the scroll event that records the new position.
+            if (!serviceDialog.open && !viewportChanged()) rememberPosition(card.closest(".content"));
             activeServiceCard = card;
             const content = contentTemplate.content.cloneNode(true);
             const dialogTitle = document.createElement("h2");
@@ -319,8 +340,9 @@ const setLanguage = function(language) {
                 navigateServiceDialog(1);
             }
         });
+        return closeServiceDialog;
     };
-    initializeServiceDialog();
+    const closeServiceDialog = initializeServiceDialog();
 
     languageButtons.forEach(function(button) {
         button.addEventListener("click", function() {
@@ -731,6 +753,7 @@ const setLanguage = function(language) {
     };
 
     window.addEventListener("popstate", function() {
+        if (closeServiceDialog) closeServiceDialog();
         if (!home && (!window.location.hash || window.location.hash === "#home")) {
             returnToStart();
             return;
@@ -1381,7 +1404,6 @@ const setLanguage = function(language) {
         } else {
             window.addEventListener("orientationchange", scheduleScrollMode);
         }
-        if (serviceDialog) serviceDialog.addEventListener("close", scheduleScrollMode);
 
         inputQueries.forEach(function(query) {
             if (query.addEventListener) query.addEventListener("change", scheduleScrollMode);
