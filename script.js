@@ -1131,6 +1131,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
     const horizontalDominanceRatio = 2;
 
     const cancelSectionScroll = function() {
+        if (wheelGesture && wheelGesture.pendingDirection) wheelGesture = null;
         if (nativeScrollTimer !== null) {
             window.clearTimeout(nativeScrollTimer);
             nativeScrollTimer = null;
@@ -1171,9 +1172,21 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
                 sectionScrollLocked = false;
                 navigationTarget = null;
                 rememberPosition(section);
+                applyPendingWheel();
             }
         };
         sectionScrollAnimationFrame = window.requestAnimationFrame(animateSectionScroll);
+    };
+
+    // Use pairs of samples so a single dip cannot establish a false momentum low.
+    const trackPixelMomentum = function(magnitude) {
+        const level = Math.max(wheelGesture.lastMagnitude, magnitude);
+        wheelGesture.lastMagnitude = magnitude;
+        wheelGesture.peak = Math.max(wheelGesture.peak, magnitude);
+        if (level <= wheelGesture.peak / 2) {
+            wheelGesture.low = Math.min(wheelGesture.low, level);
+        }
+        return magnitude >= 1 && magnitude > wheelGesture.low * 2;
     };
 
     // Keep tracking momentum after the section animation has finished.
@@ -1194,10 +1207,12 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
                 faqList.scrollTop < maxScroll - tolerance;
         }
 
-        if (!wheelGesture || event.timeStamp - wheelGesture.lastTime >= idleGap) {
+        if (!wheelGesture || wheelGesture.pixelMode !== pixelMode || event.timeStamp - wheelGesture.lastTime >= idleGap) {
             wheelGesture = {
                 faqList: canScrollFaq ? faqList : null,
+                pixelMode: pixelMode,
                 usedDirection: 0,
+                pendingDirection: 0,
                 delta: 0
             };
         }
@@ -1205,21 +1220,50 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
 
         // A gesture started inside the FAQ stays there even at the list boundary.
         if (wheelGesture.faqList && wheelGesture.faqList === faqList && canScrollFaq) return;
-        event.preventDefault();
-        if (wheelGesture.faqList) return;
-
-        // Keep vertical drift from predominantly horizontal swipes out of the snap threshold.
-        if (pixelMode && Math.abs(event.deltaX) > horizontalDominanceRatio * Math.abs(event.deltaY)) return;
+        const magnitude = Math.abs(event.deltaY);
+        const horizontal = pixelMode && Math.abs(event.deltaX) > horizontalDominanceRatio * magnitude;
+        if (wheelGesture.faqList || horizontal) {
+            event.preventDefault();
+            return;
+        }
 
         // Ignore small reversals, but allow a deliberate change of direction.
         if (Math.sign(wheelGesture.delta) !== direction) wheelGesture.delta = 0;
-        if (wheelGesture.usedDirection === direction) return;
+        const sameDirection = (wheelGesture.pendingDirection || wheelGesture.usedDirection) === direction;
+        if (sameDirection && (!pixelMode || !trackPixelMomentum(magnitude))) {
+            wheelGesture.delta = 0;
+            event.preventDefault();
+            return;
+        }
+
+        const repeated = wheelGesture.delta !== 0;
+        if (sameDirection && repeated && canScrollFaq) {
+            wheelGesture.faqList = faqList;
+            return;
+        }
+        event.preventDefault();
+
+        // Do not queue discrete mouse steps during an animation.
+        if (sectionScrollLocked && (!pixelMode ||
+            (magnitude >= pixelSnapThreshold && wheelGesture.delta === event.deltaY))) return;
         wheelGesture.delta += event.deltaY;
         if (pixelMode && Math.abs(wheelGesture.delta) < pixelSnapThreshold) return;
 
-        wheelGesture.usedDirection = direction;
+        // A single spike cannot restart momentum or queue a second transition.
+        if ((sameDirection || sectionScrollLocked) && !repeated) return;
         wheelGesture.delta = 0;
-        if (sectionScrollLocked) return;
+        wheelGesture.peak = magnitude;
+        wheelGesture.lastMagnitude = wheelGesture.peak;
+        wheelGesture.low = Infinity;
+        wheelGesture.pendingDirection = direction;
+        applyPendingWheel();
+    };
+
+    const applyPendingWheel = function() {
+        if (sectionScrollLocked || !wheelGesture || !wheelGesture.pendingDirection) return;
+        const direction = wheelGesture.pendingDirection;
+        wheelGesture.pendingDirection = 0;
+        wheelGesture.usedDirection = direction;
 
         let currentIndex = 0;
         let nearestDistance = Number.POSITIVE_INFINITY;
