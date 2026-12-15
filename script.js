@@ -89,7 +89,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
         },
         en: {
             pageTitle: "dvlence | Music Production, Mix & Mastering",
-            pageDescription: "Music production, mix and mastering, backing track creation and editing. Listen to my work and let's collaborate.",
+            pageDescription: "Listen to my work and let's collaborate!",
             openMenu: "Open menu",
             closeMenu: "Close menu",
             playTrack: "Play track",
