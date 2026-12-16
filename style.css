@@ -528,7 +528,7 @@ strong {
 	gap: 0.6em;
 	margin-top: 0.75rem;
 	padding: 0.75em 1.25em;
-	border: 1px solid currentColor;
+	border: 1px solid rgba(var(--color-white), 0.08);
 	border-radius: 0.5rem;
 	background: none;
 	color: rgb(var(--color-main));
@@ -537,6 +537,10 @@ strong {
 	text-decoration: none;
 	cursor: pointer;
 	transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.beats-button {
+	background: rgba(var(--color-white), 0.08);
 }
 
 .cta:hover,
@@ -577,6 +581,11 @@ strong {
 
 .about-description {
 	color: var(--white);
+}
+
+#about .about-images + p {
+	text-align: justify;
+	background: none;
 }
 
 #about p {
@@ -669,10 +678,6 @@ strong {
 	width: clamp(62%, 34rem, 100%);
 }
 
-.services-main .service-card {
-	background: rgba(var(--color-main), 0.01);
-}
-
 .squares p {
 	color: rgb(var(--color-gray));
 	background-image: none;
@@ -709,6 +714,8 @@ strong {
 	min-width: 0;
 	margin: 0;
 	padding: clamp(1rem, 2.2vh, 1.75rem) 1rem;
+	background: rgba(var(--color-white), 0.05);
+	border: 1px solid rgba(var(--color-white), 0.1);
 	color: var(--white);
 	text-align: center;
 	transition: background 0.15s, transform 0.15s;
@@ -740,7 +747,7 @@ strong {
 .service-card button::after {
 	content: "";
 	position: absolute;
-	inset: 0;
+	inset: -3px;
 	border-radius: 0.5vw;
 }
 
@@ -767,6 +774,7 @@ strong {
 @media (hover: hover) {
 	#services .service-card:hover {
 		background: var(--limeGradient);
+		border-color: transparent;
 		transform: translateY(-0.2rem);
 	}
 
@@ -801,7 +809,7 @@ strong {
 
 .service-collaboration {
 	display: flow-root;
-	color: rgba(var(--color-white), 0.65);
+	color: rgba(var(--color-white), 0.8);
 }
 
 #services :is(.service-artistry, .service-collaboration) p {
@@ -829,6 +837,15 @@ strong {
 	width: auto;
 	height: 1.65rem;
 	fill: currentColor;
+}
+
+#services :is(.service-artistry, .service-collaboration) p + p {
+	margin-top: 0.6em;
+}
+
+#services .service-collaboration p + p {
+	clear: left;
+	text-align: center;
 }
 
 .collaboration-invite {
