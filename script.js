@@ -248,22 +248,22 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
 
     const initializeServiceDialog = function() {
         const serviceDialogClose = serviceDialog && serviceDialog.querySelector(".service-dialog-close");
-        const serviceCards = document.querySelectorAll("#services .squares .servSq");
+        const serviceCards = document.querySelectorAll("#services .service-card button");
         if (!serviceDialog || !serviceDialogClose) {
             if (serviceCards.length) console.warn("Missing service dialog or close button.");
             return;
         }
-        let dialogIcon = serviceDialog.querySelector(".service-dialog-icon");
-        let activeServiceCard = null;
-        let previousScrollY = null;
-        let previousOverflow = null;
-        const serviceDialogContent = serviceDialog.querySelector(".service-dialog-content");
-        const sharedServiceDialogList = serviceDialog.querySelector(".service-dialog-shared-list");
-        const customServiceDialogList = serviceDialog.querySelector(".service-dialog-custom-list");
+        const dialogIcon = serviceDialog.querySelector(".service-dialog-icon use");
+        const dialogTitle = serviceDialog.querySelector("#service-dialog-title");
+        const dialogBody = serviceDialog.querySelector(".service-dialog-body");
+        const serviceContents = serviceDialog.querySelectorAll(".service-dialog-content");
         const previousServiceButton = serviceDialog.querySelector(".service-dialog-previous");
         const nextServiceButton = serviceDialog.querySelector(".service-dialog-next");
-        if (!dialogIcon || !serviceDialogContent || !sharedServiceDialogList ||
-            !customServiceDialogList || !previousServiceButton || !nextServiceButton) {
+        let activeServiceCard = null;
+        let openingCard = null;
+        let previousScrollY = null;
+        let previousOverflow = null;
+        if (!dialogIcon || !dialogTitle || !dialogBody || !previousServiceButton || !nextServiceButton) {
             console.warn("Incomplete service dialog markup.", serviceDialog);
             return;
         }
@@ -282,7 +282,8 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
             // A queued close event can arrive after another showModal().
             if (serviceDialog.open || !previousOverflow) return;
 
-            const card = activeServiceCard;
+            const card = openingCard;
+            openingCard = null;
             activeServiceCard = null;
             const rootStyle = root.style;
             if (previousOverflow.value) {
@@ -321,15 +322,11 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
         };
 
         const openServiceDialog = function(card) {
-            const contentTemplate = card.querySelector("template.service-dialog-content");
-            if (!contentTemplate) {
-                console.error("Missing service dialog content template.", card);
-                return;
-            }
-
-            const cardTitle = card.querySelector("p");
-            if (!cardTitle) {
-                console.error("Missing service dialog title.", card);
+            const content = document.getElementById(card.dataset.service);
+            const tile = card.closest(".service-card");
+            const icon = tile.querySelector("svg use");
+            if (!content || !icon) {
+                console.error("Missing service dialog content or icon.", card);
                 return;
             }
 
@@ -338,43 +335,15 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
             // Opening can precede the scroll event that records the new position.
             if (!serviceDialog.open && !viewportChanged()) rememberPosition(card.closest(sectionSelector));
             activeServiceCard = card;
-            const content = contentTemplate.content.cloneNode(true);
-            const dialogTitle = document.createElement("h2");
-            dialogTitle.id = "service-dialog-title";
-            Array.prototype.forEach.call(cardTitle.childNodes, function(node) {
-                dialogTitle.appendChild(node.cloneNode(true));
-            });
-            content.insertBefore(dialogTitle, content.firstChild);
-
-            const serviceListTemplate = content.querySelector(".service-dialog-service-list");
-            while (customServiceDialogList.firstChild) {
-                customServiceDialogList.removeChild(customServiceDialogList.firstChild);
-            }
-            if (serviceListTemplate) {
-                while (serviceListTemplate.firstChild) {
-                    customServiceDialogList.appendChild(serviceListTemplate.firstChild);
-                }
-                serviceListTemplate.parentNode.removeChild(serviceListTemplate);
-                sharedServiceDialogList.hidden = true;
-                customServiceDialogList.hidden = false;
-            } else {
-                sharedServiceDialogList.hidden = false;
-                customServiceDialogList.hidden = true;
-            }
-            while (serviceDialogContent.firstChild) {
-                serviceDialogContent.removeChild(serviceDialogContent.firstChild);
-            }
-            serviceDialogContent.appendChild(content);
-
             const scrollY = window.pageYOffset;
-            const serviceIcon = card.querySelector("svg");
-            if (serviceIcon) {
-                const clonedIcon = serviceIcon.cloneNode(true);
-                clonedIcon.setAttribute("class", "service-dialog-icon");
-                clonedIcon.setAttribute("aria-hidden", "true");
-                dialogIcon.replaceWith(clonedIcon);
-                dialogIcon = clonedIcon;
-            }
+            dialogTitle.replaceChildren(...card.cloneNode(true).childNodes);
+            dialogIcon.setAttribute("href", icon.getAttribute("href"));
+            serviceDialog.classList.toggle("service-dialog-secondary", tile.classList.contains("service-compact"));
+            serviceContents.forEach(function(item) {
+                item.hidden = item !== content;
+            });
+            dialogBody.scrollTop = 0;
+
             if (!serviceDialog.open) {
                 try {
                     serviceDialog.showModal();
@@ -387,6 +356,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
                     console.error("Unable to open the service dialog.", error);
                     return;
                 }
+                openingCard = card;
                 lockPageScroll(scrollY);
                 window.scrollTo(0, scrollY);
             }
@@ -400,18 +370,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
         };
 
         serviceCards.forEach(function(card) {
-            card.classList.add("service-card");
-            card.setAttribute("role", "button");
-            card.setAttribute("tabindex", "0");
-            card.setAttribute("aria-haspopup", "dialog");
-            card.setAttribute("aria-controls", "service-details-dialog");
-
             card.addEventListener("click", function() {
-                openServiceDialog(card);
-            });
-            card.addEventListener("keydown", function(event) {
-                if (event.key !== "Enter" && event.key !== " ") return;
-                event.preventDefault();
                 openServiceDialog(card);
             });
         });

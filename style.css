@@ -511,7 +511,39 @@ strong {
 /* Home */
 
 #home p {
-	padding-top: 3em;
+	margin: 0.4em 0;
+}
+
+#home .hero-description {
+	margin-top: 1.5em;
+	color: rgb(var(--color-white));
+	background: none;
+	font-weight: 600;
+}
+
+.services-link,
+.beats-button {
+	display: inline-block;
+	margin-top: 0.75rem;
+	padding: 0.75em 1.25em;
+	border: 1px solid currentColor;
+	border-radius: 0.5rem;
+	background: none;
+	color: rgb(var(--color-main));
+	font: inherit;
+	text-align: center;
+	text-decoration: none;
+}
+
+.services-link:hover,
+.services-link:focus-visible {
+	background: var(--limeGradient);
+	border-color: transparent;
+	color: rgb(var(--color-dark));
+}
+
+.beats-button:disabled {
+	color: rgb(var(--color-gray));
 }
 
 .hero-heading {
@@ -533,13 +565,10 @@ strong {
 
 /* About */
 
-.white-text {
-	font-size: 0.8em;
-	color: rgb(var(--color-white));
-}
-
-#about p span a {
-	text-decoration: underline;
+#about p {
+	margin: 0.45em 0;
+	padding: 0;
+	line-height: 1.55;
 }
 
 .about-images {
@@ -547,7 +576,7 @@ strong {
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 1vh;
 	width: 62vw;
-	margin-top: 1.5rem;
+	margin: 1vh 0;
 }
 
 .about-image-frame {
@@ -588,12 +617,36 @@ strong {
 
 /* Services */
 
+#services,
+.service-dialog {
+	--white: rgb(var(--color-white));
+	--gray: rgb(var(--color-gray));
+}
+
+#services {
+	--service-gap: clamp(0.75rem, 1.6vh, 1.25rem);
+}
+
+#services > h2 {
+	margin: 0.5em 0 0;
+	padding: 0;
+}
+
+#services p {
+	margin: 0;
+	padding: 0;
+}
+
+#services > p {
+	margin-top: 0.5rem;
+}
+
 #services .squares {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 1vw;
-	width: 62vw;
-	margin-top: 3vh;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: var(--service-gap);
+	width: 100%;
+	margin-top: var(--service-gap);
 }
 
 .squares p {
@@ -621,26 +674,72 @@ strong {
 }
 
 #services .service-card {
+	position: relative;
 	display: flex;
+	grid-column: span 3;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
+	gap: 0.6rem;
 	box-sizing: border-box;
 	width: auto;
 	min-width: 0;
-	min-height: 20vh;
 	margin: 0;
-	color: rgb(var(--color-white));
-	font: inherit;
+	padding: clamp(1rem, 2.2vh, 1.75rem) 1rem;
+	color: var(--white);
 	text-align: center;
-	cursor: pointer;
 	transition: background 0.15s, transform 0.15s;
 }
 
+#services .service-card svg {
+	flex: none;
+	width: auto;
+	height: clamp(2.5rem, 6vh, 4rem);
+	margin: 0;
+	padding: 0;
+}
+
+#services h3 {
+	margin: 0;
+	font-size: clamp(1rem, 1.1vw, 1.25rem);
+	line-height: 1.45;
+}
+
+.service-card button {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.service-card button::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 0.5vw;
+}
+
 #services .service-card p {
-	margin-top: 1rem;
+	max-width: 26em;
 	font-size: 1em;
 	line-height: 1.5;
+}
+
+#services .service-compact {
+	grid-column: span 2;
+	flex-direction: row;
+	padding: 0.9rem 0.6rem;
+	gap: 0.25rem;
+}
+
+#services .service-compact h3 {
+	font-size: clamp(0.875rem, 0.95vw, 1rem);
+}
+
+#services .service-compact svg {
+	height: clamp(1.75rem, 3.6vh, 2.5rem);
 }
 
 @media (hover: hover) {
@@ -653,14 +752,65 @@ strong {
 		fill: rgb(var(--color-dark));
 	}
 
+	#services .service-card:hover,
 	#services .service-card:hover p {
 		color: rgb(var(--color-dark));
 	}
 }
 
-#services .service-card:focus-visible {
-	outline: 2px solid rgb(var(--color-white));
+.service-card button:focus-visible {
+	outline: none;
+}
+
+.service-card button:focus-visible::after {
+	outline: 2px solid var(--white);
 	outline-offset: 3px;
+}
+
+.service-artistry,
+.service-collaboration {
+	width: 100%;
+	margin-top: calc(1.5 * var(--service-gap));
+}
+
+.service-artistry {
+	color: var(--white);
+	opacity: 0.5;
+}
+
+.service-collaboration {
+	display: flow-root;
+	color: var(--gray);
+}
+
+#services :is(.service-artistry, .service-collaboration) p {
+	color: inherit;
+	background: none;
+	font-size: 1em;
+	line-height: 1.5;
+}
+
+#services p + p {
+	margin-top: 0.4em;
+}
+
+#services .service-collaboration h3 {
+	float: left;
+	margin: 0 1rem 0 0;
+	font-size: 0.9rem;
+	text-align: center;
+}
+
+.service-collaboration svg {
+	display: block;
+	width: auto;
+	height: 1.65rem;
+	margin: 0 auto 0.2rem;
+	fill: currentColor;
+}
+
+.service-collaboration p {
+	text-align: justify;
 }
 
 .service-dialog {
@@ -668,12 +818,11 @@ strong {
 	inset: 0;
 	box-sizing: border-box;
 	width: 62vw;
-	height: 62vh;
+	min-height: 62vh;
 	max-width: none;
-	max-height: none;
+	max-height: 85vh;
 	margin: auto;
-	padding: 4rem 5vw 3rem;
-	overflow-y: auto;
+	padding: 4rem 0 1rem;
 	border: 3px solid transparent;
 	border-radius: 0.5vw;
 	background: linear-gradient(rgb(var(--color-surface)), rgb(var(--color-surface))) padding-box, var(--limeGradient) border-box;
@@ -684,6 +833,30 @@ strong {
 .service-dialog[open] {
 	display: flex;
 	flex-direction: column;
+}
+
+.service-dialog-secondary {
+	border-color: var(--white);
+	background: rgb(var(--color-surface));
+}
+
+.service-dialog .language-switch {
+	position: absolute;
+	top: 1rem;
+	left: 1rem;
+	transform: none;
+	flex-direction: row;
+}
+
+.service-dialog-body {
+	padding: 0 4vw;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.service-dialog-body:focus-visible {
+	outline: 1px solid var(--gray);
+	outline-offset: -2px;
 }
 
 .service-dialog::backdrop {
@@ -718,14 +891,16 @@ strong {
 
 .service-dialog-icon {
 	display: block;
-	width: 4rem;
-	height: 4rem;
-	margin: 0 auto 1rem;
+	width: auto;
+	height: clamp(2.25rem, 5vh, 3.5rem);
+	margin: 0 auto 0.5rem;
 	fill: rgb(var(--color-main));
 }
 
 .service-dialog h2 {
 	margin: 0.5rem 0;
+	padding: 0;
+	font-size: clamp(1.3rem, 2vw, 1.75rem);
 }
 
 .service-dialog-subtitle {
@@ -747,14 +922,16 @@ strong {
 }
 
 .service-dialog p {
-	margin: 1rem 0;
-	color: rgb(var(--color-gray));
+	margin: 0.75rem 0;
+	padding: 0;
+	line-height: 1.55;
+	color: var(--gray);
 	background-image: none;
 }
 
 .service-dialog ul {
-	margin: auto 0 0;
-	padding: 0 0 2em;
+	margin: 1.5rem 0 0;
+	padding: 0;
 	list-style: none;
 }
 
@@ -766,6 +943,10 @@ strong {
 	line-height: 1.8em;
 	font-style: italic;
 	margin: 2.1em 0;
+}
+
+.service-dialog li {
+	margin: 0.5em 0;
 }
 
 .service-dialog li::before {
@@ -1620,18 +1801,8 @@ footer {
 		width: 90vw;
 	}
 
-	#services .squares {
-		width: 100%;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0.75rem;
-		margin-top: 1.5rem;
-	}
-
-	#services .servSq {
-		box-sizing: border-box;
-		width: auto;
-		min-width: 0;
-		margin: 0;
+	#services .service-compact {
+		grid-column: 1 / -1;
 	}
 
 	.servSq svg {
@@ -1685,10 +1856,22 @@ footer {
 	}
 
 	.service-dialog {
-		top: auto;
-		bottom: calc(0.5vh + 1em);
 		width: 90vw;
-		margin: 0 auto;
+		max-height: 88vh;
+		max-height: 88dvh;
+	}
+
+	.service-dialog .testimonial-arrow {
+		position: absolute;
+		top: 2rem;
+	}
+
+	.service-dialog .service-dialog-previous {
+		left: calc(50% - 2rem);
+	}
+
+	.service-dialog .service-dialog-next {
+		right: calc(50% - 4rem);
 	}
 
 	header .logo svg {
@@ -1712,12 +1895,16 @@ footer {
 		width: 100%;
 	}
 
-	#services .squares {
-		grid-template-columns: minmax(0, 1fr);
+	#services .service-card {
+		grid-column: 1 / -1;
 	}
 
-	#services .servSq {
-		width: 100%;
+	#services .service-compact h3 {
+		font-size: 1rem;
+	}
+
+	#services :is(.service-artistry, .service-collaboration) p {
+		font-size: 1.1em;
 	}
 
 	.publicTrack {
