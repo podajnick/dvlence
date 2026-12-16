@@ -593,7 +593,6 @@ strong {
 #about p {
 	margin: 0.45em 0;
 	padding: 0;
-	line-height: 1.55;
 }
 
 .about-images {
@@ -810,11 +809,15 @@ strong {
 	color: rgba(var(--color-white), 0.8);
 }
 
+#about p,
+#services :is(.service-artistry, .service-collaboration) p {
+	font-size: 1em;
+	line-height: 1.5;
+}
+
 #services :is(.service-artistry, .service-collaboration) p {
 	color: inherit;
 	background: none;
-	font-size: 1em;
-	line-height: 1.5;
 	text-align: justify;
 }
 
@@ -1936,6 +1939,7 @@ footer {
 		font-size: 1rem;
 	}
 
+	#about p,
 	#services :is(.service-artistry, .service-collaboration) p {
 		font-size: 1.1em;
 	}
