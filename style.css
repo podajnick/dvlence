@@ -558,7 +558,8 @@ strong {
 	fill: currentColor;
 }
 
-.beats-button svg {
+.beats-button svg,
+#contact-form .cta svg {
 	transform: rotate(-90deg);
 }
 
@@ -644,6 +645,7 @@ strong {
 
 #about,
 #services,
+#contact,
 .service-dialog {
 	--white: rgb(var(--color-white));
 	--gray: rgb(var(--color-gray));
@@ -1564,50 +1566,110 @@ html[data-layout-probe="fullscreen"] .faq-list {
 
 /* Contact */
 
-#contact { 
-	position: relative;
+#contact {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-content: start;
+	align-items: center;
+	gap: var(--card-gap);
 	width: 62vw;
 	margin: 0 auto;
 	text-align: center;
-}
-
-html:not([data-scroll-mode="fullscreen"]):not([data-layout-probe="fullscreen"]) #contact {
-	display: flex;
-	flex-direction: column;
-}
-
-html:not([data-scroll-mode="fullscreen"]):not([data-layout-probe="fullscreen"]) #contact-email {
-	overflow-wrap: anywhere;
-}
-
-html:not([data-scroll-mode="fullscreen"]):not([data-layout-probe="fullscreen"]) .contact-actions {
-	flex-wrap: wrap;
-}
-
-html:not([data-scroll-mode="fullscreen"]):not([data-layout-probe="fullscreen"]) .contact-actions .formBtn {
-	min-width: max-content;
-	min-height: 2.75rem;
 }
 
 html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #contact {
 	padding: 12vh 0 6vh;
 }
 
-html[data-scroll-mode="fullscreen"] #contact .contact-details,
-html[data-layout-probe="fullscreen"] #contact .contact-details {
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	transform: translate(-50%, -50%);
+#contact-heading {
+	grid-column: 1 / -1;
 }
 
-#contact #contact-email {
-	font-size: 1.5em;
+#contact-form {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--card-gap);
+	color: var(--white);
+}
+
+.contact-field {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.3rem;
+	text-align: left;
+	font: 500 1rem/1.35 "Montserrat", sans-serif;
+}
+
+#contact-form input,
+#contact-form textarea {
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+	padding: 0.6em 0.8em;
+	border: 1px solid rgba(var(--color-white), 0.08);
+	border-radius: var(--card-radius);
+	background: rgba(var(--color-white), 0.08);
+	color: var(--white);
+	font: 400 max(1rem, 16px)/1.4 "Montserrat", sans-serif;
+}
+
+#contact-form textarea {
+	min-height: 6rem;
+	resize: vertical;
+}
+
+#contact-form :is(input, textarea):hover {
+	border-color: rgba(var(--color-white), 0.4);
+}
+
+#contact-form [aria-invalid="true"] {
+	border-color: #ff9999;
+}
+
+#contact-form :is(input, textarea):focus {
+	outline: 2px solid rgb(var(--color-main));
+	outline-offset: 1px;
+}
+
+#contact-form .cta {
+	justify-self: center;
+	margin: 0;
+}
+
+#contact-form .cta:disabled {
+	background: rgba(var(--color-white), 0.08);
+	color: var(--white);
+	cursor: wait;
+}
+
+#contact-status,
+.contact-error {
+	font: 500 max(0.875rem, 13px)/1.4 "Montserrat", sans-serif;
+}
+
+#contact-status:empty,
+.contact-error:empty {
+	display: none;
+}
+
+.contact-error,
+#contact-status[data-state="failed"] {
+	color: #ff9999;
+}
+
+#contact-status[data-state="sent"] {
+	color: rgb(var(--color-main));
+}
+
+#contact-email {
+	font-size: clamp(1.1rem, 1.65vw, 1.5rem);
+	overflow-wrap: anywhere;
 	padding-bottom: 0.5em;
 }
 
 .contact-actions {
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: center;
 	gap: 1em;
 }
@@ -1616,9 +1678,21 @@ html[data-layout-probe="fullscreen"] #contact .contact-details {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+	min-width: max-content;
+	min-height: 2.75rem;
 }
 
-input, textarea { 
+@media (max-width: 1000px) {
+	#contact {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.contact-details {
+		margin-top: var(--card-gap);
+	}
+}
+
+input {
 	margin: .8em auto;
 	font-family: inherit; 
 	text-transform: inherit; 
@@ -1629,11 +1703,6 @@ input, textarea {
 	padding: .4em;
 	color: rgb(var(--color-white));
 	border: 1px solid rgb(var(--color-gray));
-}
-
-textarea {
-	min-height: 20vh;
-	resize: none;
 }
 
 .formBtn { 
@@ -1959,15 +2028,10 @@ footer {
 		width: 100%;
 	}
 
-	input,
-	textarea {
+	input {
 		box-sizing: border-box;
 		width: 100%;
 		font-size: 1rem;
-	}
-
-	textarea {
-		min-height: 15rem;
 	}
 }
 

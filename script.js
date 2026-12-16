@@ -85,7 +85,18 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
             collapseAnswer: "Zwiń odpowiedź",
             showTestimonial: "Pokaż opinię ",
             emailCopied: "Skopiowano adres email: ",
-            copyFailed: "Nie udało się skopiować adresu e-mail."
+            copyFailed: "Nie udało się skopiować adresu e-mail.",
+            contact: {
+                required: "Wypełnij to pole.",
+                email: "Wpisz poprawny adres e-mail.",
+                limit: "Maksymalna liczba znaków: ",
+                singleLine: "Wpisz tekst w jednej linii bez znaków sterujących.",
+                unavailable: "Wysyłka przez formularz jest tymczasowo niedostępna. Napisz do mnie bezpośrednio przez e-mail.",
+                verify: "Poczekaj na zakończenie weryfikacji lub wykonaj wyświetlone zadanie.",
+                sending: "Wysyłanie wiadomości…",
+                sent: "Wiadomość została wysłana. Dziękuję!",
+                failed: "Nie udało się wysłać wiadomości. Spróbuj ponownie lub skontaktuj się ze mną bezpośrednio przez e-mail."
+            }
         },
         en: {
             pageTitle: "dvlence | Music Production, Mix & Mastering",
@@ -98,10 +109,22 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
             collapseAnswer: "Collapse answer",
             showTestimonial: "Show testimonial ",
             emailCopied: "Email address copied: ",
-            copyFailed: "Failed to copy email address."
+            copyFailed: "Failed to copy email address.",
+            contact: {
+                required: "Please fill in this field.",
+                email: "Enter a valid email address.",
+                limit: "Maximum number of characters: ",
+                singleLine: "Use a single line without control characters.",
+                unavailable: "The contact form is temporarily unavailable. Please email me directly.",
+                verify: "Wait for verification to finish or complete the challenge shown.",
+                sending: "Sending message…",
+                sent: "Your message has been sent. Thank you!",
+                failed: "Your message could not be sent. Please try again or contact me directly by email."
+            }
         }
     };
     let activeLanguage = "pl";
+    let updateContactLanguage;
 
     const updateNavigationLabel = function() {
         if (!naviToggle) return;
@@ -142,6 +165,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
         });
 
         root.setAttribute("lang", language);
+        if (updateContactLanguage) updateContactLanguage();
         document.title = translations[language].pageTitle;
         metaDescription.content = translations[language].pageDescription;
 
@@ -440,6 +464,156 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
             }
             showCopyMessage(copied);
         });
+    };
+
+    const initializeContactForm = function() {
+        const form = document.getElementById("contact-form");
+        if (!form) return;
+
+        const fields = Array.from(form.querySelectorAll("[required]"));
+        const submit = form.querySelector('button[type="submit"]');
+        const status = document.getElementById("contact-status");
+        const challenge = document.getElementById("contact-turnstile");
+        const sitekey = (form.dataset.turnstileSitekey || "").trim();
+        const enabled = sitekey && window.location.origin === "https://dvlencemusic.com";
+        let widgetId;
+        let sending = false;
+
+        const showStatus = function(state) {
+            status.dataset.state = state;
+            status.textContent = state ? translations[activeLanguage].contact[state] : "";
+        };
+
+        const validate = function(field) {
+            const labels = translations[activeLanguage].contact;
+            const value = field.value;
+            let error = "";
+            if (field.validity.valueMissing || !value.trim()) {
+                error = labels.required;
+            } else if (field.validity.tooLong || value.length > field.maxLength) {
+                error = labels.limit + field.maxLength;
+            } else if (field.type === "email" && (field.validity.typeMismatch ||
+                !/^[^@\s]{1,64}@[^@\s]+\.[^@\s]+$/.test(value) || /^\.|\.@|\.\./.test(value))) {
+                error = labels.email;
+            } else if (field.tagName === "INPUT" && /[\x00-\x1f\x7f-\x9f\u2028\u2029]/.test(value)) {
+                error = labels.singleLine;
+            }
+            field.setAttribute("aria-invalid", String(Boolean(error)));
+            document.getElementById(field.id + "-error").textContent = error;
+            return !error;
+        };
+
+        const renderChallenge = function() {
+            if (widgetId !== undefined) {
+                window.turnstile.remove(widgetId);
+                widgetId = undefined;
+            }
+            challenge.hidden = false;
+            widgetId = window.turnstile.render(challenge, {
+                sitekey: sitekey,
+                action: "contact",
+                language: activeLanguage,
+                size: form.clientWidth < 300 ? "compact" : "flexible",
+                theme: "dark",
+                callback: function() {
+                    if (status.dataset.state === "verify") showStatus("");
+                },
+                "error-callback": function() {
+                    if (!sending) showStatus("failed");
+                }
+            });
+        };
+
+        updateContactLanguage = function() {
+            showStatus(status.dataset.state);
+            fields.forEach(function(field) {
+                if (field.getAttribute("aria-invalid") === "true") validate(field);
+            });
+            if (widgetId !== undefined) renderChallenge();
+        };
+
+        fields.forEach(function(field) {
+            field.addEventListener("input", function() {
+                if (field.getAttribute("aria-invalid") === "true") validate(field);
+                if (status.dataset.state === "sent") showStatus("");
+            });
+        });
+
+        // Keep wheel input inside a long message while it can scroll.
+        form.elements.message.addEventListener("wheel", function(event) {
+            const area = event.currentTarget;
+            if ((event.deltaY < 0 && area.scrollTop > 0) ||
+                (event.deltaY > 0 && area.scrollTop + area.clientHeight < area.scrollHeight - 1)) {
+                event.stopPropagation();
+            }
+        }, { passive: true });
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+            if (sending) return;
+
+            const invalid = fields.filter(function(field) { return !validate(field); });
+            if (invalid.length) {
+                invalid[0].focus();
+                return;
+            }
+            if (!enabled) {
+                showStatus("unavailable");
+                return;
+            }
+            const token = widgetId !== undefined && window.turnstile.getResponse(widgetId);
+            if (!token) {
+                showStatus("verify");
+                return;
+            }
+
+            const payload = { token: token };
+            fields.forEach(function(field) {
+                payload[field.name] = field.value;
+                field.readOnly = true;
+            });
+            sending = true;
+            submit.disabled = true;
+            showStatus("sending");
+            const controller = new AbortController();
+            const timeout = window.setTimeout(function() { controller.abort(); }, 15000);
+            try {
+                const response = await fetch("/api/contact", {
+                    method: "POST",
+                    mode: "same-origin",
+                    redirect: "error",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload),
+                    signal: controller.signal
+                });
+                if (!response.ok || !/^application\/json\s*(;|$)/i.test(response.headers.get("Content-Type") || "") ||
+                    (await response.json()).accepted !== true) {
+                    throw new Error("Missing delivery confirmation.");
+                }
+                form.reset();
+                showStatus("sent");
+            } catch {
+                showStatus("failed");
+            } finally {
+                window.clearTimeout(timeout);
+                fields.forEach(function(field) { field.readOnly = false; });
+                submit.disabled = false;
+                sending = false;
+                window.turnstile.reset(widgetId);
+            }
+        });
+
+        // Use the browser's constraints with inline errors in the page language.
+        form.noValidate = true;
+        submit.disabled = false;
+        showStatus(enabled ? "" : "unavailable");
+        if (!enabled) return;
+
+        const script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        script.onload = function() { window.turnstile.ready(renderChallenge); };
+        script.onerror = function() { showStatus("failed"); };
+        document.head.appendChild(script);
     };
 
     const initializeFooterYear = function() {
@@ -1708,6 +1882,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
     updateActiveNavigation(sections[0]);
     initializeSectionVisibility();
     initializeContact();
+    initializeContactForm();
     initializeNavigation(closeServiceDialog);
     initializeMobileMenu();
     initializeAudioPlayers();

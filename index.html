@@ -600,6 +600,47 @@
                     <span data-content-lang="en">Keep in&nbsp;touch!</span>
                     <span data-content-lang="pl">Zostańmy w&nbsp;kontakcie!</span>
                 </h2>
+                <form id="contact-form" method="post" action="/api/contact" data-turnstile-sitekey="">
+                    <div class="contact-field">
+                        <label for="contact-name">
+                            <span data-content-lang="pl">Imię</span>
+                            <span data-content-lang="en">Name</span>
+                        </label>
+                        <input type="text" id="contact-name" name="name" autocomplete="name" maxlength="100" required aria-describedby="contact-name-error">
+                        <span class="contact-error" id="contact-name-error"></span>
+                    </div>
+                    <div class="contact-field">
+                        <label for="contact-reply-email">
+                            <span data-content-lang="pl">Adres e-mail</span>
+                            <span data-content-lang="en">Email address</span>
+                        </label>
+                        <input type="email" id="contact-reply-email" name="email" autocomplete="email" maxlength="254" required aria-describedby="contact-reply-email-error">
+                        <span class="contact-error" id="contact-reply-email-error"></span>
+                    </div>
+                    <div class="contact-field">
+                        <label for="contact-subject">
+                            <span data-content-lang="pl">Temat</span>
+                            <span data-content-lang="en">Subject</span>
+                        </label>
+                        <input type="text" id="contact-subject" name="subject" autocomplete="off" maxlength="200" required aria-describedby="contact-subject-error">
+                        <span class="contact-error" id="contact-subject-error"></span>
+                    </div>
+                    <div class="contact-field">
+                        <label for="contact-message">
+                            <span data-content-lang="pl">Treść wiadomości</span>
+                            <span data-content-lang="en">Message</span>
+                        </label>
+                        <textarea rows="4" id="contact-message" name="message" autocomplete="off" maxlength="5000" required aria-describedby="contact-message-error"></textarea>
+                        <span class="contact-error" id="contact-message-error"></span>
+                    </div>
+                    <div id="contact-turnstile" hidden></div>
+                    <button class="cta" type="submit" disabled aria-describedby="contact-status">
+                        <span data-content-lang="pl">Wyślij wiadomość</span>
+                        <span data-content-lang="en">Send message</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#faq-arrow"></use></svg>
+                    </button>
+                    <div id="contact-status" role="status" aria-live="polite" aria-atomic="true"></div>
+                </form>
                 <div class="contact-details">
                     <p id="contact-email">dvlencemusic@gmail.com</p>
                     <div class="contact-actions">
