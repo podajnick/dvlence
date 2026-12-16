@@ -1,5 +1,7 @@
 /* Theme */
 :root {
+	--card-gap: clamp(0.75rem, 1.6vh, 1.25rem);
+	--card-radius: 0.5vw;
 	--color-dark: 8, 9, 10;
 	--color-white: 241, 242, 237;
 	--color-gray: 133, 138, 135;
@@ -597,7 +599,7 @@ strong {
 .about-images {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 1vh;
+	gap: var(--card-gap);
 	width: 62vw;
 	margin: 1vh 0;
 }
@@ -605,6 +607,7 @@ strong {
 .about-image-frame {
 	position: relative;
 	overflow: hidden;
+	border-radius: var(--card-radius);
 	min-width: 0;
 	min-height: 0;
 	aspect-ratio: 5 / 4;
@@ -647,10 +650,6 @@ strong {
 	--gray: rgb(var(--color-gray));
 }
 
-#services {
-	--service-gap: clamp(0.75rem, 1.6vh, 1.25rem);
-}
-
 #services > h2 {
 	margin: 0.5em 0 0;
 	padding: 0;
@@ -668,9 +667,9 @@ strong {
 #services .squares {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: var(--service-gap);
+	gap: var(--card-gap);
 	width: 100%;
-	margin-top: var(--service-gap);
+	margin-top: var(--card-gap);
 }
 
 #services .services-main {
@@ -689,7 +688,7 @@ strong {
 	margin: 0.05vw;
 	width: calc(62vw / 3);
 	background: rgba(var(--color-white), 0.01);
-	border-radius: 0.5vw;
+	border-radius: var(--card-radius);
 }
 
 .servSq svg {
@@ -748,7 +747,7 @@ strong {
 	content: "";
 	position: absolute;
 	inset: -3px;
-	border-radius: 0.5vw;
+	border-radius: var(--card-radius);
 }
 
 #services .service-card p {
@@ -800,7 +799,7 @@ strong {
 .service-artistry,
 .service-collaboration {
 	width: 100%;
-	margin-top: calc(1.5 * var(--service-gap));
+	margin-top: calc(1.5 * var(--card-gap));
 }
 
 .service-artistry {
