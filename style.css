@@ -808,7 +808,6 @@ strong {
 }
 
 .service-collaboration {
-	display: flow-root;
 	color: rgba(var(--color-white), 0.8);
 }
 
@@ -826,10 +825,10 @@ strong {
 }
 
 #services .service-collaboration h3 {
-	float: left;
 	display: flex;
 	align-items: center;
-	margin: 0 1rem 0 0;
+	justify-content: center;
+	margin-bottom: 0.5rem;
 	font-size: 0.9rem;
 }
 
@@ -843,8 +842,7 @@ strong {
 	margin-top: 0.6em;
 }
 
-#services .service-collaboration p + p {
-	clear: left;
+#services .service-collaboration p {
 	text-align: center;
 }
 
