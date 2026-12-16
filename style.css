@@ -612,7 +612,7 @@ strong {
 	min-height: 0;
 	aspect-ratio: 5 / 4;
 	box-sizing: border-box;
-	opacity: 0.4;
+	opacity: 0.2;
 	transition: opacity 0.3s ease;
 }
 
@@ -753,7 +753,7 @@ strong {
 
 #services .service-card p {
 	max-width: 26em;
-	font-size: 1em;
+	font-size: 0.8em;
 	line-height: 1.5;
 }
 
