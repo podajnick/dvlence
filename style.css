@@ -582,11 +582,11 @@ strong {
 /* About */
 
 .about-description {
-	color: var(--white);
+	color: var(--gray);
 }
 
 #about .about-images + p {
-	text-align: justify;
+	text-align: center;
 	background: none;
 }
 
