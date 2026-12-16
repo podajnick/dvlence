@@ -6,7 +6,7 @@
 	--color-surface: 25, 28, 29;
 	--color-main: 233, 255, 0;
 	--color-gradient: 217, 255, 0;
-	--limeGradient: linear-gradient(90deg, rgb(var(--color-main)) 0%, rgb(var(--color-gradient)) 100%);
+	--limeGradient: linear-gradient(to bottom, rgb(var(--color-main)) 0%, rgb(var(--color-gradient)) 100%);
 }
 
 .visually-hidden {
@@ -241,7 +241,7 @@ header {
 	padding: 1vw;
 }
 
-#gradient-horizontal {
+#gradient-vertical {
   --color-stop-1: rgb(var(--color-main));
   --color-stop-3: rgb(var(--color-gradient));
 }
@@ -253,7 +253,7 @@ header svg {
 
 header svg .dv,
 #dv2 {
-	fill: url(#gradient-horizontal) rgb(var(--color-main));
+	fill: url(#gradient-vertical) rgb(var(--color-main));
 }
 
 .navi {
@@ -521,9 +521,11 @@ strong {
 	font-weight: 600;
 }
 
-.services-link,
-.beats-button {
-	display: inline-block;
+.cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6em;
 	margin-top: 0.75rem;
 	padding: 0.75em 1.25em;
 	border: 1px solid currentColor;
@@ -533,17 +535,25 @@ strong {
 	font: inherit;
 	text-align: center;
 	text-decoration: none;
+	cursor: pointer;
+	transition: color 0.15s, background 0.15s, border-color 0.15s;
 }
 
-.services-link:hover,
-.services-link:focus-visible {
+.cta:hover,
+.cta:focus-visible {
 	background: var(--limeGradient);
 	border-color: transparent;
 	color: rgb(var(--color-dark));
 }
 
-.beats-button:disabled {
-	color: rgb(var(--color-gray));
+.cta svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.beats-button svg {
+	transform: rotate(-90deg);
 }
 
 .hero-heading {
@@ -553,7 +563,7 @@ strong {
 	font: inherit;
 }
 
-#home svg {
+.hero-heading svg {
 	display: block;
 	width: 100%;
 	height: auto;
@@ -564,6 +574,10 @@ strong {
 }
 
 /* About */
+
+.about-description {
+	color: var(--white);
+}
 
 #about p {
 	margin: 0.45em 0;
@@ -617,6 +631,7 @@ strong {
 
 /* Services */
 
+#about,
 #services,
 .service-dialog {
 	--white: rgb(var(--color-white));
@@ -643,10 +658,19 @@ strong {
 
 #services .squares {
 	display: grid;
-	grid-template-columns: repeat(6, minmax(0, 1fr));
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: var(--service-gap);
 	width: 100%;
 	margin-top: var(--service-gap);
+}
+
+#services .services-main {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	width: clamp(62%, 34rem, 100%);
+}
+
+.services-main .service-card {
+	background: rgba(var(--color-main), 0.01);
 }
 
 .squares p {
@@ -676,7 +700,6 @@ strong {
 #services .service-card {
 	position: relative;
 	display: flex;
-	grid-column: span 3;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
@@ -728,7 +751,6 @@ strong {
 }
 
 #services .service-compact {
-	grid-column: span 2;
 	flex-direction: row;
 	padding: 0.9rem 0.6rem;
 	gap: 0.25rem;
@@ -774,13 +796,12 @@ strong {
 }
 
 .service-artistry {
-	color: var(--white);
-	opacity: 0.5;
+	color: var(--gray);
 }
 
 .service-collaboration {
 	display: flow-root;
-	color: var(--gray);
+	color: rgba(var(--color-white), 0.65);
 }
 
 #services :is(.service-artistry, .service-collaboration) p {
@@ -788,29 +809,30 @@ strong {
 	background: none;
 	font-size: 1em;
 	line-height: 1.5;
+	text-align: justify;
 }
 
-#services p + p {
-	margin-top: 0.4em;
+.service-artistry p,
+.service-dialog-content p {
+	text-indent: 2em;
 }
 
 #services .service-collaboration h3 {
 	float: left;
+	display: flex;
+	align-items: center;
 	margin: 0 1rem 0 0;
 	font-size: 0.9rem;
-	text-align: center;
 }
 
 .service-collaboration svg {
-	display: block;
 	width: auto;
 	height: 1.65rem;
-	margin: 0 auto 0.2rem;
 	fill: currentColor;
 }
 
-.service-collaboration p {
-	text-align: justify;
+.collaboration-invite {
+	color: rgb(var(--color-main));
 }
 
 .service-dialog {
@@ -838,14 +860,6 @@ strong {
 .service-dialog-secondary {
 	border-color: var(--white);
 	background: rgb(var(--color-surface));
-}
-
-.service-dialog .language-switch {
-	position: absolute;
-	top: 1rem;
-	left: 1rem;
-	transform: none;
-	flex-direction: row;
 }
 
 .service-dialog-body {
@@ -921,7 +935,8 @@ strong {
 	}
 }
 
-.service-dialog p {
+.service-dialog-content p {
+	text-align: justify;
 	margin: 0.75rem 0;
 	padding: 0;
 	line-height: 1.55;
@@ -1379,7 +1394,7 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #test
 }
 
 .testimonial-arrow:focus-visible svg {
-	fill: url(#gradient-horizontal) rgb(var(--color-main));
+	fill: url(#gradient-vertical) rgb(var(--color-main));
 }
 
 .testimonial-arrow svg {
@@ -1693,7 +1708,7 @@ footer {
 
 	.testimonial-arrow:hover svg,
 	.topButton svg:hover {
-		fill: url(#gradient-horizontal) rgb(var(--color-main));
+		fill: url(#gradient-vertical) rgb(var(--color-main));
 	}
 }
 
@@ -1801,8 +1816,12 @@ footer {
 		width: 90vw;
 	}
 
-	#services .service-compact {
-		grid-column: 1 / -1;
+	#services .squares:not(.services-main) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	#services .services-main {
+		width: 100%;
 	}
 
 	.servSq svg {
@@ -1895,8 +1914,8 @@ footer {
 		width: 100%;
 	}
 
-	#services .service-card {
-		grid-column: 1 / -1;
+	#services .services-main {
+		grid-template-columns: minmax(0, 1fr);
 	}
 
 	#services .service-compact h3 {
