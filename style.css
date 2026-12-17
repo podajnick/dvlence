@@ -1,5 +1,9 @@
 /* Theme */
 :root {
+	--background-pixel-size: 5px;
+	--background-pixel-opacity: 0.2;
+	--background-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21.156 31.734'%3E%3Cpath transform='matrix(-1 0 0 1 21.156 0)' d='M0 0l15.867 22.402v26.426L0 26.426Z M0 -31.734l15.867 22.402v26.426L0 -5.308Z'/%3E%3C/svg%3E")
+		left bottom / calc(4 * var(--background-pixel-size) / 3) auto repeat;
 	--card-gap: clamp(0.75rem, 1.6vh, 1.25rem);
 	--card-radius: 0.5vw;
 	--color-dark: 8, 9, 10;
@@ -59,7 +63,7 @@ html::before {
     position: fixed;
     inset: 0;
     z-index: -1;
-    background-image: url("png/tlo_yel_up.jpg");
+    background-image: url("png/tlo_yel.png");
     background-size: cover;
     background-position: left bottom;
     background-repeat: no-repeat;
@@ -82,6 +86,16 @@ body {
 								rgba(var(--color-surface), 0.85) 0%,
 								rgba(var(--color-surface), 0.65) 50%,
 								rgba(var(--color-surface), 0.85) 100%);
+}
+
+.container::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background-color: rgba(var(--color-dark), var(--background-pixel-opacity));
+	mask: var(--background-texture);
 }
 
 .paski-layout {
