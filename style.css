@@ -609,6 +609,7 @@ strong {
 	margin-top: var(--space-xl);
 	color: var(--text-primary);
 	background: none;
+	letter-spacing: 0.28em;
 }
 
 .cta {
