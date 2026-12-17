@@ -1,5 +1,9 @@
 /* Theme */
 :root {
+	/* Typography */
+	--font-display: "Michroma", sans-serif;
+	--font-body: "Bai Jamjuree", sans-serif;
+
 	/* Base RGB colors and gradient */
 	--color-dark: 8, 9, 10;
 	--color-white: 241, 242, 237;
@@ -72,7 +76,7 @@ audio {
 /* Page background */
 html {
     color: var(--text-primary);
-	font-family: "Michroma", sans-serif;
+	font-family: var(--font-display);
 	font-weight: 400;
 	font-style: normal;
     margin: 0;
@@ -505,7 +509,7 @@ h2,
 
 p {
 	font-size: 1.1em;
-	font-family: "Montserrat", sans-serif;
+	font-family: var(--font-body);
 	font-weight: 400;
 	font-style: normal;
 	line-height: 1.75em;
@@ -960,7 +964,7 @@ strong {
 .service-dialog-subtitle {
 	padding: 0;
 	margin: 0.5rem 0 1rem;
-	font-family: "Montserrat", sans-serif;
+	font-family: var(--font-body);
 	font-size: 1.25rem;
 	font-weight: 600;
 }
@@ -1585,7 +1589,7 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #cont
 	grid-template-columns: minmax(0, 1fr);
 	gap: 0.3rem;
 	text-align: left;
-	font: 500 1rem/1.35 "Montserrat", sans-serif;
+	font: 500 1rem/1.35 var(--font-body);
 }
 
 #contact-form input,
@@ -1598,7 +1602,7 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #cont
 	border-radius: var(--card-radius);
 	background: var(--surface-subtle);
 	color: var(--text-primary);
-	font: 400 max(1rem, 16px)/1.4 "Montserrat", sans-serif;
+	font: 400 max(1rem, 16px)/1.4 var(--font-body);
 }
 
 #contact-form textarea {
@@ -1632,7 +1636,7 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #cont
 
 #contact-status,
 .contact-error {
-	font: 500 max(0.875rem, 13px)/1.4 "Montserrat", sans-serif;
+	font: 500 max(0.875rem, 13px)/1.4 var(--font-body);
 }
 
 #contact-status:empty,

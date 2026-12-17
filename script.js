@@ -1610,7 +1610,9 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
     const fontsLoaded = function() {
         if (!hasFontLoading || fontSet.status !== "loaded") return false;
         const fonts = Array.from(fontSet);
-        return ["Michroma", "Montserrat"].every(function(family) {
+        const styles = getComputedStyle(root);
+        return ["--font-display", "--font-body"].every(function(variable) {
+            const family = styles.getPropertyValue(variable).split(",")[0].trim().replace(/"/g, "");
             return fonts.some(function(font) {
                 return font.family === family && font.status === "loaded";
             });
