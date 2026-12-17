@@ -740,7 +740,11 @@ strong {
 
 @media (width > 1000px) {
 	.about-images {
-		margin-block: var(--space-lg);
+		margin-block: calc(var(--space-2xl) + var(--space-sm));
+	}
+
+	#about .cta {
+		margin-top: var(--space-2xl);
 	}
 
 	.about-image-frame {

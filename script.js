@@ -844,6 +844,14 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
             const time = formatTrackTime(audio.currentTime);
             if (currentTime.textContent !== time) currentTime.textContent = time;
         });
+        seek.addEventListener("keydown", function(event) {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+            if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            event.preventDefault();
+            if (!isValidDuration(audio.duration)) return;
+            const offset = event.key === "ArrowLeft" ? -10 : 10;
+            audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + offset));
+        });
         seek.addEventListener("input", function() {
             const durationSeconds = audio.duration;
             if (!isValidDuration(durationSeconds)) return;
