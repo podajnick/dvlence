@@ -1,11 +1,6 @@
 /* Theme */
 :root {
-	--background-pixel-size: 5px;
-	--background-pixel-opacity: 0.2;
-	--background-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21.156 31.734'%3E%3Cpath transform='matrix(-1 0 0 1 21.156 0)' d='M0 0l15.867 22.402v26.426L0 26.426Z M0 -31.734l15.867 22.402v26.426L0 -5.308Z'/%3E%3C/svg%3E")
-		left bottom / calc(4 * var(--background-pixel-size) / 3) auto repeat;
-	--card-gap: clamp(0.75rem, 1.6vh, 1.25rem);
-	--card-radius: 0.5vw;
+	/* Base RGB colors and gradient */
 	--color-dark: 8, 9, 10;
 	--color-white: 241, 242, 237;
 	--color-gray: 133, 138, 135;
@@ -13,6 +8,35 @@
 	--color-main: 233, 255, 0;
 	--color-gradient: 217, 255, 0;
 	--limeGradient: linear-gradient(to bottom, rgb(var(--color-main)) 0%, rgb(var(--color-gradient)) 100%);
+
+	/* Text and icons */
+	--text-primary: rgb(var(--color-white));
+	--text-muted: rgb(var(--color-gray));
+	--text-inverse: rgb(var(--color-dark));
+	--text-accent: rgb(var(--color-main));
+	--control-muted: rgba(var(--color-white), 0.2);
+	--field-error: #ff9999;
+
+	/* Surfaces and borders */
+	--surface-base: rgb(var(--color-surface));
+	--surface-subtle: rgba(var(--color-white), 0.08);
+	--border-subtle: rgba(var(--color-white), 0.08);
+	--border-panel: rgba(var(--color-white), 0.12);
+
+	/* Language flags */
+	--flag-white: #fff;
+	--flag-uk-red: #c8102e;
+	--flag-pl: linear-gradient(to bottom, var(--flag-white) 50%, #dc143c 50%);
+
+	/* Background texture */
+	--background-pixel-size: 5px;
+	--background-pixel-opacity: 0.2;
+	--background-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21.156 31.734'%3E%3Cpath transform='matrix(-1 0 0 1 21.156 0)' d='M0 0l15.867 22.402v26.426L0 26.426Z M0 -31.734l15.867 22.402v26.426L0 -5.308Z'/%3E%3C/svg%3E")
+		left bottom / calc(4 * var(--background-pixel-size) / 3) auto repeat;
+
+	/* Cards */
+	--card-gap: clamp(0.75rem, 1.6vh, 1.25rem);
+	--card-radius: 0.5vw;
 }
 
 .visually-hidden {
@@ -47,7 +71,7 @@ audio {
 
 /* Page background */
 html {
-    color: rgb(var(--color-white));
+    color: var(--text-primary);
 	font-family: "Michroma", sans-serif;
 	font-weight: 400;
 	font-style: normal;
@@ -161,7 +185,7 @@ body {
 	padding: 0;
 	border: 0;
 	background: none;
-	color: rgba(var(--color-white), 0.2);
+	color: var(--control-muted);
 	font: inherit;
 	line-height: 1;
 	cursor: pointer;
@@ -180,7 +204,7 @@ body {
 }
 
 .language-switch button[aria-label="Polski"]:focus-visible {
-	background: linear-gradient(to bottom, #fff 50%, #dc143c 50%);
+	background: var(--flag-pl);
 }
 
 .language-switch button[aria-label="English"]::after {
@@ -192,12 +216,12 @@ body {
 	width: 100%;
 	background-color: #012169;
 	background-image:
-		linear-gradient(to right, transparent 44%, #c8102e 44%, #c8102e 56%, transparent 56%),
-		linear-gradient(to bottom, transparent 40%, #c8102e 40%, #c8102e 60%, transparent 60%),
-		linear-gradient(to right, transparent 37%, #fff 37%, #fff 63%, transparent 63%),
-		linear-gradient(to bottom, transparent 32%, #fff 32%, #fff 68%, transparent 68%),
-		linear-gradient(30deg, transparent 38%, #fff 38%, #fff 44%, #c8102e 44%, #c8102e 56%, #fff 56%, #fff 62%, transparent 62%),
-		linear-gradient(-30deg, transparent 38%, #fff 38%, #fff 44%, #c8102e 44%, #c8102e 56%, #fff 56%, #fff 62%, transparent 62%);
+		linear-gradient(to right, transparent 44%, var(--flag-uk-red) 44%, var(--flag-uk-red) 56%, transparent 56%),
+		linear-gradient(to bottom, transparent 40%, var(--flag-uk-red) 40%, var(--flag-uk-red) 60%, transparent 60%),
+		linear-gradient(to right, transparent 37%, var(--flag-white) 37%, var(--flag-white) 63%, transparent 63%),
+		linear-gradient(to bottom, transparent 32%, var(--flag-white) 32%, var(--flag-white) 68%, transparent 68%),
+		linear-gradient(30deg, transparent 38%, var(--flag-white) 38%, var(--flag-white) 44%, var(--flag-uk-red) 44%, var(--flag-uk-red) 56%, var(--flag-white) 56%, var(--flag-white) 62%, transparent 62%),
+		linear-gradient(-30deg, transparent 38%, var(--flag-white) 38%, var(--flag-white) 44%, var(--flag-uk-red) 44%, var(--flag-uk-red) 56%, var(--flag-white) 56%, var(--flag-white) 62%, transparent 62%);
 	background-size: 100% 100%;
 	background-position: left center;
 	background-repeat: no-repeat;
@@ -217,7 +241,7 @@ body {
 	}
 
 	.language-switch button[aria-label="Polski"]:hover {
-		background: linear-gradient(to bottom, #fff 50%, #dc143c 50%);
+		background: var(--flag-pl);
 	}
 
 	.language-switch button[aria-label="English"]:hover::after {
@@ -229,7 +253,7 @@ body {
 .media svg {
 	width: 1.5em;
 	height: auto;
-	fill: rgba(var(--color-white), 0.2);
+	fill: var(--control-muted);
 
 	margin: 0.05em 0 0.05em 0.05em;
 	padding: 0.6em;
@@ -238,7 +262,7 @@ body {
 
 @media (hover: hover) {
 	.media svg:hover {
-		fill: rgb(var(--color-dark));
+		fill: var(--text-inverse);
 		background: var(--limeGradient);
 	}
 }
@@ -269,7 +293,7 @@ header svg {
 
 header svg .dv,
 #dv2 {
-	fill: url(#gradient-vertical) rgb(var(--color-main));
+	fill: url(#gradient-vertical) var(--text-accent);
 }
 
 .navi {
@@ -291,7 +315,7 @@ a:active {
 
 @media (hover: hover) {
 	header a:hover {
-		color: rgb(var(--color-dark));
+		color: var(--text-inverse);
 		cursor: pointer;
 	}
 
@@ -309,16 +333,6 @@ a:active {
 	text-align: center;
 	border-top: 1px solid transparent;
 	border-image: var(--limeGradient) 1;
-	color: rgb(var(--color-main));
-}
-
-@supports (-webkit-background-clip: text) or (background-clip: text) {
-	.brand-tagline {
-		color: transparent;
-		background-image: var(--limeGradient);
-		-webkit-background-clip: text;
-		background-clip: text;
-	}
 }
 
 .nav-label {
@@ -327,13 +341,13 @@ a:active {
 	font-weight: 200;
 	margin: 0.05em;
 	padding: 0.6em;
-	color: rgba(var(--color-white), 0.2);
+	color: var(--control-muted);
 	transition: color 0.1s, font-weight 0.1s, background 0.1s;
 }
 
 @media (hover: hover) {
 	.nav-label:hover {
-		color: rgb(var(--color-dark));
+		color: var(--text-inverse);
 		cursor: pointer;
 		font-weight: 600;
 		background: var(--limeGradient);
@@ -342,7 +356,7 @@ a:active {
 
 header .navi a.is-active,
 header .navi a.is-active .nav-label {
-	color: rgb(var(--color-main));
+	color: var(--text-accent);
 	cursor: default;
 }
 
@@ -353,7 +367,7 @@ header .navi a.is-active .nav-label {
 	}
 
 	header .navi a.is-current:not(.is-active) .nav-label:hover {
-		color: rgba(var(--color-white), 0.2);
+		color: var(--control-muted);
 		font-weight: 200;
 		background: none;
 		cursor: default;
@@ -486,7 +500,7 @@ h2,
 .hero-intro {
 	font-weight: 600;
 	font-size: 1.75em;
-	color: rgb(var(--color-white));
+	color: var(--text-primary);
 }
 
 p {
@@ -495,24 +509,25 @@ p {
 	font-weight: 400;
 	font-style: normal;
 	line-height: 1.75em;
-	color: rgb(var(--color-main));
+}
+
+/* Gradient text */
+.brand-tagline,
+p,
+.blueText,
+.service-dialog-subtitle,
+#work .servSq.is-playing .track-player-time,
+.testimonial-author {
+	color: var(--text-accent);
 }
 
 @supports (-webkit-background-clip: text) or (background-clip: text) {
-	p {
-		color: transparent;
-		background-image: var(--limeGradient);
-		-webkit-background-clip: text;
-		background-clip: text;
-	}
-}
-
-.blueText {
-	color: rgb(var(--color-main));
-}
-
-@supports (-webkit-background-clip: text) or (background-clip: text) {
-	.blueText {
+	.brand-tagline,
+	p,
+	.blueText,
+	.service-dialog-subtitle,
+	#work .servSq.is-playing .track-player-time,
+	.testimonial-author {
 		color: transparent;
 		background-image: var(--limeGradient);
 		-webkit-background-clip: text;
@@ -532,7 +547,7 @@ strong {
 
 #home .hero-description {
 	margin-top: 1.5em;
-	color: rgb(var(--color-white));
+	color: var(--text-primary);
 	background: none;
 	font-weight: 600;
 }
@@ -544,10 +559,10 @@ strong {
 	gap: 0.6em;
 	margin-top: 0.75rem;
 	padding: 0.75em 1.25em;
-	border: 1px solid rgba(var(--color-white), 0.08);
+	border: 1px solid var(--border-subtle);
 	border-radius: 0.5rem;
 	background: none;
-	color: rgb(var(--color-main));
+	color: var(--text-accent);
 	font: inherit;
 	text-align: center;
 	text-decoration: none;
@@ -556,14 +571,14 @@ strong {
 }
 
 .beats-button {
-	background: rgba(var(--color-white), 0.08);
+	background: var(--surface-subtle);
 }
 
 .cta:hover,
 .cta:focus-visible {
 	background: var(--limeGradient);
 	border-color: transparent;
-	color: rgb(var(--color-dark));
+	color: var(--text-inverse);
 }
 
 .cta svg {
@@ -591,13 +606,13 @@ strong {
 }
 
 #dv1 {
-	fill: rgb(var(--color-white));
+	fill: var(--text-primary);
 }
 
 /* About */
 
 .about-description {
-	color: var(--gray);
+	color: var(--text-muted);
 }
 
 #about .about-images + p {
@@ -657,14 +672,6 @@ strong {
 
 /* Services */
 
-#about,
-#services,
-#contact,
-.service-dialog {
-	--white: rgb(var(--color-white));
-	--gray: rgb(var(--color-gray));
-}
-
 #services > h2 {
 	margin: 0.5em 0 0;
 	padding: 0;
@@ -693,7 +700,7 @@ strong {
 }
 
 .squares p {
-	color: rgb(var(--color-gray));
+	color: var(--text-muted);
 	background-image: none;
 }
 
@@ -713,7 +720,7 @@ strong {
 	margin: 0 auto;
 	width: 4vw;
 	height: auto;
-	fill: rgb(var(--color-gray))
+	fill: var(--text-muted)
 }
 
 #services .service-card {
@@ -730,7 +737,7 @@ strong {
 	padding: clamp(1rem, 2.2vh, 1.75rem) 1rem;
 	background: rgba(var(--color-white), 0.05);
 	border: 1px solid rgba(var(--color-white), 0.1);
-	color: var(--white);
+	color: var(--text-primary);
 	text-align: center;
 	transition: background 0.15s, transform 0.15s;
 }
@@ -793,12 +800,12 @@ strong {
 	}
 
 	#services .service-card:hover svg {
-		fill: rgb(var(--color-dark));
+		fill: var(--text-inverse);
 	}
 
 	#services .service-card:hover,
 	#services .service-card:hover p {
-		color: rgb(var(--color-dark));
+		color: var(--text-inverse);
 	}
 }
 
@@ -807,7 +814,7 @@ strong {
 }
 
 .service-card button:focus-visible::after {
-	outline: 2px solid var(--white);
+	outline: 2px solid var(--text-primary);
 	outline-offset: 3px;
 }
 
@@ -818,7 +825,7 @@ strong {
 }
 
 .service-artistry {
-	color: var(--gray);
+	color: var(--text-muted);
 }
 
 .service-collaboration {
@@ -865,7 +872,7 @@ strong {
 }
 
 .collaboration-invite {
-	color: rgb(var(--color-main));
+	color: var(--text-accent);
 }
 
 .service-dialog {
@@ -880,8 +887,8 @@ strong {
 	padding: 4rem 0 1rem;
 	border: 3px solid transparent;
 	border-radius: 0.5vw;
-	background: linear-gradient(rgb(var(--color-surface)), rgb(var(--color-surface))) padding-box, var(--limeGradient) border-box;
-	color: rgb(var(--color-white));
+	background: linear-gradient(var(--surface-base), var(--surface-base)) padding-box, var(--limeGradient) border-box;
+	color: var(--text-primary);
 	text-align: center;
 }
 
@@ -891,8 +898,8 @@ strong {
 }
 
 .service-dialog-secondary {
-	border-color: var(--white);
-	background: rgb(var(--color-surface));
+	border-color: var(--text-primary);
+	background: var(--surface-base);
 }
 
 .service-dialog-body {
@@ -902,7 +909,7 @@ strong {
 }
 
 .service-dialog-body:focus-visible {
-	outline: 1px solid var(--gray);
+	outline: 1px solid var(--text-muted);
 	outline-offset: -2px;
 }
 
@@ -919,7 +926,7 @@ strong {
 	padding: 0.15em 0.35em;
 	border: 0;
 	background: transparent;
-	color: rgb(var(--color-white));
+	color: var(--text-primary);
 	font: 2rem/1 Arial, sans-serif;
 	cursor: pointer;
 	transition: transform 0.1s;
@@ -941,7 +948,7 @@ strong {
 	width: auto;
 	height: clamp(2.25rem, 5vh, 3.5rem);
 	margin: 0 auto 0.5rem;
-	fill: rgb(var(--color-main));
+	fill: var(--text-accent);
 }
 
 .service-dialog h2 {
@@ -953,19 +960,9 @@ strong {
 .service-dialog-subtitle {
 	padding: 0;
 	margin: 0.5rem 0 1rem;
-	color: rgb(var(--color-main));
 	font-family: "Montserrat", sans-serif;
 	font-size: 1.25rem;
 	font-weight: 600;
-}
-
-@supports (-webkit-background-clip: text) or (background-clip: text) {
-	.service-dialog-subtitle {
-		color: transparent;
-		background-image: var(--limeGradient);
-		-webkit-background-clip: text;
-		background-clip: text;
-	}
 }
 
 .service-dialog-content p {
@@ -973,7 +970,7 @@ strong {
 	margin: 0.75rem 0;
 	padding: 0;
 	line-height: 1.55;
-	color: var(--gray);
+	color: var(--text-muted);
 	background-image: none;
 }
 
@@ -1000,7 +997,7 @@ strong {
 .service-dialog li::before {
 	content: "*";
 	margin-right: 0.75em;
-	color: rgb(var(--color-main));
+	color: var(--text-accent);
 }
 
 /* Work */
@@ -1040,20 +1037,7 @@ strong {
 }
 
 #work .servSq.is-playing .track-player-dropdown-button svg {
-	fill: url("#player-lime-gradient") rgb(var(--color-main));
-}
-
-#work .servSq.is-playing .track-player-time {
-	color: rgb(var(--color-main));
-}
-
-@supports (-webkit-background-clip: text) or (background-clip: text) {
-	#work .servSq.is-playing .track-player-time {
-		color: transparent;
-		background-image: var(--limeGradient);
-		-webkit-background-clip: text;
-		background-clip: text;
-	}
+	fill: url("#player-lime-gradient") var(--text-accent);
 }
 
 #work .servSq.is-playing .track-player-seek {
@@ -1069,7 +1053,7 @@ strong {
 }
 
 #work .servSq.is-playing .servSq-play-icon {
-	fill: url("#player-lime-gradient") rgb(var(--color-main));
+	fill: url("#player-lime-gradient") var(--text-accent);
 	opacity: 1;
 }
 
@@ -1095,7 +1079,7 @@ strong {
 	height: 62%;
 	margin: 0;
 	padding: 0;
-	fill: rgb(var(--color-white));
+	fill: var(--text-primary);
 	opacity: 0.2;
 }
 
@@ -1127,7 +1111,7 @@ strong {
 	width: 45vw;
 	min-width: 0;
 	margin-left: auto;
-	color: rgb(var(--color-white));
+	color: var(--text-primary);
 	transition: color 0.1s;
 }
 
@@ -1227,7 +1211,7 @@ strong {
 	display: none;
 	align-items: center;
 	padding: 12px;
-	border: 1px solid rgba(var(--color-white), 0.12);
+	border: 1px solid var(--border-panel);
 	border-radius: 3px;
 	background: rgba(20, 20, 20, 0.95);
 }
@@ -1276,7 +1260,7 @@ strong {
 	}
 
 	#work .servSq:hover .track-player {
-		color: rgb(var(--color-dark));
+		color: var(--text-inverse);
 	}
 
 	#work .servSq:hover .track-player-dropdown-button svg {
@@ -1301,17 +1285,17 @@ strong {
 	}
 
 	#work .servSq:hover .servSq-play-icon {
-		fill: rgb(var(--color-white));
+		fill: var(--text-primary);
 		opacity: 1;
 	}
 
 	#work .servSq-play-icon:hover {
-		fill: rgb(var(--color-dark));
+		fill: var(--text-inverse);
 		cursor: pointer;
 	}
 
 	#work .servSq:hover p {
-		color: rgb(var(--color-dark));
+		color: var(--text-inverse);
 	}
 }
 
@@ -1371,7 +1355,7 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #test
 	padding: 1.5rem 1rem;
 	margin: 0;
 	border-radius: 0.75rem;
-	background: rgba(var(--color-white), 0.08);
+	background: var(--surface-subtle);
 	opacity: 0.45;
 	text-align: center;
 	transition: opacity 500ms ease;
@@ -1400,17 +1384,7 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #test
 	text-align: center;
 	flex: 0 0 auto;
 	margin: auto 0 0;
-	color: rgb(var(--color-main));
 	font-weight: 600;
-}
-
-@supports (-webkit-background-clip: text) or (background-clip: text) {
-	.testimonial-author {
-		color: transparent;
-		background-image: var(--limeGradient);
-		-webkit-background-clip: text;
-		background-clip: text;
-	}
 }
 
 .testimonial-arrow {
@@ -1427,14 +1401,14 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #test
 }
 
 .testimonial-arrow:focus-visible svg {
-	fill: url(#gradient-vertical) rgb(var(--color-main));
+	fill: url(#gradient-vertical) var(--text-accent);
 }
 
 .testimonial-arrow svg {
 	display: block;
 	width: 100%;
 	height: auto;
-	fill: rgba(var(--color-white), 0.2);
+	fill: var(--control-muted);
 	transform: rotate(var(--arrow-rotation));
 	transition: transform 0.1s, fill 0.1s;
 }
@@ -1513,7 +1487,7 @@ html[data-layout-probe="fullscreen"] .faq-list {
 .faq-item {
 	box-sizing: border-box;
 	min-width: 0;
-	border: 1px solid rgba(var(--color-white), 0.12);
+	border: 1px solid var(--border-panel);
 	background: rgba(var(--color-dark), 0.18);
 }
 
@@ -1524,7 +1498,7 @@ html[data-layout-probe="fullscreen"] .faq-list {
 	font-family: inherit;
 	font-size: 1em;
 	font-weight: 600;
-	color: rgb(var(--color-main));
+	color: var(--text-accent);
 }
 
 .faq-question button {
@@ -1558,7 +1532,7 @@ html[data-layout-probe="fullscreen"] .faq-list {
 
 .faq-item.is-open .faq-question svg {
 	transform: rotate(180deg);
-	fill: rgb(var(--color-main));
+	fill: var(--text-accent);
 }
 
 .faq-question button:focus-visible {
@@ -1572,7 +1546,7 @@ html[data-layout-probe="fullscreen"] .faq-list {
 	text-align: left;
 	font-size: 0.9em;
 	line-height: 1.55;
-	color: rgb(var(--color-white));
+	color: var(--text-primary);
 	background: none;
 	-webkit-background-clip: initial;
 	background-clip: initial;
@@ -1603,7 +1577,7 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #cont
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: var(--card-gap);
-	color: var(--white);
+	color: var(--text-primary);
 }
 
 .contact-field {
@@ -1620,10 +1594,10 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #cont
 	width: 100%;
 	margin: 0;
 	padding: 0.6em 0.8em;
-	border: 1px solid rgba(var(--color-white), 0.08);
+	border: 1px solid var(--border-subtle);
 	border-radius: var(--card-radius);
-	background: rgba(var(--color-white), 0.08);
-	color: var(--white);
+	background: var(--surface-subtle);
+	color: var(--text-primary);
 	font: 400 max(1rem, 16px)/1.4 "Montserrat", sans-serif;
 }
 
@@ -1637,7 +1611,7 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #cont
 }
 
 #contact-form [aria-invalid="true"] {
-	border-color: #ff9999;
+	border-color: var(--field-error);
 }
 
 #contact-form :is(input, textarea):focus {
@@ -1651,8 +1625,8 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #cont
 }
 
 #contact-form .cta:disabled {
-	background: rgba(var(--color-white), 0.08);
-	color: var(--white);
+	background: var(--surface-subtle);
+	color: var(--text-primary);
 	cursor: wait;
 }
 
@@ -1668,11 +1642,11 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #cont
 
 .contact-error,
 #contact-status[data-state="failed"] {
-	color: #ff9999;
+	color: var(--field-error);
 }
 
 #contact-status[data-state="sent"] {
-	color: rgb(var(--color-main));
+	color: var(--text-accent);
 }
 
 #contact-email {
@@ -1715,14 +1689,14 @@ input {
 	display: block; 
 	width: 90%; 
 	padding: .4em;
-	color: rgb(var(--color-white));
+	color: var(--text-primary);
 	border: 1px solid rgb(var(--color-gray));
 }
 
 .formBtn { 
 	width: 9vw;
 	background: none;
-	color: rgba(var(--color-white), 0.2);
+	color: var(--control-muted);
 	font-weight: 200;
 	font-size: 1.2em;
 	height: 5vh;
@@ -1746,7 +1720,7 @@ input {
 @media (hover: hover) {
 	.formBtn:hover {
 		background: var(--limeGradient);
-		color: rgb(var(--color-dark));
+		color: var(--text-inverse);
 		font-weight: 600;
 	}
 }
@@ -1797,7 +1771,7 @@ footer {
 	height: auto;
 	padding: 0;
 	margin: 0;
-	fill: rgba(var(--color-white), 0.2);
+	fill: var(--control-muted);
 	transition: transform 0.1s, fill 0.1s;
 }
 
@@ -1808,7 +1782,7 @@ footer {
 
 	.testimonial-arrow:hover svg,
 	.topButton svg:hover {
-		fill: url(#gradient-vertical) rgb(var(--color-main));
+		fill: url(#gradient-vertical) var(--text-accent);
 	}
 }
 
