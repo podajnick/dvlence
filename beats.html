@@ -80,7 +80,7 @@
                 <a href="#beats" title="Beaty" data-lang-pl-title="Beaty" data-lang-en-title="Beats"><span class="nav-label">
                     <span data-content-lang="en">Beats</span>
                     <span data-content-lang="pl">Beaty</span></span></a>
-                <a href="#contact" title="Kontakt" data-lang-pl-title="Kontakt" data-lang-en-title="Contact"><span class="nav-label">
+                <a href="./#contact" title="Kontakt" data-lang-pl-title="Kontakt" data-lang-en-title="Contact"><span class="nav-label">
                     <span data-content-lang="en">Contact</span>
                     <span data-content-lang="pl">Kontakt</span></span></a>
             </nav>
@@ -107,7 +107,7 @@
             <a href="https://music.apple.com/pl/artist/dvlence/6842173055?l=pl" rel="noopener noreferrer" target="_blank" title="Apple Music">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-apple-music" viewBox="0 0 16 16"><path fill-rule="evenodd" d="m10.995 0 .573.001q.241 0 .483.007c.35.01.705.03 1.051.093.352.063.68.166.999.329a3.36 3.36 0 0 1 1.47 1.468c.162.32.265.648.328 1 .063.347.084.7.093 1.051q.007.241.007.483l.001.573v5.99l-.001.573q0 .241-.008.483c-.01.35-.03.704-.092 1.05a3.5 3.5 0 0 1-.33 1 3.36 3.36 0 0 1-1.468 1.468 3.5 3.5 0 0 1-1 .33 7 7 0 0 1-1.05.092q-.241.007-.483.008l-.573.001h-5.99l-.573-.001q-.241 0-.483-.008a7 7 0 0 1-1.052-.092 3.6 3.6 0 0 1-.998-.33 3.36 3.36 0 0 1-1.47-1.468 3.6 3.6 0 0 1-.328-1 7 7 0 0 1-.093-1.05Q.002 11.81 0 11.568V5.005l.001-.573q0-.241.007-.483c.01-.35.03-.704.093-1.05a3.6 3.6 0 0 1 .329-1A3.36 3.36 0 0 1 1.9.431 3.5 3.5 0 0 1 2.896.1 7 7 0 0 1 3.95.008Q4.19.002 4.432 0h.573zm-.107 2.518-4.756.959H6.13a.66.66 0 0 0-.296.133.5.5 0 0 0-.16.31c-.004.027-.01.08-.01.16v5.952c0 .14-.012.275-.106.39-.095.115-.21.15-.347.177l-.31.063c-.393.08-.65.133-.881.223a1.4 1.4 0 0 0-.519.333 1.25 1.25 0 0 0-.332.995c.031.297.166.582.395.792.156.142.35.25.578.296.236.047.49.031.858-.043.196-.04.38-.102.555-.205a1.4 1.4 0 0 0 .438-.405 1.5 1.5 0 0 0 .233-.55c.042-.202.052-.386.052-.588V6.347c0-.276.08-.35.302-.404.024-.005 3.954-.797 4.138-.833.257-.049.378.025.378.294v3.524c0 .14-.001.28-.096.396-.094.115-.211.15-.348.178l-.31.062c-.393.08-.649.133-.88.223a1.4 1.4 0 0 0-.52.334 1.26 1.26 0 0 0-.34.994c.03.297.174.582.404.792a1.2 1.2 0 0 0 .577.294c.237.048.49.03.858-.044.197-.04.381-.098.556-.202a1.4 1.4 0 0 0 .438-.405q.173-.252.233-.549a2.7 2.7 0 0 0 .044-.589V2.865c0-.273-.143-.443-.4-.42-.04.003-.383.064-.424.073"/></svg>
             </a>
-            <a href="#contact" title="Kontakt" data-lang-en-title="Contact" data-lang-pl-title="Kontakt">
+            <a href="./#contact" title="Kontakt" data-lang-en-title="Contact" data-lang-pl-title="Kontakt">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M12 12.713l-11.985-9.713h23.97l-11.985 9.713zm0 2.574l-12-9.725v15.438h24v-15.438l-12 9.725z"/></svg>
             </a>
         </div>
@@ -244,65 +244,14 @@
 
             <section class="content" id="contact" aria-labelledby="contact-heading">
                 <h2 id="contact-heading">
-                    <span data-content-lang="en">Keep in&nbsp;touch!</span>
-                    <span data-content-lang="pl">Zostańmy w&nbsp;kontakcie!</span>
+                    <span data-content-lang="en">Contact</span>
+                    <span data-content-lang="pl">Kontakt</span>
                 </h2>
-                <form id="contact-form" method="post" action="/api/contact" data-turnstile-sitekey="">
-                    <div class="contact-field">
-                        <label for="contact-name">
-                            <span data-content-lang="pl">Imię</span>
-                            <span data-content-lang="en">Name</span>
-                        </label>
-                        <input type="text" id="contact-name" name="name" autocomplete="name" maxlength="100" required aria-describedby="contact-name-error">
-                        <span class="contact-error" id="contact-name-error"></span>
-                    </div>
-                    <div class="contact-field">
-                        <label for="contact-reply-email">
-                            <span data-content-lang="pl">Adres e-mail</span>
-                            <span data-content-lang="en">Email address</span>
-                        </label>
-                        <input type="email" id="contact-reply-email" name="email" autocomplete="email" maxlength="254" required aria-describedby="contact-reply-email-error">
-                        <span class="contact-error" id="contact-reply-email-error"></span>
-                    </div>
-                    <div class="contact-field">
-                        <label for="contact-subject">
-                            <span data-content-lang="pl">Temat</span>
-                            <span data-content-lang="en">Subject</span>
-                        </label>
-                        <input type="text" id="contact-subject" name="subject" autocomplete="off" maxlength="200" required aria-describedby="contact-subject-error">
-                        <span class="contact-error" id="contact-subject-error"></span>
-                    </div>
-                    <div class="contact-field">
-                        <label for="contact-message">
-                            <span data-content-lang="pl">Treść wiadomości</span>
-                            <span data-content-lang="en">Message</span>
-                        </label>
-                        <textarea rows="4" id="contact-message" name="message" autocomplete="off" maxlength="5000" required aria-describedby="contact-message-error"></textarea>
-                        <span class="contact-error" id="contact-message-error"></span>
-                    </div>
-                    <div id="contact-turnstile" hidden></div>
-                    <button class="cta" type="submit" disabled aria-describedby="contact-status">
-                        <span data-content-lang="pl">Wyślij wiadomość</span>
-                        <span data-content-lang="en">Send message</span>
-                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#faq-arrow"></use></svg>
-                    </button>
-                    <div id="contact-status" role="status" aria-live="polite" aria-atomic="true"></div>
-                </form>
-                <div class="contact-details">
-                    <p id="contact-email">dvlencemusic@gmail.com</p>
-                    <div class="contact-actions">
-                        <button class="cta cta-next" id="contact-write" type="button" title="Napisz do mnie" data-lang-pl-title="Napisz do mnie" data-lang-en-title="Email me">
-                            <span data-content-lang="pl">Napisz</span>
-                            <span data-content-lang="en">Email&nbsp;me</span>
-                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#faq-arrow"></use></svg>
-                        </button>
-                        <button class="cta" id="contact-copy" type="button" title="Kopiuj adres e-mail" data-lang-pl-title="Kopiuj adres e-mail" data-lang-en-title="Copy email address">
-                            <span data-content-lang="pl">Kopiuj</span>
-                            <span data-content-lang="en">Copy</span>
-                            <svg aria-hidden="true" focusable="false" clip-rule="evenodd" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m6 18v3c0 .621.52 1 1 1h14c.478 0 1-.379 1-1v-14c0-.478-.379-1-1-1h-3v-3c0-.478-.379-1-1-1h-14c-.62 0-1 .519-1 1v14c0 .621.52 1 1 1zm10.5-12h-9.5c-.62 0-1 .519-1 1v9.5h-2.5v-13h13z" fill-rule="nonzero"/></svg>
-                        </button>
-                    </div>
-                </div>
+                <a class="cta cta-back" href="./#contact">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#faq-arrow"></use></svg>
+                    <span data-content-lang="en">Get in touch</span>
+                    <span data-content-lang="pl">Skontaktuj się ze mną</span>
+                </a>
             </section>
         </main>
 

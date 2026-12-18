@@ -1694,6 +1694,11 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #cont
 	padding: 12vh 0 6vh;
 }
 
+#contact > .cta-back {
+	justify-self: center;
+}
+
+#contact > .cta-back,
 #contact-heading {
 	grid-column: 1 / -1;
 }

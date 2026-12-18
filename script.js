@@ -1,4 +1,4 @@
-/* The homepage starts at the top. Keep direct section links on the beats page. */
+/* Keep direct links to homepage contact and to sections on the beats page. */
 try {
     window.history.scrollRestoration = "manual";
 } catch (error) {
@@ -7,7 +7,7 @@ try {
 
 window.scrollTo(0, 0);
 
-if (window.location.hash && document.documentElement.dataset.page !== "beats") {
+if (window.location.hash && window.location.hash !== "#contact" && document.documentElement.dataset.page !== "beats") {
     try {
         window.history.replaceState(null, "", window.location.pathname + window.location.search);
     } catch (error) {
@@ -1922,7 +1922,13 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
         }, true);
 
         observeLayoutSizes();
-        if (isBeatsPage && window.location.hash) {
+        if (!isBeatsPage && window.location.hash === "#" + contactId) {
+            // Run after the first layout measurement has selected the scroll mode.
+            window.requestAnimationFrame(function() {
+                const contact = document.getElementById(contactId);
+                if (contact && window.location.hash === "#" + contactId) navigateToSection(contact);
+            });
+        } else if (isBeatsPage && window.location.hash) {
             const target = document.getElementById(window.location.hash.slice(1));
             if (target && target.matches(sectionSelector)) navigateToSection(target);
         }
