@@ -615,8 +615,7 @@ strong {
 	letter-spacing: 0.28em;
 }
 
-.cta,
-.cta:visited {
+:is(a, button).cta {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -626,11 +625,15 @@ strong {
 	border: 1px solid var(--border-subtle);
 	border-radius: var(--radius-small);
 	background: none;
-	color: var(--text-accent);
+	color: var(--text-primary);
 	text-align: center;
 	text-decoration: none;
 	cursor: pointer;
 	transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.cta[type="submit"] {
+	color: var(--text-accent);
 }
 
 .cta:hover,
@@ -647,7 +650,6 @@ strong {
 	fill: currentColor;
 }
 
-.cta:not([type="submit"]) svg,
 .faq-question svg {
 	/* The downward chevron fills 15 of 24 viewBox units. */
 	width: calc(1.6 * var(--icon-small));
@@ -2126,7 +2128,6 @@ footer {
 		transform: none;
 	}
 
-	.cta:not([type="submit"]) svg,
 	.faq-question svg {
 		scale: 0.5;
 	}
