@@ -17,8 +17,8 @@
 
 ## Zasady redakcyjne
 
-- W polskich treściach HTML stosuj `&nbsp;` po jednoliterowych wyrazach a, i, o, u, w, z, również pisanych wielką literą.
-- W angielskich treściach HTML stosuj `&nbsp;` po przedimkach a, an, the, I.
+- W polskich treściach HTML stosuj `&nbsp;` po jednoliterowych wyrazach a, i, o, u, w, z, również pisanych wielką literą oraz po myślnikach -.
+- W angielskich treściach HTML stosuj `&nbsp;` po przedimkach a, an, the, I, -.
 - W metadanych i zwykłych tekstach niebędących renderowaną treścią HTML stosuj zwykłe spacje.
 - W angielskim nazewnictwie usług używaj „mix”, nie „mixing”.
 - Zachowuj pisownię marki dvlence małymi literami.

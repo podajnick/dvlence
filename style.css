@@ -1412,6 +1412,24 @@ html[data-page="beats"] .hire img {
 	width: min(130px, calc((100% - var(--width-standard)) / 2 - 2vw));
 }
 
+#beats .beat-number {
+	flex: none;
+	width: auto;
+	height: 4vh;
+	margin-right: var(--space-md);
+	fill: var(--text-muted);
+}
+
+#beats .servSq.is-playing .beat-number {
+	fill: var(--text-accent);
+}
+
+@media (hover: hover) {
+	#beats .servSq:hover .beat-number {
+		fill: var(--text-inverse);
+	}
+}
+
 #beats .servSq-image {
 	aspect-ratio: 1;
 }
@@ -2103,6 +2121,15 @@ footer {
 		grid-template-columns: auto minmax(0, 1fr);
 		gap: var(--space-sm);
 		padding: 0;
+	}
+
+	#beats .servSq {
+		grid-template-columns: auto auto minmax(0, 1fr);
+	}
+
+	#beats .beat-number {
+		height: clamp(1.375rem, 6.5vw, 2rem);
+		margin-right: 0;
 	}
 
 	:is(#work, #beats) .servSq-image {
