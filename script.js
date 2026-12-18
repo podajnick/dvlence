@@ -197,7 +197,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
     const restoreLanguage = function() {
         let language;
         try {
-            language = window.sessionStorage.getItem(languageKey);
+            language = window.localStorage.getItem(languageKey);
         } catch {
             // Storage can be blocked by browser privacy settings.
         }
@@ -217,7 +217,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
                 if (language === activeLanguage) return;
                 setLanguage(language);
                 try {
-                    window.sessionStorage.setItem(languageKey, language);
+                    window.localStorage.setItem(languageKey, language);
                 } catch {
                     // Switching languages still works on the current page.
                 }
