@@ -2139,6 +2139,10 @@ footer {
 		padding: 0.625rem;
 	}
 
+	#work .track-player-dropdown-button svg {
+		transform: scale(0.5);
+	}
+
 	#work .servSq .track-player input[type="range"] {
 		height: 44px;
 		padding: 21px 0;
