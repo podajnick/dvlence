@@ -699,12 +699,6 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
         const panel = dropdown.querySelector(".track-player-dropdown-content");
         const gap = parseFloat(window.getComputedStyle(dropdown).getPropertyValue("--volume-gap"));
         const panelTop = dropdown.getBoundingClientRect().top - panel.offsetHeight - gap;
-        if (isBeatsPage) {
-            // Grid columns have no room for an inline volume slider.
-            dropdown.classList.toggle("is-below", panelTop < getHeaderBottom());
-            return;
-        }
-
         const previous = dropdown.closest(".servSq").previousElementSibling;
         const previousPlayer = previous && previous.querySelector(".track-player");
         const limit = Math.max(getHeaderBottom(), previousPlayer ? previousPlayer.getBoundingClientRect().bottom : 0);
@@ -713,7 +707,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
 
     const setVolumeDropdown = function(dropdown) {
         if (openVolumeDropdown) {
-            openVolumeDropdown.classList.remove("is-open", "is-inline", "is-below");
+            openVolumeDropdown.classList.remove("is-open", "is-inline");
             const button = openVolumeDropdown.querySelector(".track-player-dropdown-button");
             if (button) button.setAttribute("aria-expanded", "false");
         }
@@ -887,6 +881,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
             } catch (error) {
                 if (activePlayback !== request) return;
                 stopPlayback();
+                if (isBeatsPage && audio.error) return;
                 if (!error || error.name !== "AbortError") {
                     console.error("Unable to play audio track.", error);
                 }
@@ -908,6 +903,10 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
         audio.addEventListener("ended", syncPlaybackState);
         audio.addEventListener("loadedmetadata", updateDuration);
         audio.addEventListener("error", function() {
+            if (isBeatsPage) {
+                if (activePlayback && activePlayback.audio === audio) stopPlayback();
+                return;
+            }
             console.error("Unable to load audio track.", audio.error);
         });
         audio.addEventListener("timeupdate", function() {

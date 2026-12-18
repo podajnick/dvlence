@@ -636,6 +636,7 @@ strong {
 	transition: color 0.15s, background 0.15s, border-color 0.15s;
 }
 
+.cta.cta-back,
 .cta[type="submit"] {
 	color: var(--text-accent);
 }
@@ -1124,11 +1125,11 @@ strong {
 	background: none;
 }
 
-#work {
+:is(#work, #beats) {
 	--demo-width: 100%;
 }
 
-#work .squares {
+:is(#work, #beats) .squares {
 	width: var(--demo-width);
 }
 
@@ -1406,42 +1407,17 @@ strong {
 
 /* Beats */
 
-/* Keep the fixed badge inside the left gutter as the grid scrolls past it. */
+/* Keep the fixed badge inside the left gutter as the list scrolls past it. */
 html[data-page="beats"] .hire img {
 	width: min(130px, calc((100% - var(--width-standard)) / 2 - 2vw));
 }
 
-#beats .squares {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: var(--space-xl);
+#beats .servSq-image {
+	aspect-ratio: 1;
+}
+
+#beats .servSq-image img {
 	width: 100%;
-}
-
-@media (max-width: 1080px) {
-	#beats .squares {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
-@media (width > 600px) {
-	#beats .servSq {
-		flex-direction: column;
-	}
-
-	#beats .servSq-image {
-		height: clamp(4rem, 8vh, 6rem);
-	}
-
-	#beats .track-player {
-		width: 100%;
-		gap: var(--space-sm);
-	}
-
-	#beats .track-player-dropdown.is-below .track-player-volume-content {
-		top: calc(100% + var(--volume-gap));
-		bottom: auto;
-	}
 }
 
 /* Testimonials */
