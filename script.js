@@ -877,6 +877,8 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
             const request = { audio, sync: syncPlaybackState, pending: true };
             activePlayback = request;
             try {
+                // Keep source assignment and play() in the same user gesture.
+                if (!audio.hasAttribute("src") || audio.error) audio.src = audio.dataset.src;
                 await audio.play();
             } catch (error) {
                 if (activePlayback !== request) return;
