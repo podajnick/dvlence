@@ -1,4 +1,4 @@
-/* Keep direct links to homepage contact and to sections on the beats page. */
+/* Keep direct links to homepage work and contact and to sections on the beats page. */
 try {
     window.history.scrollRestoration = "manual";
 } catch (error) {
@@ -7,7 +7,7 @@ try {
 
 window.scrollTo(0, 0);
 
-if (window.location.hash && window.location.hash !== "#contact" && document.documentElement.dataset.page !== "beats") {
+if (window.location.hash && window.location.hash !== "#contact" && window.location.hash !== "#work" && document.documentElement.dataset.page !== "beats") {
     try {
         window.history.replaceState(null, "", window.location.pathname + window.location.search);
     } catch (error) {
@@ -1922,16 +1922,40 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
         }, true);
 
         observeLayoutSizes();
-        if (!isBeatsPage && window.location.hash === "#" + contactId) {
+        if (!isBeatsPage && (window.location.hash === "#" + contactId || window.location.hash === "#work")) {
+            const initialHash = window.location.hash;
             // Run after the first layout measurement has selected the scroll mode.
             window.requestAnimationFrame(function() {
-                const contact = document.getElementById(contactId);
-                if (contact && window.location.hash === "#" + contactId) navigateToSection(contact);
+                const target = document.getElementById(initialHash.slice(1));
+                if (target && window.location.hash === initialHash) navigateToSection(target);
             });
         } else if (isBeatsPage && window.location.hash) {
             const target = document.getElementById(window.location.hash.slice(1));
             if (target && target.matches(sectionSelector)) navigateToSection(target);
         }
+    };
+
+    const initializeWorkVideo = function() {
+        const work = document.getElementById("work");
+        const frame = work && work.querySelector("iframe.youtube-embed[data-src]");
+        if (!frame) return;
+
+        const loadVideo = function() {
+            frame.src = frame.dataset.src;
+            frame.removeAttribute("data-src");
+        };
+
+        if (typeof window.IntersectionObserver !== "function") {
+            loadVideo();
+            return;
+        }
+
+        const observer = new IntersectionObserver(function(entries) {
+            if (!entries.some(function(entry) { return entry.isIntersecting; })) return;
+            observer.disconnect();
+            loadVideo();
+        }, { rootMargin: "400px 0px" });
+        observer.observe(work);
     };
 
     const initializeLayout = function() {
@@ -1987,4 +2011,5 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
     // Localize generated controls before measuring the translated page.
     restoreLanguage();
     initializeLayout();
+    initializeWorkVideo();
 });
