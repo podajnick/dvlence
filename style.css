@@ -27,6 +27,7 @@
 	--text-inverse: rgb(var(--color-dark));
 	--text-accent: rgb(var(--color-main));
 	--control-muted: rgba(var(--color-white), 0.2);
+	--nav-muted: rgba(var(--color-white), 0.25);
 	--field-error: #ff9999;
 
 	/* Surfaces and borders */
@@ -298,7 +299,7 @@ body {
 .media svg {
 	width: var(--icon-medium);
 	height: var(--icon-medium);
-	fill: var(--control-muted);
+	fill: var(--nav-muted);
 	transition: fill 0.1s;
 }
 
@@ -336,8 +337,10 @@ header {
   --color-stop-3: rgb(var(--color-gradient));
 }
 
-header svg {
-	width: 25vh;
+header .logo svg {
+	width: clamp(8.75rem, 40vw, 11.25rem);
+	/* Keep the 25vh size on 16:9 screens and limit growth in portrait. */
+	min-width: min(25vh, 14.0625vw);
 	height: auto;
 }
 
@@ -394,7 +397,7 @@ a:active {
 	display: inline-block;
 	margin: 0.05em;
 	padding: 0.6em;
-	color: var(--control-muted);
+	color: var(--nav-muted);
 	transition: color 0.1s, background 0.1s;
 }
 
@@ -418,7 +421,7 @@ header .navi a.is-active .nav-label {
 	}
 
 	header .navi a.is-current:not(.is-active) .nav-label:hover {
-		color: var(--control-muted);
+		color: var(--nav-muted);
 		background: none;
 		cursor: default;
 	}
@@ -589,8 +592,7 @@ p,
 .service-dialog li,
 #work .track-player-time,
 #contact-status,
-.contact-error,
-.footer-copyright {
+.contact-error {
 	font-size: var(--font-size-helper);
 	line-height: var(--line-compact);
 }
@@ -1829,8 +1831,11 @@ footer {
 .footer-copyright {
 	margin: 0;
 	text-align: center;
-	color: rgba(var(--color-gray), 0.3);
+	color: var(--text-muted);
+	font-size: clamp(0.75rem, 0.6875rem + 0.25vw, var(--font-size-small));
+	line-height: var(--line-compact);
 	padding: 0;
+	opacity: 0.35;
 }
 
 .topButton {
@@ -1856,8 +1861,8 @@ footer {
 
 .topButton svg {
 	display: block;
-	width: var(--icon-medium);
-	height: var(--icon-medium);
+	width: calc(1.5 * var(--icon-medium));
+	height: calc(1.5 * var(--icon-medium));
 	margin: auto;
 	fill: var(--control-muted);
 	transition: transform 0.1s, fill 0.1s;
@@ -2063,11 +2068,6 @@ footer {
 
 	.service-dialog-subtitle {
 		font-size: 1rem;
-	}
-
-	header .logo svg {
-		width: 40vw;
-		max-width: 180px;
 	}
 
 	.hero-heading {
