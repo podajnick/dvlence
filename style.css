@@ -1,3 +1,62 @@
+@font-face {
+	font-family: "Michroma";
+	src: url("fonts/Michroma/Michroma-Regular.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+
+/* Preserve the original kerning boundary between basic and extended Latin. */
+@font-face {
+	font-family: "Bai Jamjuree";
+	src: url("fonts/Bai_Jamjuree/BaiJamjuree-Regular.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	unicode-range: U+0100-10FFFF;
+}
+
+@font-face {
+	font-family: "Bai Jamjuree";
+	src: url("fonts/Bai_Jamjuree/BaiJamjuree-Regular.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	unicode-range: U+0000-00FF;
+}
+
+@font-face {
+	font-family: "Bai Jamjuree";
+	src: url("fonts/Bai_Jamjuree/BaiJamjuree-Italic.woff2") format("woff2");
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Bai Jamjuree";
+	src: url("fonts/Bai_Jamjuree/BaiJamjuree-Medium.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Bai Jamjuree";
+	src: url("fonts/Bai_Jamjuree/BaiJamjuree-SemiBold.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Bai Jamjuree";
+	src: url("fonts/Bai_Jamjuree/BaiJamjuree-Bold.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+}
+
 /* Theme */
 :root {
 	/* Typography */
