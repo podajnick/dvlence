@@ -755,6 +755,10 @@ strong {
 	fill: currentColor;
 }
 
+main .cta svg {
+	scale: 0.5;
+}
+
 .faq-question svg {
 	/* The downward chevron fills 15 of 24 viewBox units. */
 	width: calc(1.6 * var(--icon-small));
