@@ -521,7 +521,8 @@ html:not([data-scroll-mode="fullscreen"]):not([data-layout-probe="fullscreen"]) 
 	--flow-header: calc(var(--header-height, max(48px, 5vh + var(--space-xl)) + 2vw) + var(--space-lg));
 	display: flex;
 	flex-direction: column;
-	gap: clamp(var(--space-2xl), 5vw, 4rem);
+	--flow-gap: clamp(var(--min-section-gap, var(--space-2xl)), 5vw, 4rem);
+	gap: var(--flow-gap);
 	padding-top: var(--flow-header);
 	padding-bottom: calc(var(--footer-height, var(--space-3xl)) + var(--space-lg));
 }
@@ -534,6 +535,34 @@ html:not([data-scroll-mode="fullscreen"]):not([data-layout-probe="fullscreen"]) 
 html:not([data-scroll-mode="fullscreen"]):not([data-layout-probe="fullscreen"]) main > #home {
 	min-height: 100vh;
 	min-height: 100svh;
+}
+
+html:not([data-scroll-mode="fullscreen"]):not([data-layout-probe="fullscreen"]):not([data-page="beats"]) main {
+	container-type: inline-size;
+}
+
+html:not([data-scroll-mode="fullscreen"]):not([data-layout-probe="fullscreen"]) main > :is(#about, #work, #faq) {
+	--section-fade: 10vh;
+	--section-fade: 10svh;
+	--half-gap: calc(var(--flow-gap) / 2);
+	position: relative;
+	padding-block: max(0px, var(--section-fade) - var(--half-gap));
+}
+
+html:not([data-scroll-mode="fullscreen"]):not([data-layout-probe="fullscreen"]) main > :is(#about, #work, #faq)::before {
+	content: "";
+	position: absolute;
+	inset-inline: calc(50% - 50cqw);
+	inset-block: calc(-1 * var(--half-gap));
+	z-index: -1;
+	pointer-events: none;
+	visibility: visible;
+	background-image: linear-gradient(to bottom,
+		rgba(var(--color-white), 0),
+		rgba(var(--color-white), 0.01) var(--section-fade),
+		rgba(var(--color-white), 0.01) calc(100% - var(--section-fade)),
+		rgba(var(--color-white), 0)
+	);
 }
 
 @media (max-width: 1000px) {
@@ -572,8 +601,10 @@ html[data-intro-pending] body > :not(.container):not(.topButton) {
 	}
 }
 
+/* Fade the contents of tinted sections so their backgrounds stay visible. */
 .container.initial-fade-in > :not(footer):not(.paski-layout):not(main),
-.container.initial-fade-in > main > .content,
+.container.initial-fade-in > main > .content:not(:where(#about, #work, #faq)),
+.container.initial-fade-in > main > .content:where(#about, #work, #faq) > *,
 body.initial-fade-in > :not(.container):not(.topButton) {
 	animation: fadeIn var(--intro-duration) ease both;
 }
@@ -582,7 +613,8 @@ body.initial-fade-in > :not(.container):not(.topButton) {
 	animation: fadeInHire var(--intro-duration) ease backwards;
 }
 
-.content.section-fade-in {
+.content.section-fade-in:not(:where(#about, #work, #faq)),
+.content.section-fade-in:where(#about, #work, #faq) > * {
 	animation: fadeIn 1s ease both;
 }
 
@@ -2098,6 +2130,10 @@ footer {
 		--mobile-gutter: 14vw;
 		--width-standard: calc(100% - 2 * var(--mobile-gutter));
 		--width-narrow: var(--width-standard);
+	}
+
+	html:not([data-page="beats"]) main {
+		--min-section-gap: var(--space-3xl);
 	}
 
 	.brand-tagline {
