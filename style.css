@@ -219,7 +219,8 @@ body {
 	transition: color 0.1s, background 0.1s;
 }
 
-.language-switch button.is-active {
+:where(html[lang="pl"]) .language-switch button[data-language="pl"],
+:where(html[lang="en"]) .language-switch button[data-language="en"] {
 	color: rgba(var(--color-white), 0.7);
 	background: rgba(var(--color-white), 0.1);
 	cursor: default;
@@ -486,6 +487,13 @@ html:not([data-scroll-mode="fullscreen"]):not([data-layout-probe="fullscreen"]) 
 }
 
 /* Fade animations */
+/* Keep the intro targets measurable and out of keyboard and pointer navigation. */
+html[data-intro-pending] .container > :not(footer):not(.paski-layout):not(main),
+html[data-intro-pending] .container > main > .content,
+html[data-intro-pending] body > :not(.container):not(.topButton) {
+	visibility: hidden;
+}
+
 /* Modern browsers: Chrome 43+, Edge 12+, Firefox 16+, Safari 9+, Opera 30+ */
 @keyframes fadeIn {
 	from {

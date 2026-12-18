@@ -1171,20 +1171,45 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
     let introTimer;
     const finishIntro = function() {
         document.body.classList.remove("initial-fade-in");
-        if (container) container.classList.remove("initial-fade-in");
-    };
-
-    const startIntro = function() {
-        if (!reducedMotion()) {
-            document.body.classList.add("initial-fade-in");
-            if (container) container.classList.add("initial-fade-in");
-            introTimer = window.setTimeout(finishIntro, introDuration);
+        if (container) {
+            container.inert = false;
+            container.classList.remove("initial-fade-in");
         }
     };
 
+    const startIntro = function() {
+        if (root.hasAttribute("data-intro-pending") && !reducedMotion()) {
+            document.body.classList.add("initial-fade-in");
+            if (container) container.classList.add("initial-fade-in");
+            introTimer = window.setTimeout(finishIntro, introDuration);
+
+            // Opacity alone does not prevent clicks or keyboard focus on the first frame.
+            if (container && startSection) {
+                container.inert = true;
+                window.requestAnimationFrame(function enableVisibleContent() {
+                    if (!container.inert) return;
+                    if (window.getComputedStyle(startSection).opacity === "0") {
+                        window.requestAnimationFrame(enableVisibleContent);
+                    } else {
+                        container.inert = false;
+                    }
+                });
+            }
+        }
+        root.removeAttribute("data-intro-pending");
+    };
+
     const initializeSectionVisibility = function() {
+        // A late script must not replay a fade on sections already on screen.
+        const alreadyVisible = new Set();
+        if (!document.body.classList.contains("initial-fade-in") && !reducedMotion()) {
+            sections.forEach(function(section) {
+                const rect = section.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) alreadyVisible.add(section);
+            });
+        }
         const playSectionFadeIn = function(section) {
-            if (reducedMotion() || section.classList.contains("section-fade-in")) return;
+            if (alreadyVisible.has(section) || reducedMotion() || section.classList.contains("section-fade-in")) return;
             section.classList.add("section-fade-in");
         };
 
@@ -1193,7 +1218,10 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
             const sectionObserver = new IntersectionObserver(function(entries) {
                 entries.forEach(function(entry) {
                     if (entry.isIntersecting) playSectionFadeIn(entry.target);
-                    else entry.target.classList.remove("section-fade-in");
+                    else {
+                        alreadyVisible.delete(entry.target);
+                        entry.target.classList.remove("section-fade-in");
+                    }
                 });
             }, {
                 threshold: 0.15
@@ -1210,6 +1238,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
                     if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) {
                         playSectionFadeIn(section);
                     } else {
+                        alreadyVisible.delete(section);
                         section.classList.remove("section-fade-in");
                     }
                 });
