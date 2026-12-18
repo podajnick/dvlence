@@ -1502,6 +1502,12 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #test
 	transition: transform 0.1s, fill 0.1s;
 }
 
+@media (width > 1000px) {
+	.testimonial-carousel .testimonial-arrow svg {
+		scale: 1.5;
+	}
+}
+
 @media (hover: hover) {
 	.testimonial-arrow:hover svg {
 		transform: rotate(var(--arrow-rotation)) scale(1.44);
@@ -2165,6 +2171,10 @@ footer {
 		padding-block: 0;
 		inset: calc(100% + var(--space-sm)) 0 auto auto;
 		transform: none;
+	}
+
+	.faq-question svg {
+		scale: 0.5;
 	}
 
 	input {
