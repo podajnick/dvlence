@@ -1,4 +1,4 @@
-/* Start at the top of the page and clear the initial URL fragment. */
+/* The homepage starts at the top. Keep direct section links on the beats page. */
 try {
     window.history.scrollRestoration = "manual";
 } catch (error) {
@@ -7,7 +7,7 @@ try {
 
 window.scrollTo(0, 0);
 
-if (window.location.hash) {
+if (window.location.hash && document.documentElement.dataset.page !== "beats") {
     try {
         window.history.replaceState(null, "", window.location.pathname + window.location.search);
     } catch (error) {
@@ -21,16 +21,17 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
 
     /* Shared elements and section order */
 
-    const homeId = "home";
+    const isBeatsPage = root.dataset.page === "beats";
+    const startId = isBeatsPage ? "top" : "home";
     const contactId = "contact";
-    const homeHash = "#" + homeId;
-    const expectedSectionIds = [homeId, "about", "services", "work", "testimonials", "faq", contactId];
+    const startHash = "#" + startId;
+    const expectedSectionIds = [startId, "about", "services", "work", "testimonials", "faq", contactId];
     const sectionSelector = ".content";
     const layoutSectionSelector = "main > " + sectionSelector;
 
     // Keep document order for navigation, even when the fullscreen structure is incomplete.
     const sections = Array.from(document.querySelectorAll(sectionSelector));
-    const home = document.getElementById(homeId);
+    const startSection = document.getElementById(startId);
 
     const header = document.querySelector("header");
     const footer = document.querySelector("footer");
@@ -76,7 +77,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
     const translations = {
         pl: {
             pageTitle: document.title,
-            pageDescription: metaDescription.content,
+            pageDescription: metaDescription?.content,
             openMenu: "Otwórz menu",
             closeMenu: "Zamknij menu",
             playTrack: "Odtwórz utwór",
@@ -99,8 +100,8 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
             }
         },
         en: {
-            pageTitle: "dvlence | Music Production, Mix & Mastering",
-            pageDescription: "Listen to my work and let's collaborate!",
+            pageTitle: isBeatsPage ? "dvlence | My beats" : "dvlence | Music Production, Mix & Mastering",
+            pageDescription: isBeatsPage ? "Listen to my beats." : "Listen to my work and let's collaborate!",
             openMenu: "Open menu",
             closeMenu: "Close menu",
             playTrack: "Play track",
@@ -167,7 +168,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
         root.setAttribute("lang", language);
         if (updateContactLanguage) updateContactLanguage();
         document.title = translations[language].pageTitle;
-        metaDescription.content = translations[language].pageDescription;
+        if (metaDescription) metaDescription.content = translations[language].pageDescription;
 
         const prefix = "data-lang-" + language + "-";
         const allowedAttributes = ["title", "aria-label", "alt"];
@@ -192,12 +193,34 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
         });
     };
 
+    const languageKey = "dvlence-language";
+    const restoreLanguage = function() {
+        let language;
+        try {
+            language = window.sessionStorage.getItem(languageKey);
+        } catch {
+            // Storage can be blocked by browser privacy settings.
+        }
+        setLanguage(language || "pl");
+    };
+
     const initializeLanguageSwitch = function() {
+        window.addEventListener("pageshow", function(event) {
+            if (!event.persisted) return;
+            restoreLanguage();
+            scheduleScrollMode();
+        });
+
         languageButtons.forEach(function(button) {
             button.addEventListener("click", function() {
                 const language = button.getAttribute("data-language");
                 if (language === activeLanguage) return;
                 setLanguage(language);
+                try {
+                    window.sessionStorage.setItem(languageKey, language);
+                } catch {
+                    // Switching languages still works on the current page.
+                }
                 scheduleScrollMode();
             });
         });
@@ -674,17 +697,23 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
     let openVolumeDropdown = null;
     const positionVolumePanel = function(dropdown) {
         const panel = dropdown.querySelector(".track-player-dropdown-content");
+        const gap = parseFloat(window.getComputedStyle(dropdown).getPropertyValue("--volume-gap"));
+        const panelTop = dropdown.getBoundingClientRect().top - panel.offsetHeight - gap;
+        if (isBeatsPage) {
+            // Grid columns have no room for an inline volume slider.
+            dropdown.classList.toggle("is-below", panelTop < getHeaderBottom());
+            return;
+        }
+
         const previous = dropdown.closest(".servSq").previousElementSibling;
         const previousPlayer = previous && previous.querySelector(".track-player");
         const limit = Math.max(getHeaderBottom(), previousPlayer ? previousPlayer.getBoundingClientRect().bottom : 0);
-        const gap = parseFloat(window.getComputedStyle(dropdown).getPropertyValue("--volume-gap"));
-        const spaceAbove = dropdown.getBoundingClientRect().top - limit;
-        dropdown.classList.toggle("is-inline", spaceAbove < panel.offsetHeight + gap);
+        dropdown.classList.toggle("is-inline", panelTop < limit);
     };
 
     const setVolumeDropdown = function(dropdown) {
         if (openVolumeDropdown) {
-            openVolumeDropdown.classList.remove("is-open", "is-inline");
+            openVolumeDropdown.classList.remove("is-open", "is-inline", "is-below");
             const button = openVolumeDropdown.querySelector(".track-player-dropdown-button");
             if (button) button.setAttribute("aria-expanded", "false");
         }
@@ -937,7 +966,8 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
     };
 
     const initializeAudioPlayers = function() {
-        const trackPlayers = document.querySelectorAll("#work .track-player");
+        const trackPlayers = document.querySelectorAll(".track-player");
+        if (!trackPlayers.length) return;
         trackPlayers.forEach(initializeTrackPlayer);
 
         document.addEventListener("click", function() {
@@ -1171,12 +1201,12 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
             });
 
             sections.forEach(function(section) {
-                if (section !== home) sectionObserver.observe(section);
+                if (section !== startSection) sectionObserver.observe(section);
             });
         } else {
             const checkVisibleSections = function() {
                 sections.forEach(function(section) {
-                    if (section === home) return;
+                    if (section === startSection) return;
                     const rect = section.getBoundingClientRect();
                     if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) {
                         playSectionFadeIn(section);
@@ -1216,10 +1246,10 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
         if (currentSection === activeSection) return;
         activeSection = currentSection;
 
+        const sectionId = isBeatsPage && currentSection === startSection ? "beats" : currentSection?.id;
         navigationLinks.forEach(function(link) {
-            const isCurrent = currentSection &&
-                link.getAttribute("href") === "#" + currentSection.id;
-            const isActive = isCurrent && currentSection.id !== homeId;
+            const isCurrent = link.getAttribute("href") === "#" + sectionId;
+            const isActive = isCurrent && sectionId !== startId;
             link.classList.toggle("is-current", Boolean(isCurrent));
             link.classList.toggle("is-active", Boolean(isActive));
             if (isCurrent) link.setAttribute("aria-current", "location");
@@ -1489,7 +1519,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
     const getNaturalScrollDestination = function(target) {
         const margin = parseFloat(window.getComputedStyle(target).scrollMarginTop) ||
             getHeaderBottom();
-        const top = target === home ? 0 : window.scrollY + target.getBoundingClientRect().top - margin;
+        const top = target === startSection ? 0 : window.scrollY + target.getBoundingClientRect().top - margin;
         return Math.max(0, Math.min(top, root.scrollHeight - window.innerHeight));
     };
 
@@ -1540,12 +1570,12 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
     };
 
     const scrollToTop = function() {
-        if (window.location.hash !== homeHash) pushNavigationHash(homeHash);
-        if (!home) {
+        if (window.location.hash !== startHash) pushNavigationHash(startHash);
+        if (!startSection) {
             returnToStart();
             return;
         }
-        scrollNaturally(home);
+        scrollNaturally(startSection);
     };
 
     const initializeTopButton = function() {
@@ -1557,11 +1587,11 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
     const initializeNavigation = function(closeServiceDialog) {
         window.addEventListener("popstate", function() {
             if (closeServiceDialog) closeServiceDialog();
-            if (!home && (!window.location.hash || window.location.hash === homeHash)) {
+            if (!startSection && (!window.location.hash || window.location.hash === startHash)) {
                 returnToStart();
                 return;
             }
-            const target = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : home;
+            const target = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : startSection;
             if (target && target.matches(sectionSelector)) navigateToSection(target);
         });
 
@@ -1570,7 +1600,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
                 const hash = link.getAttribute("href");
                 if (!hash || hash === "#") return;
                 const target = document.getElementById(hash.slice(1));
-                if (!target && hash === homeHash) {
+                if (!target && hash === startHash) {
                     event.preventDefault();
                     returnToStart();
                     return;
@@ -1756,7 +1786,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
                 root.style.setProperty("--header-height", headerHeight + "px");
                 root.style.setProperty("--footer-height", footerHeight + "px");
 
-                if (canUseFullscreen() && fontsLoaded() &&
+                if (!isBeatsPage && canUseFullscreen() && fontsLoaded() &&
                     measureFullscreen(headerHeight, footerHeight)) {
                     mode = "fullscreen";
                 }
@@ -1838,7 +1868,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
                     if (changed) scheduleScrollMode();
                 });
                 const targets = document.querySelectorAll(
-                    "header, footer, " + layoutSectionSelector + " > :not(dialog), #services .servSq, #work .servSq, " +
+                    "header, footer, " + layoutSectionSelector + " > :not(dialog), #services .servSq, #work .servSq, #beats .servSq, " +
                     ".testimonial-viewport, .testimonial-card:not([aria-hidden]), .faq-item, " +
                     "#contact-email, .contact-actions"
                 );
@@ -1893,6 +1923,10 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
         }, true);
 
         observeLayoutSizes();
+        if (isBeatsPage && window.location.hash) {
+            const target = document.getElementById(window.location.hash.slice(1));
+            if (target && target.matches(sectionSelector)) navigateToSection(target);
+        }
     };
 
     const initializeLayout = function() {
@@ -1946,7 +1980,6 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
     initializeMotionPreferences(syncCarouselMotion);
 
     // Localize generated controls before measuring the translated page.
-    const initiallyActiveLanguage = document.querySelector(".language-switch button.is-active");
-    setLanguage(initiallyActiveLanguage ? initiallyActiveLanguage.getAttribute("data-language") : "pl");
+    restoreLanguage();
     initializeLayout();
 });
