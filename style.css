@@ -388,8 +388,7 @@ a:active {
 }
 
 .nav-label,
-.cta,
-.formBtn {
+.cta {
 	font: 400 var(--font-size-small)/var(--line-tight) var(--font-display);
 }
 
@@ -566,6 +565,7 @@ p,
 .blueText,
 .service-dialog-subtitle,
 #work .servSq.is-playing .track-player-time,
+.faq-item.is-open .faq-question-text,
 .testimonial-author {
 	color: var(--text-accent);
 }
@@ -576,6 +576,7 @@ p,
 	.blueText,
 	.service-dialog-subtitle,
 	#work .servSq.is-playing .track-player-time,
+	.faq-item.is-open .faq-question-text,
 	.testimonial-author {
 		color: transparent;
 		background-image: var(--limeGradient);
@@ -614,7 +615,8 @@ strong {
 	letter-spacing: 0.28em;
 }
 
-.cta {
+.cta,
+.cta:visited {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -631,10 +633,6 @@ strong {
 	transition: color 0.15s, background 0.15s, border-color 0.15s;
 }
 
-.beats-button {
-	background: var(--surface-subtle);
-}
-
 .cta:hover,
 .cta:focus-visible {
 	background: var(--limeGradient);
@@ -649,14 +647,14 @@ strong {
 	fill: currentColor;
 }
 
-.services-link svg,
+.cta:not([type="submit"]) svg,
 .faq-question svg {
 	/* The downward chevron fills 15 of 24 viewBox units. */
 	width: calc(1.6 * var(--icon-small));
 	height: calc(1.6 * var(--icon-small));
 }
 
-.beats-button svg,
+.cta-next svg,
 #contact-form .cta svg {
 	transform: rotate(-90deg);
 }
@@ -1603,7 +1601,7 @@ html[data-layout-probe="fullscreen"] .faq-list {
 	font-size: var(--font-size-body);
 	line-height: var(--line-compact);
 	font-weight: 600;
-	color: var(--text-accent);
+	color: var(--text-muted);
 }
 
 .faq-question button {
@@ -1629,13 +1627,13 @@ html[data-layout-probe="fullscreen"] .faq-list {
 
 .faq-question svg {
 	flex: none;
-	fill: rgba(var(--color-white), 0.55);
+	fill: currentColor;
 	transition: transform 0.2s ease, fill 0.1s;
 }
 
 .faq-item.is-open .faq-question svg {
 	transform: rotate(180deg);
-	fill: var(--text-accent);
+	fill: url(#gradient-vertical) var(--text-accent);
 }
 
 .faq-question button:focus-visible {
@@ -1762,14 +1760,6 @@ html:is([data-scroll-mode="fullscreen"], [data-layout-probe="fullscreen"]) #cont
 	gap: var(--space-lg);
 }
 
-.contact-actions .formBtn {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-width: max-content;
-	min-height: 2.75rem;
-}
-
 @media (max-width: 1000px) {
 	#contact {
 		grid-template-columns: minmax(0, 1fr);
@@ -1788,38 +1778,6 @@ input {
 	padding: .4em;
 	color: var(--text-primary);
 	border: 1px solid rgb(var(--color-gray));
-}
-
-.formBtn { 
-	width: 9vw;
-	background: none;
-	color: var(--control-muted);
-	height: 5vh;
-	padding: 0.2em 0;
-	border: none;
-	cursor: pointer;
-	margin: 0;
-	transition: color 0.1s, background 0.1s;
-}
-
-.contact-actions .formBtn svg {
-	display: inline-block;
-	width: auto;
-	height: calc(1.2 * var(--icon-medium));
-	flex-shrink: 0;
-	margin-right: var(--space-xs);
-	fill: currentColor;
-}
-
-#contact-write svg {
-	height: calc(4 * var(--icon-medium) / 3);
-}
-
-@media (hover: hover) {
-	.formBtn:hover {
-		background: var(--limeGradient);
-		color: var(--text-inverse);
-	}
 }
 
 /* Footer */
@@ -2008,11 +1966,6 @@ footer {
 		right: 0;
 	}
 
-	.formBtn {
-		width: auto;
-		min-width: 6rem;
-	}
-
 	.hire img {
 		width: 80px;
 	}
@@ -2173,6 +2126,7 @@ footer {
 		transform: none;
 	}
 
+	.cta:not([type="submit"]) svg,
 	.faq-question svg {
 		scale: 0.5;
 	}
