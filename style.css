@@ -516,11 +516,11 @@ html[data-intro-pending] body > :not(.container):not(.topButton) {
 .container.initial-fade-in > :not(footer):not(.paski-layout):not(main),
 .container.initial-fade-in > main > .content,
 body.initial-fade-in > :not(.container):not(.topButton) {
-	animation: fadeIn 3s ease both;
+	animation: fadeIn var(--intro-duration) ease both;
 }
 
 .container.initial-fade-in .hire img {
-	animation: fadeInHire 3s ease backwards;
+	animation: fadeInHire var(--intro-duration) ease backwards;
 }
 
 .content.section-fade-in {

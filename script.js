@@ -1166,10 +1166,15 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
 
     /* Intro, section visibility and motion preferences */
 
-    const introDuration = 3000; // Match the initial fade animations in style.css.
+    const introDuration = 3000;
+    const minimumFadeDuration = 600;
+    const layoutWaitLimit = 1000;
     const container = document.querySelector(".container");
     let introTimer;
     const finishIntro = function() {
+        window.clearTimeout(introTimer);
+        root.removeAttribute("data-intro-pending");
+        document.body.style.removeProperty("--intro-duration");
         document.body.classList.remove("initial-fade-in");
         if (container) {
             container.inert = false;
@@ -1178,10 +1183,14 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
     };
 
     const startIntro = function() {
-        if (root.hasAttribute("data-intro-pending") && !reducedMotion()) {
+        if (!root.hasAttribute("data-intro-pending")) return;
+        if (!reducedMotion()) {
+            // Count navigation and layout time towards the intro, leaving a short fade on slow loads.
+            const remaining = Math.max(minimumFadeDuration, introDuration - performance.now());
+            document.body.style.setProperty("--intro-duration", remaining + "ms");
             document.body.classList.add("initial-fade-in");
             if (container) container.classList.add("initial-fade-in");
-            introTimer = window.setTimeout(finishIntro, introDuration);
+            introTimer = window.setTimeout(finishIntro, remaining);
 
             // Opacity alone does not prevent clicks or keyboard focus on the first frame.
             if (container && startSection) {
@@ -1252,8 +1261,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
     const initializeMotionPreferences = function(syncCarouselMotion) {
         const updateMotion = function() {
             if (reducedMotion()) {
-                window.clearTimeout(introTimer);
-                finishIntro();
+                if (document.body.classList.contains("initial-fade-in")) finishIntro();
                 sections.forEach(function(section) {
                     section.classList.remove("section-fade-in");
                 });
@@ -1849,8 +1857,10 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
         }
     };
 
+    let keepInitialFlow = false;
     const updateScrollMode = function() {
         if (serviceDialog && serviceDialog.open) return;
+        keepInitialFlow = false;
         const mode = determineScrollMode();
         const changed = root.dataset.scrollMode !== mode;
         const resized = viewportChanged();
@@ -1883,6 +1893,15 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
 
     /* Layout observers and viewport events */
 
+    const scheduleContentLayout = function() {
+        // After the font deadline keep the visible flow layout until a new explicit measurement.
+        if (keepInitialFlow) {
+            scheduleContentFadeUpdate();
+            return;
+        }
+        scheduleScrollMode();
+    };
+
     const observeLayoutSizes = function() {
         let observer;
         try {
@@ -1893,7 +1912,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
                         const rect = entry.target.getBoundingClientRect();
                         return !previous || previous.width !== rect.width || previous.height !== rect.height;
                     });
-                    if (changed) scheduleScrollMode();
+                    if (changed) scheduleContentLayout();
                 });
                 const targets = document.querySelectorAll(
                     "header, footer, " + layoutSectionSelector + " > :not(dialog), #services .servSq, #work .servSq, #beats .servSq, " +
@@ -1909,18 +1928,20 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
             observedSizes.clear();
             if (observer) observer.disconnect();
             console.warn("Unable to initialize ResizeObserver.", error);
-        } finally {
-            scheduleScrollMode();
         }
     };
 
-    let layoutWatchStarted = false;
     const watchLayout = function() {
-        if (layoutWatchStarted) return;
-        layoutWatchStarted = true;
-
         window.addEventListener("resize", scheduleScrollMode);
-        if (window.visualViewport) window.visualViewport.addEventListener("resize", scheduleScrollMode);
+        if (window.visualViewport) {
+            let scale = window.visualViewport.scale;
+            window.visualViewport.addEventListener("resize", function() {
+                // Initial scrollbar changes can fire resize without a new viewport or zoom.
+                if (keepInitialFlow && !viewportChanged() && scale === window.visualViewport.scale) return;
+                scale = window.visualViewport.scale;
+                scheduleScrollMode();
+            });
+        }
         if (window.screen.orientation && window.screen.orientation.addEventListener) {
             window.screen.orientation.addEventListener("change", scheduleScrollMode);
         } else {
@@ -1941,27 +1962,32 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
         });
 
         if (fontSet && fontSet.addEventListener) {
-            fontSet.addEventListener("loadingdone", scheduleScrollMode);
-            fontSet.addEventListener("loadingerror", scheduleScrollMode);
+            fontSet.addEventListener("loadingdone", scheduleContentLayout);
+            fontSet.addEventListener("loadingerror", scheduleContentLayout);
         }
-        document.addEventListener("load", function(event) {
-            if (event.target.matches && event.target.matches("main img, main iframe")) {
-                scheduleScrollMode();
-            }
-        }, true);
-
         observeLayoutSizes();
-        if (!isBeatsPage && (window.location.hash === "#" + contactId || window.location.hash === "#work")) {
-            const initialHash = window.location.hash;
-            // Run after the first layout measurement has selected the scroll mode.
-            window.requestAnimationFrame(function() {
-                const target = document.getElementById(initialHash.slice(1));
-                if (target && window.location.hash === initialHash) navigateToSection(target);
-            });
-        } else if (isBeatsPage && window.location.hash) {
-            const target = document.getElementById(window.location.hash.slice(1));
-            if (target && target.matches(sectionSelector)) navigateToSection(target);
+        // Fixed-size media can finish loading without changing any measured boxes.
+        if (!observedSizes.size) {
+            document.addEventListener("load", function(event) {
+                if (event.target.matches && event.target.matches("main img, main iframe")) {
+                    scheduleContentLayout();
+                }
+            }, true);
         }
+    };
+
+    const positionInitialSection = function() {
+        const hash = window.location.hash;
+        if (!hash || (!isBeatsPage && hash !== "#" + contactId && hash !== "#work")) return;
+        const target = document.getElementById(hash.slice(1));
+        if (!target || !target.matches(sectionSelector)) return;
+
+        const top = isFullscreen() ? window.scrollY + target.getBoundingClientRect().top :
+            getNaturalScrollDestination(target);
+        window.scrollTo(0, top);
+        rememberPosition(target);
+        updateContentFade();
+        updateTopButton();
     };
 
     const initializeWorkVideo = function() {
@@ -1987,7 +2013,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
         observer.observe(work);
     };
 
-    const initializeLayout = function() {
+    const initializeLayout = async function() {
         if (!header || !footer || !sections.length) {
             console.warn("Missing header, footer or sections. Using flow layout.");
         }
@@ -2006,14 +2032,44 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
         });
 
         window.addEventListener("scroll", handlePageScroll, { passive: true });
-        if (hasFontLoading) {
-            fontSet.ready.then(watchLayout, watchLayout).catch(function(error) {
-                console.error("Unable to initialize layout listeners.", error);
-                scheduleScrollMode();
-            });
-        } else {
-            watchLayout();
+        const deadline = performance.now() + layoutWaitLimit;
+        if (root.hasAttribute("data-intro-pending")) {
+            root.dataset.introPending = "layout";
+            window.addEventListener("pagehide", finishIntro, { once: true });
+            if (hasFontLoading) {
+                const timeout = new Promise(function(resolve) {
+                    window.setTimeout(resolve, layoutWaitLimit);
+                });
+                await Promise.race([fontSet.ready, timeout]);
+            }
         }
+
+        watchLayout();
+        const pending = root.hasAttribute("data-intro-pending");
+        if (!isBeatsPage && !pending) {
+            // The fallback has already exposed flow. Do not move the page under the reader.
+            keepInitialFlow = true;
+            saveLayoutSizes();
+            rememberPosition();
+        } else {
+            updateScrollMode();
+            keepInitialFlow = pending && hasFontLoading && fontSet.status === "loading";
+        }
+        positionInitialSection();
+        if (isBeatsPage) return;
+
+        if (pending) {
+            // Paint the final geometry while hidden, including any initial fragment jump.
+            const nextFrame = function() {
+                return new Promise(function(resolve) { window.requestAnimationFrame(resolve); });
+            };
+            await nextFrame();
+            do {
+                await nextFrame();
+            } while (layoutPending && performance.now() < deadline);
+            startIntro();
+        }
+        initializeSectionVisibility();
     };
 
     /* Page startup */
@@ -2025,9 +2081,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
     initializeLanguageSwitch();
     initializeFaq();
     initializeContentFade();
-    startIntro();
     updateActiveNavigation(sections[0]);
-    initializeSectionVisibility();
     initializeContact();
     initializeContactForm();
     initializeNavigation(closeServiceDialog);
@@ -2039,6 +2093,9 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
 
     // Localize generated controls before measuring the translated page.
     restoreLanguage();
-    initializeLayout();
+    initializeLayout().catch(function(error) {
+        finishIntro();
+        console.error("Unable to initialize the page layout.", error);
+    });
     initializeWorkVideo();
 });
