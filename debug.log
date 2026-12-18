@@ -1,0 +1,4 @@
+[1218/052453.317:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:108] CreateFile: Odmowa dostępu. (0x5)
+[1218/052509.560:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:108] CreateFile: Odmowa dostępu. (0x5)
+[1218/052534.002:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:108] CreateFile: Odmowa dostępu. (0x5)
+[1218/052537.842:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:108] CreateFile: Odmowa dostępu. (0x5)
