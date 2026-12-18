@@ -724,14 +724,14 @@ strong {
 	transition: filter 0.3s ease;
 }
 
-@media (hover: hover) {
-	.about-image-frame:hover {
-		opacity: 1;
-	}
+.about-images:not(.is-touch) .about-image-frame:hover,
+.about-image-frame.is-active {
+	opacity: 1;
+}
 
-	.about-image-frame:hover .about-image {
-		filter: none;
-	}
+.about-images:not(.is-touch) .about-image-frame:hover .about-image,
+.about-image-frame.is-active .about-image {
+	filter: none;
 }
 
 @media (max-width: 1000px) {

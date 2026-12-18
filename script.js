@@ -244,6 +244,50 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
         document.addEventListener("copy", preventMediaCopy, true);
     };
 
+    /* About photos */
+
+    const initializeAboutPhotos = function() {
+        const gallery = document.querySelector(".about-images");
+        if (!gallery) return;
+
+        let active = null;
+        let tap = null;
+
+        const clearPhoto = function() {
+            if (active) active.classList.remove("is-active");
+            active = null;
+        };
+
+        // Suppress simulated hover after a touch until the mouse is used again.
+        const restoreHover = function(event) {
+            if (event.pointerType !== "mouse" || !gallery.classList.contains("is-touch")) return;
+            gallery.classList.remove("is-touch");
+            clearPhoto();
+        };
+
+        document.addEventListener("pointerdown", function(event) {
+            restoreHover(event);
+            if (event.pointerType !== "touch") return;
+            gallery.classList.add("is-touch");
+            const frame = event.target.closest(".about-image-frame");
+            if (frame !== active) clearPhoto();
+            tap = frame && event.isPrimary ? { frame, id: event.pointerId, x: event.clientX, y: event.clientY } : null;
+        }, true);
+
+        gallery.addEventListener("pointermove", restoreHover);
+        gallery.addEventListener("pointercancel", function() {
+            tap = null;
+        });
+        gallery.addEventListener("pointerup", function(event) {
+            if (!tap || tap.id !== event.pointerId) return;
+            const { frame, x, y } = tap;
+            tap = null;
+            if (Math.hypot(event.clientX - x, event.clientY - y) > 10) return;
+            active = frame;
+            active.classList.add("is-active");
+        });
+    };
+
     /* FAQ */
 
     const initializeFaq = function() {
@@ -1884,6 +1928,7 @@ document.addEventListener("DOMContentLoaded", function initializePage() {
 
     initializeTopButton();
     initializeMediaProtection();
+    initializeAboutPhotos();
     const closeServiceDialog = initializeServiceDialog();
     initializeLanguageSwitch();
     initializeFaq();
