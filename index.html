@@ -54,6 +54,9 @@
             <stop offset="100%" stop-color="var(--color-stop-3)" />
         </linearGradient>
 
+        <symbol id="library-icon" viewBox="0 0 24 24">
+            <path d="M24 8v2h-.642c-.535 0-1.023.305-1.257.786l-4.101 10.214h-12l-4.101-10.216c-.234-.48-.722-.784-1.256-.784h-.643v-2h3l4.352 11h9.296l4.352-11h3zm-14 4h-2l4 4 4-4h-2s-.288-7.383-7-9c3.94 2.58 3 9 3 9z"/>
+        </symbol>
         <symbol id="faq-arrow" viewBox="0 0 24 24">
             <path d="M0 7.33l2.829-2.83 9.175 9.339 9.167-9.339 2.829 2.83-11.996 12.17z"/>
         </symbol>
@@ -137,9 +140,29 @@
             </a>
         </div>
 
-        <a href="https://soundbetter.com/profiles/754117-dvlencemusic" rel="noopener noreferrer" target="_blank" title="SoundBetter" class="hire">
-            <img alt="SoundBetter" src="https://d2p6ecj15pyavq.cloudfront.net/assets/SoundBetterBadge-c84cb3e75c4267f5bee41f7f617a81d9.svg" style="max-width: 130px;">
-        </a>
+        <div class="library-shortcuts">
+            <button type="button" class="library-toggle" aria-controls="library-panel" aria-expanded="false" hidden
+                    aria-label="Beaty i podkłady" data-lang-pl-aria-label="Beaty i podkłady" data-lang-en-aria-label="Beats and backing tracks">
+                <svg aria-hidden="true" viewBox="0 0 6.35 6.35" xmlns="http://www.w3.org/2000/svg">
+                    <path d="m3.175 0c-1.7534 0-3.175 1.4216-3.175 3.175 0 1.7534 1.4216 3.175 3.175 3.175s3.175-1.4216 3.175-3.175-1.4216-3.175-3.175-3.175zm-0.90124 1.5529c1.2097 0.29143 1.2619 1.6221 1.2619 1.6221h0.36018l-0.72089 0.72089-0.72089-0.72089h0.36018c-1e-7 0 0.16958-1.1571-0.54054-1.6221zm-1.2614 0.90124h0.54054l0.78445 1.9823h1.6754l0.78445-1.9823h0.54054v0.36018h-0.11576c-0.096429 0-0.18417 0.055419-0.22634 0.14211l-0.73897 1.8407h-2.1632l-0.73897-1.8412c-0.042174-0.086511-0.1301-0.14159-0.22634-0.14159h-0.11576v-0.36018z"/>
+                </svg>
+            </button>
+            <div id="library-panel" class="library-panel">
+                <a class="cta" href="beats.html" tabindex="0">
+                    <span data-content-lang="pl">beaty</span>
+                    <span data-content-lang="en">beats</span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#library-icon"></use></svg>
+                </a>
+                <button type="button" class="cta" aria-controls="library-badge" aria-expanded="false">
+                    <span data-content-lang="pl">podkłady</span>
+                    <span data-content-lang="en">backing tracks</span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#library-icon"></use></svg>
+                </button>
+                <a id="library-badge" class="library-badge" tabindex="0" href="https://soundbetter.com/profiles/754117-dvlencemusic" rel="noopener noreferrer" target="_blank" title="SoundBetter" hidden>
+                    <img alt="SoundBetter" src="https://d2p6ecj15pyavq.cloudfront.net/assets/SoundBetterBadge-c84cb3e75c4267f5bee41f7f617a81d9.svg" width="130">
+                </a>
+            </div>
+        </div>
 
         <main>
             <section class="content" id="home" aria-labelledby="home-heading">
